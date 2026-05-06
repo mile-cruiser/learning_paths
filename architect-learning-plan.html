@@ -1,0 +1,923 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Selenium, Python, Playwright Python and QE Architecture Learning Plan</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17202a;
+      --muted: #5e6b78;
+      --line: #d8dee6;
+      --panel: #ffffff;
+      --soft: #f4f7fa;
+      --java: #0b66c3;
+      --python: #2f7d32;
+      --playwright: #7a4b00;
+      --architecture: #8b2f4f;
+      --principles: #335c67;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background: var(--soft);
+      line-height: 1.55;
+    }
+
+    header {
+      background: #17202a;
+      color: #fff;
+      padding: 40px 24px 32px;
+      border-bottom: 6px solid #d9a441;
+    }
+
+    header .wrap,
+    main {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: 34px;
+      letter-spacing: 0;
+    }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 24px;
+    }
+
+    h3 {
+      margin: 0 0 10px;
+      font-size: 18px;
+    }
+
+    p {
+      margin: 0 0 12px;
+    }
+
+    .subtitle {
+      max-width: 900px;
+      margin: 0;
+      color: #dfe7ef;
+      font-size: 16px;
+    }
+
+    main {
+      padding: 24px;
+    }
+
+    section {
+      margin-bottom: 24px;
+      padding: 22px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .tile {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+
+    .tag {
+      display: inline-block;
+      margin-bottom: 8px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: .04em;
+    }
+
+    .java { background: var(--java); }
+    .python { background: var(--python); }
+    .playwright { background: var(--playwright); }
+    .architecture { background: var(--architecture); }
+    .principles { background: var(--principles); }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    th,
+    td {
+      vertical-align: top;
+      padding: 11px;
+      border: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      background: #eef3f7;
+      font-weight: 700;
+    }
+
+    ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    li {
+      margin: 4px 0;
+    }
+
+    .phase {
+      border-left: 5px solid #d9a441;
+    }
+
+    .note {
+      background: #fff8e6;
+      border-color: #edcf82;
+    }
+
+    .checklist li {
+      list-style-type: square;
+    }
+
+    .resource-list {
+      margin-top: 10px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .resource-list li {
+      margin: 8px 0;
+      padding-left: 14px;
+      border-left: 3px solid #d9a441;
+    }
+
+    a {
+      color: #0b4f8a;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .print {
+      margin-top: 18px;
+    }
+
+    button {
+      padding: 10px 14px;
+      border: 1px solid #17202a;
+      border-radius: 6px;
+      background: #17202a;
+      color: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #243447;
+    }
+
+    @media (max-width: 920px) {
+      .grid,
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+
+      header,
+      section {
+        break-inside: avoid;
+      }
+
+      button {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <h1>Java Selenium, Python, Playwright Python and QE Architecture Learning Plan</h1>
+      <p class="subtitle">A project-based roadmap for becoming a stronger quality engineer and growing toward a QE architect role. Each topic includes what to learn, what to build, and acceptance criteria for completion.</p>
+      <div class="print">
+        <button onclick="window.print()">Print or Save as PDF</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="note">
+      <h2>How to Use This Plan</h2>
+      <p>Work in cycles: learn the concept, implement it in a project, review the design, refactor, and document the tradeoffs. For an architect path, the goal is not only writing code that works. The goal is explaining why the design works, where it can fail, and how it can evolve.</p>
+      <ul>
+        <li><strong>Recommended duration:</strong> 9 to 12 months, 8 to 10 focused hours per week.</li>
+        <li><strong>Weekly rhythm:</strong> 3 sessions for learning, 2 sessions for coding, 1 session for refactoring and notes.</li>
+        <li><strong>Portfolio outcome:</strong> 5 working projects, architecture decision records, diagrams, test reports, and a final capstone system.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2>Target Outcome</h2>
+      <div class="grid">
+        <div class="tile">
+          <span class="tag java">Java</span>
+          <h3>Java and Selenium for QE</h3>
+          <p>Use Core Java with Selenium WebDriver to build maintainable UI automation, page objects, test utilities, test data models, and reusable QE framework components.</p>
+        </div>
+        <div class="tile">
+          <span class="tag python">Python</span>
+          <h3>Automation and Services</h3>
+          <p>Use Python for scripting, data handling, API services, test utilities, and engineering productivity.</p>
+        </div>
+        <div class="tile">
+          <span class="tag playwright">Playwright</span>
+          <h3>Playwright with Python</h3>
+          <p>Design reliable browser and API automation using Python, pytest, Playwright locators, fixtures, tracing, and CI reports.</p>
+        </div>
+        <div class="tile">
+          <span class="tag architecture">Architecture</span>
+          <h3>System Design</h3>
+          <p>Make design decisions using SOLID, clean architecture, DDD basics, scalability, security, and observability.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Learning References</h2>
+      <p>Use these as the primary references while completing the roadmap. Prefer official documentation first, then use articles and books to deepen design judgment.</p>
+      <div class="grid-2">
+        <div class="tile">
+          <span class="tag java">Java Selenium</span>
+          <h3>Core Java and Selenium Automation</h3>
+          <ul class="resource-list">
+            <li><a href="https://dev.java/learn/" target="_blank" rel="noopener">Dev.java Learn Java</a> - language basics, OOP, records, generics, streams, collections, I/O, and JDK tools.</li>
+            <li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/index.html" target="_blank" rel="noopener">Java SE 21 API Specification</a> - reference for core Java APIs used in QE libraries.</li>
+            <li><a href="https://www.selenium.dev/documentation/webdriver/getting_started/" target="_blank" rel="noopener">Selenium WebDriver Getting Started</a> - Selenium setup, browser drivers, first script, and organizing Selenium code.</li>
+            <li><a href="https://www.selenium.dev/documentation/webdriver/waits/" target="_blank" rel="noopener">Selenium Waiting Strategies</a> - explicit waits, implicit waits, and flakiness control.</li>
+            <li><a href="https://www.selenium.dev/documentation/test_practices/encouraged/page_object_models/" target="_blank" rel="noopener">Selenium Page Object Models</a> - separating page behavior from tests for maintainable automation.</li>
+            <li><a href="https://testng.org/" target="_blank" rel="noopener">TestNG Documentation</a> - annotations, XML suites, groups, parameters, listeners, reporters, and parallel execution.</li>
+            <li><a href="https://junit.org/junit5/docs/current/user-guide/" target="_blank" rel="noopener">JUnit User Guide</a> - unit testing, lifecycle, assertions, parameterized tests, and extensions.</li>
+            <li><a href="https://assertj.github.io/doc/" target="_blank" rel="noopener">AssertJ Documentation</a> - fluent assertions for readable test failures.</li>
+            <li><a href="https://allurereport.org/docs/testng/" target="_blank" rel="noopener">Allure TestNG Documentation</a> - rich reporting, steps, attachments, screenshots, and test evidence.</li>
+            <li><a href="https://maven.apache.org/guides/getting-started/" target="_blank" rel="noopener">Maven Getting Started Guide</a> - build lifecycle, dependencies, plugins, and project structure.</li>
+            <li><a href="https://rest-assured.io/" target="_blank" rel="noopener">REST Assured</a> - Java API testing and API client patterns for QE automation.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <span class="tag python">Python</span>
+          <h3>Automation and Services</h3>
+          <ul class="resource-list">
+            <li><a href="https://docs.python.org/3/tutorial/" target="_blank" rel="noopener">Python Tutorial</a> - Python syntax, data structures, modules, classes, exceptions, files, and virtual environments.</li>
+            <li><a href="https://docs.pytest.org/en/stable/" target="_blank" rel="noopener">pytest Documentation</a> - fixtures, assertions, parametrization, markers, and test reporting.</li>
+            <li><a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener">FastAPI Tutorial</a> - Python API services, validation, request models, dependencies, and error handling.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <span class="tag playwright">Playwright</span>
+          <h3>Playwright Python Automation</h3>
+          <ul class="resource-list">
+            <li><a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Playwright Python Installation</a> - Python setup, pytest plugin, browsers, and first test.</li>
+            <li><a href="https://playwright.dev/python/docs/locators" target="_blank" rel="noopener">Playwright Python Locators</a> - resilient locator strategy for stable UI automation.</li>
+            <li><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Playwright Pytest Plugin</a> - pytest fixtures, CLI options, browser selection, screenshots, video, and tracing.</li>
+            <li><a href="https://playwright.dev/python/docs/api-testing" target="_blank" rel="noopener">Playwright Python API Testing</a> - API requests, setup flows, validation, and cleanup from tests.</li>
+          </ul>
+        </div>
+
+        <div class="tile">
+          <span class="tag architecture">Architecture</span>
+          <h3>Design and QE Architecture</h3>
+          <ul class="resource-list">
+            <li><a href="https://martinfowler.com/architecture/" target="_blank" rel="noopener">Martin Fowler: Software Architecture Guide</a> - broad architecture topics and design tradeoffs.</li>
+            <li><a href="https://martinfowler.com/articles/practical-test-pyramid.html" target="_blank" rel="noopener">The Practical Test Pyramid</a> - test strategy across unit, integration, and end-to-end layers.</li>
+            <li><a href="https://c4model.com/" target="_blank" rel="noopener">C4 Model</a> - context, container, component, and code diagrams.</li>
+            <li><a href="https://adr.github.io/" target="_blank" rel="noopener">Architectural Decision Records</a> - decision documentation patterns.</li>
+            <li><a href="https://owasp.org/www-project-web-security-testing-guide/" target="_blank" rel="noopener">OWASP Web Security Testing Guide</a> - security testing practices for web applications.</li>
+            <li><a href="https://12factor.net/" target="_blank" rel="noopener">The Twelve-Factor App</a> - configuration, dependency, logging, and deployment principles.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Ideal Validation Projects</h2>
+      <p>Use these projects to prove learning for each track. Every phase below should improve one of these projects with a visible, testable increment.</p>
+      <div class="grid">
+        <div class="tile">
+          <span class="tag java">Java Selenium</span>
+          <h3>Selenium UI Framework</h3>
+          <p>Build a Java Selenium 4 framework for a demo task management web app, using your Selenium 3 knowledge as the starting point.</p>
+          <ul>
+            <li>Core Java models for users, tasks, roles, and test data.</li>
+            <li>Page object model with explicit waits and reusable components.</li>
+            <li>JUnit or TestNG execution with Maven, reports, screenshots, and logs.</li>
+            <li>Migration notes explaining Selenium 3 habits you replaced with Selenium 4 practices.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <span class="tag python">Python</span>
+          <h3>QE Automation Service</h3>
+          <p>Build a Python utility service that supports automation work without becoming a browser testing framework.</p>
+          <ul>
+            <li>Log analyzer for test failures and application errors.</li>
+            <li>Release readiness checker for health checks, config, and test results.</li>
+            <li>FastAPI service that stores and summarizes run metadata.</li>
+            <li>pytest coverage for parsing, API routes, and decision logic.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <span class="tag playwright">Playwright</span>
+          <h3>Playwright Python Framework</h3>
+          <p>Build a Playwright with Python automation framework for the same demo app so you can compare Selenium and Playwright architecture decisions.</p>
+          <ul>
+            <li>pytest fixtures for browser, context, login, test data, and cleanup.</li>
+            <li>Locator-first page or screen objects with no hard-coded sleeps.</li>
+            <li>UI and API tests with traces, screenshots, and HTML reports.</li>
+            <li>Comparison notes: where Playwright simplifies or changes Selenium-style design.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <span class="tag architecture">Capstone</span>
+          <h3>QE Architecture Portfolio</h3>
+          <p>Combine the three tracks into one portfolio that shows technical depth and architecture judgment.</p>
+          <ul>
+            <li>Architecture diagrams for Java Selenium, Python services, and Playwright Python.</li>
+            <li>ADRs for framework structure, test data, reporting, waits, and CI execution.</li>
+            <li>Single README that explains when to use each tool and why.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="phase">
+      <h2>Phase 1: Programming Foundations</h2>
+      <p><strong>Duration:</strong> 6 weeks</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>What to Learn</th>
+            <th>Practice Project</th>
+            <th>Acceptance Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Java Core</td>
+            <td>Syntax, classes, interfaces, collections, exceptions, generics, streams, files, Maven or Gradle, logging, and test-friendly code structure.</td>
+            <td>Test data toolkit CLI that creates users, projects, tasks, and validation scenarios from JSON or CSV files.</td>
+            <td>
+              <ul>
+                <li>Uses classes, interfaces, enums, and immutable data models cleanly.</li>
+                <li>Has unit tests for parsing, validation, and transformation rules.</li>
+                <li>Handles invalid input with clear error messages.</li>
+                <li>Build runs from command line.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Python Core</td>
+            <td>Syntax, functions, modules, packages, virtual environments, file handling, exceptions, dataclasses, type hints.</td>
+            <td>Log analyzer that reads application logs and produces error summaries by date, service, and severity.</td>
+            <td>
+              <ul>
+                <li>Uses functions with clear responsibilities.</li>
+                <li>Includes automated tests with sample files.</li>
+                <li>Supports command-line arguments.</li>
+                <li>Outputs both console and CSV results.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Git and Engineering Basics</td>
+            <td>Branching, commits, pull request discipline, README files, environment setup, dependency management.</td>
+            <td>Create repositories for the Java and Python projects with clear commit history.</td>
+            <td>
+              <ul>
+                <li>README explains setup, run, test, and design.</li>
+                <li>No secrets or generated build folders committed.</li>
+                <li>Each meaningful change is committed separately.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase">
+      <h2>Phase 2: Design Principles and Clean Code</h2>
+      <p><strong>Duration:</strong> 6 weeks</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>What to Learn</th>
+            <th>Practice Project</th>
+            <th>Acceptance Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>SOLID</td>
+            <td>Single responsibility, open/closed, Liskov substitution, interface segregation, dependency inversion.</td>
+            <td>Refactor the Java test data toolkit into parser, validator, generator, reporter, and command-line layers.</td>
+            <td>
+              <ul>
+                <li>Each class has one clear reason to change.</li>
+                <li>New data source or output format can be added without editing existing generator classes.</li>
+                <li>High-level services depend on interfaces.</li>
+                <li>Tests prove behavior before and after refactoring.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Alternatives to SOLID</td>
+            <td>KISS, YAGNI, DRY, composition over inheritance, high cohesion, low coupling, separation of concerns.</td>
+            <td>Write a refactoring report comparing simple design versus over-engineered design.</td>
+            <td>
+              <ul>
+                <li>Explains at least 5 design tradeoffs.</li>
+                <li>Identifies duplicated knowledge, not just duplicated code.</li>
+                <li>Shows where abstraction was useful and where it was avoided.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Testing Principles</td>
+            <td>Unit tests, integration tests, test pyramid, mocks, fixtures, test data builders, meaningful assertions.</td>
+            <td>Add unit and integration tests to both Java and Python projects.</td>
+            <td>
+              <ul>
+                <li>Critical business rules have tests.</li>
+                <li>Tests are deterministic and can run locally.</li>
+                <li>Mocks are used only at boundaries.</li>
+                <li>Failure messages are easy to understand.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase">
+      <h2>Phase 3: Java with Selenium for QE Standards</h2>
+      <p><strong>Duration:</strong> 8 weeks</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>What to Learn</th>
+            <th>Practice Project</th>
+            <th>Acceptance Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Core Java for Selenium</td>
+            <td>Encapsulation, interfaces, composition, enums, records or POJOs, builders, package structure, exceptions, collections, generics, and streams.</td>
+            <td>Java Selenium starter framework with test user models, browser config, reusable assertions, and test data builders.</td>
+            <td>
+              <ul>
+                <li>Classes model QE concepts clearly: test user, browser, environment, test data, result, and workflow.</li>
+                <li>Composition is preferred over deep inheritance.</li>
+                <li>Public methods have clear names and predictable behavior.</li>
+                <li>Unit tests cover normal, boundary, and negative cases.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Selenium WebDriver Fundamentals</td>
+            <td>Browser setup, WebDriver lifecycle, locators, element interactions, navigation, windows, frames, screenshots, and Selenium 3 to Selenium 4 differences.</td>
+            <td>Automate login, task creation, task search, task update, and logout in the demo app.</td>
+            <td>
+              <ul>
+                <li>Uses stable locators instead of brittle XPath where possible.</li>
+                <li>Manages browser setup and teardown consistently.</li>
+                <li>Captures screenshot and useful logs on failure.</li>
+                <li>Documents Selenium 3 patterns that changed in Selenium 4.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Page Object Model and Wait Strategy</td>
+            <td>Page objects, page components, explicit waits, expected conditions, avoiding sleeps, synchronization, reusable actions, and readable assertions.</td>
+            <td>Refactor the Selenium scripts into page objects, components, workflows, and assertion helpers.</td>
+            <td>
+              <ul>
+                <li>Tests express business intent instead of selector details.</li>
+                <li>No hard-coded sleeps are used.</li>
+                <li>Page objects expose actions and observations, not raw WebElements.</li>
+                <li>Common wait logic is centralized and easy to debug.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Build, Reporting, and Quality Gates</td>
+            <td>Maven or Gradle, dependency hygiene, build profiles, code style checks, logging, exception handling, suite selection, and CI-friendly command-line execution.</td>
+            <td>Production-style Java Selenium project with one-command execution, reports, screenshots, logs, and CI-ready structure.</td>
+            <td>
+              <ul>
+                <li>Single command runs compile, tests, and quality checks.</li>
+                <li>Reports show pass, fail, skipped, and failure evidence.</li>
+                <li>Logs help diagnose failures without exposing secrets.</li>
+                <li>Framework can run smoke and regression suites separately.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>TestNG and Selenium Reporting</td>
+            <td>TestNG annotations, XML suites, groups, parameters, data providers, listeners, retry analyzers, parallel execution, screenshots, logs, Allure or Extent-style reporting, and failure evidence standards.</td>
+            <td>Upgrade the Selenium framework to TestNG with smoke, regression, cross-browser, and data-driven suites plus rich execution reports.</td>
+            <td>
+              <ul>
+                <li>TestNG XML suites can run smoke, regression, and browser-specific groups.</li>
+                <li>Listeners attach screenshot, URL, browser name, test data, and failure reason on failure.</li>
+                <li>Retry logic is limited, visible in reports, and not used to hide real defects.</li>
+                <li>Parallel execution works without shared-state failures.</li>
+                <li>Report output is readable by developers, testers, and managers.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase">
+      <h2>Phase 4: Python for Automation and Services</h2>
+      <p><strong>Duration:</strong> 6 weeks</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>What to Learn</th>
+            <th>Practice Project</th>
+            <th>Acceptance Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Python API Development</td>
+            <td>FastAPI or Flask, routing, validation, dependency injection style, error handling, API docs.</td>
+            <td>Notification service that receives events and stores notification history.</td>
+            <td>
+              <ul>
+                <li>API has documented request and response models.</li>
+                <li>Invalid requests return structured errors.</li>
+                <li>Service has unit and API tests.</li>
+                <li>Project uses a virtual environment and dependency file.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Automation Scripts</td>
+            <td>CLI tools, config files, JSON, CSV, HTTP clients, scheduling basics, logging.</td>
+            <td>Build a release readiness checker that validates service health, test results, and configuration.</td>
+            <td>
+              <ul>
+                <li>Script supports environment-specific config.</li>
+                <li>Logs useful success and failure details.</li>
+                <li>Produces a readable summary report.</li>
+                <li>Has tests for parsing and decision logic.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Code Quality</td>
+            <td>Type hints, linting, formatting, dependency isolation, project structure.</td>
+            <td>Apply quality tooling to all Python projects.</td>
+            <td>
+              <ul>
+                <li>Formatter and linter run cleanly.</li>
+                <li>Type hints exist for public functions.</li>
+                <li>Test command is documented.</li>
+                <li>Modules have clear names and boundaries.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase">
+      <h2>Phase 5: Playwright with Python and Test Architecture</h2>
+      <p><strong>Duration:</strong> 8 weeks</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>What to Learn</th>
+            <th>Practice Project</th>
+            <th>Acceptance Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Playwright Python Basics</td>
+            <td>Python Playwright install, pytest plugin, browser contexts, locators, assertions, trace viewer, screenshots, video, and retries.</td>
+            <td>Automate the same login, task creation, task search, task update, and logout flows already covered by Java Selenium.</td>
+            <td>
+              <ul>
+                <li>Tests use resilient locators.</li>
+                <li>No hard-coded sleeps.</li>
+                <li>Trace and screenshot are captured on failure.</li>
+                <li>Tests run with pytest in headed and headless modes.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Playwright Python Framework Design</td>
+            <td>pytest fixtures, page or screen objects, test data setup, API helpers, config per environment, markers, and parallel execution.</td>
+            <td>Create a reusable Python Playwright framework for login, task creation, filtering, comments, and cleanup.</td>
+            <td>
+              <ul>
+                <li>Common setup lives in pytest fixtures or helpers.</li>
+                <li>Page or screen objects expose user actions, not selectors.</li>
+                <li>Test data is created through API where practical.</li>
+                <li>Parallel execution does not corrupt data.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>API and Contract Testing</td>
+            <td>Playwright Python API requests, status checks, schema validation approach, setup and teardown.</td>
+            <td>Add Python Playwright API tests for task service and notification service integration.</td>
+            <td>
+              <ul>
+                <li>API tests cover happy paths and error paths.</li>
+                <li>Tests verify response body, not only status code.</li>
+                <li>Data cleanup is reliable.</li>
+                <li>Reports are generated in CI-friendly format.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section class="phase">
+      <h2>Phase 6: Architecture Thinking</h2>
+      <p><strong>Duration:</strong> 10 weeks</p>
+      <table>
+        <thead>
+          <tr>
+            <th>Topic</th>
+            <th>What to Learn</th>
+            <th>Practice Project</th>
+            <th>Acceptance Criteria</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Clean and Hexagonal Architecture</td>
+            <td>Domain layer, application layer, adapters, ports, dependency direction, framework isolation.</td>
+            <td>Refactor the QE automation framework so test rules, data builders, API clients, and reporting adapters are separated cleanly.</td>
+            <td>
+              <ul>
+                <li>Core test rules can be tested without browser, API, or file-system dependencies.</li>
+                <li>Framework adapters depend on core abstractions, not the reverse.</li>
+                <li>Use cases are named by QE actions such as create test data, execute workflow, assert contract, and publish report.</li>
+                <li>Architecture diagram matches actual code.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Domain-Driven Design Basics</td>
+            <td>Bounded contexts, entities, value objects, aggregates, domain services, ubiquitous language.</td>
+            <td>Model UI automation, API validation, test data management, and reporting as separate bounded contexts.</td>
+            <td>
+              <ul>
+                <li>Domain terms are consistent in code and docs.</li>
+                <li>Aggregate boundaries are documented.</li>
+                <li>Cross-context communication is explicit.</li>
+                <li>Business invariants are protected in domain code.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>System Design</td>
+            <td>Scalability, availability, caching, async messaging, database choices, API gateways, observability.</td>
+            <td>Design a production-ready QE platform with Java Selenium automation, Python automation services, and Playwright Python tests.</td>
+            <td>
+              <ul>
+                <li>Includes component, sequence, and deployment diagrams.</li>
+                <li>Documents scaling and failure scenarios.</li>
+                <li>Explains database and messaging choices.</li>
+                <li>Identifies monitoring, logs, metrics, and alerts.</li>
+              </ul>
+            </td>
+          </tr>
+          <tr>
+            <td>Architecture Decision Records</td>
+            <td>Decision context, options considered, tradeoffs, consequences, review date.</td>
+            <td>Write ADRs for framework structure, test data strategy, reporting, environment configuration, CI execution, and tool selection.</td>
+            <td>
+              <ul>
+                <li>At least 5 ADRs are written.</li>
+                <li>Each ADR compares at least 2 options.</li>
+                <li>Consequences include risks and future costs.</li>
+                <li>Decisions are connected to project requirements.</li>
+              </ul>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Framework Architecture Blueprints</h2>
+      <p>These are the target architecture shapes for the four main skill areas. Use them as design checklists when building or reviewing your projects.</p>
+      <div class="grid-2">
+        <div class="tile">
+          <span class="tag java">Java</span>
+          <h3>Core Java Architecture</h3>
+          <ul>
+            <li><strong>Domain layer:</strong> test users, roles, tasks, credentials, environments, test data, and result models.</li>
+            <li><strong>Utility layer:</strong> config reader, data factory, date/time helpers, JSON/CSV readers, wait helpers, and assertion helpers.</li>
+            <li><strong>Execution layer:</strong> TestNG base test, suite configuration, dependency injection style setup, and lifecycle hooks.</li>
+            <li><strong>Quality rules:</strong> immutability for test data, no global mutable state, meaningful exceptions, clear package boundaries, and unit tests for utilities.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <span class="tag java">Selenium</span>
+          <h3>Selenium Framework Architecture</h3>
+          <ul>
+            <li><strong>Driver layer:</strong> browser factory, local and remote driver support, browser options, timeout configuration, and lifecycle management.</li>
+            <li><strong>Page layer:</strong> page objects, page components, locator ownership, reusable user actions, and page-level observations.</li>
+            <li><strong>Workflow layer:</strong> business flows such as login, create task, assign user, search task, and update status.</li>
+            <li><strong>Evidence layer:</strong> screenshot capture, browser logs, current URL, test data snapshot, report attachments, and failure diagnostics.</li>
+            <li><strong>Stability rules:</strong> explicit waits, no hard sleeps, isolated test data, parallel-safe driver handling, and selectors reviewed as contracts.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <span class="tag python">Python</span>
+          <h3>Python Automation Architecture</h3>
+          <ul>
+            <li><strong>CLI layer:</strong> commands for log analysis, release readiness, report aggregation, and environment checks.</li>
+            <li><strong>Service layer:</strong> FastAPI routes for storing test run metadata, health summaries, and quality signals.</li>
+            <li><strong>Core layer:</strong> parsers, validators, scoring rules, health-check rules, and report models.</li>
+            <li><strong>Adapter layer:</strong> file readers, HTTP clients, CI result readers, JSON/CSV adapters, and notification adapters.</li>
+            <li><strong>Quality rules:</strong> type hints, pytest coverage, deterministic parsing, structured logging, and environment-based configuration.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <span class="tag playwright">Playwright</span>
+          <h3>Playwright Python Architecture</h3>
+          <ul>
+            <li><strong>Fixture layer:</strong> browser, context, page, authenticated session, API request context, test data setup, and cleanup.</li>
+            <li><strong>Screen layer:</strong> page or screen objects focused on user actions and observations, not raw locator exposure.</li>
+            <li><strong>API layer:</strong> setup APIs, cleanup APIs, contract checks, and data builders used by UI tests.</li>
+            <li><strong>Evidence layer:</strong> traces, screenshots, videos, console logs, network evidence, and pytest HTML or CI reports.</li>
+            <li><strong>Stability rules:</strong> locator-first design, auto-waiting awareness, isolated browser contexts, parallel-safe data, and minimal framework ceremony.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Capstone Project</h2>
+      <div class="grid-2">
+        <div>
+          <h3>System to Build</h3>
+          <p><strong>Collaborative Work Management Platform</strong></p>
+          <ul>
+            <li>Java Selenium framework for browser automation, page objects, test data, assertions, reporting helpers, and reusable QE utilities.</li>
+            <li>Python automation service for release readiness checks and test result summaries.</li>
+            <li>Environment configuration and test data storage for local and CI execution.</li>
+            <li>Playwright Python UI and API automation suite.</li>
+            <li>TestNG suite execution and Selenium reporting with screenshots, logs, and failure evidence.</li>
+            <li>Architecture diagrams and ADRs for Java, Selenium, Python, and Playwright Python.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>Final Acceptance Criteria</h3>
+          <ul class="checklist">
+            <li>Application can be started locally from documented commands.</li>
+            <li>Core user journeys work end to end.</li>
+            <li>Java Selenium framework has meaningful unit, UI, and integration-style checks.</li>
+            <li>TestNG reports show groups, suite names, browser details, retries, screenshots, and failure diagnostics.</li>
+            <li>Playwright Python tests cover login, project creation, task update, and negative validation cases.</li>
+            <li>QE framework code follows layered or hexagonal architecture consistently.</li>
+            <li>Test data, environment, reporting, API client, Selenium, Playwright, Java, Python, and CI choices are documented.</li>
+            <li>Architecture review document explains tradeoffs, risks, and future improvements.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Monthly Milestones</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Month</th>
+            <th>Focus</th>
+            <th>Portfolio Evidence</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Java and Python foundations</td>
+            <td>Two working CLI projects with tests and README files.</td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>SOLID, clean code, testing</td>
+            <td>Refactoring report, improved design, test coverage for business rules.</td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Java with Selenium for QE standards</td>
+            <td>Java Selenium framework with page objects, explicit waits, TestNG suites, reporting, test data generation, logging, and quality gates.</td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Python services and automation</td>
+            <td>Notification service and release readiness checker.</td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Playwright with Python automation</td>
+            <td>Reliable Python UI and API test framework with pytest, reports, screenshots, and traces.</td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Architecture patterns</td>
+            <td>Clean architecture refactor, Selenium architecture, Playwright Python architecture, Java/Python package diagrams, and ADRs.</td>
+          </tr>
+          <tr>
+            <td>7 to 9</td>
+            <td>Capstone hardening</td>
+            <td>End-to-end platform, CI workflow, architecture review, final demo.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Architect Readiness Checklist</h2>
+      <div class="grid-2">
+        <div class="tile">
+          <h3>Technical Depth</h3>
+          <ul>
+            <li>Can implement production-style QE utilities and automation support libraries.</li>
+            <li>Can write reliable automated tests.</li>
+            <li>Can debug failures across application, API, browser, data, and test framework layers.</li>
+            <li>Can design simple systems before adding complexity.</li>
+          </ul>
+        </div>
+        <div class="tile">
+          <h3>Architecture Maturity</h3>
+          <ul>
+            <li>Can explain tradeoffs clearly.</li>
+            <li>Can document decisions with consequences.</li>
+            <li>Can separate domain logic from infrastructure.</li>
+            <li>Can review code for maintainability, testability, and risk.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

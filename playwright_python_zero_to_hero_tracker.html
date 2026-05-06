@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Playwright with Python - Zero to Hero Progress Tracker</title>
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121935;
+      --panel-2: #182246;
+      --text: #ecf2ff;
+      --muted: #b4c1e1;
+      --accent: #6ea8fe;
+      --accent-2: #8ce99a;
+      --warning: #ffd43b;
+      --line: rgba(255,255,255,0.08);
+      --shadow: 0 14px 40px rgba(0,0,0,0.35);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top, #16224c 0%, #0b1020 42%, #090d18 100%);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: #9ec5fe; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { width: min(1200px, calc(100vw - 32px)); margin: 0 auto 80px; }
+    .hero { padding: 36px 0 24px; }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+      border-radius: 24px;
+      padding: 28px;
+      backdrop-filter: blur(8px);
+    }
+    .eyebrow {
+      display: inline-flex;
+      gap: 8px;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(110,168,254,0.15);
+      border: 1px solid rgba(110,168,254,0.35);
+      font-size: 13px;
+      color: #d7e7ff;
+      margin-bottom: 14px;
+    }
+    h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.1; }
+    .hero p { margin: 10px 0; color: var(--muted); max-width: 900px; }
+    .summary-grid {
+      margin-top: 22px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .summary-card {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+    }
+    .summary-card .label { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #c7d5f8; }
+    .summary-card .value { font-size: 28px; font-weight: 800; margin-top: 6px; }
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      margin-top: 20px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: rgba(9,13,24,0.88);
+      backdrop-filter: blur(8px);
+      display: grid;
+      grid-template-columns: 1.3fr auto auto auto;
+      gap: 12px;
+      align-items: center;
+    }
+    .search {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+    }
+    .button-row { display: flex; flex-wrap: wrap; gap: 10px; }
+    button {
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.06);
+      color: var(--text);
+      padding: 10px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { background: rgba(255,255,255,0.1); }
+    .active-filter { background: rgba(110,168,254,0.22); border-color: rgba(110,168,254,0.5); }
+    .global-progress { margin-top: 18px; }
+    .progress-bar {
+      width: 100%;
+      height: 16px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .progress-fill {
+      display: block;
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #6ea8fe, #8ce99a);
+      border-radius: inherit;
+    }
+    .jump-nav {
+      margin: 28px 0 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .jump-nav a {
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid var(--line);
+      color: #dbe7ff;
+      font-size: 14px;
+    }
+    .panel {
+      margin-top: 22px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px;
+    }
+    .panel h2, .panel h3 { margin-top: 0; }
+    .architecture-grid { display: grid; gap: 10px; margin-top: 16px; }
+    .arch-layer {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    }
+    .arch-title { font-weight: 800; margin-bottom: 4px; }
+    .arch-desc { color: var(--muted); }
+    .framework-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+      margin-top: 16px;
+    }
+    .framework-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02));
+    }
+    .framework-card h3 { margin: 10px 0 8px; font-size: 19px; }
+    .framework-badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(140,233,154,0.15);
+      color: #ddffe2;
+      border: 1px solid rgba(140,233,154,0.35);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .framework-links, .module-links { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .framework-links a, .module-links a {
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: rgba(110,168,254,0.12);
+      border: 1px solid rgba(110,168,254,0.28);
+      font-size: 13px;
+    }
+    .module {
+      margin-top: 22px;
+      padding: 22px;
+      border-radius: 22px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow);
+    }
+    .module-header {
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: start;
+    }
+    .module h2 { margin: 0 0 8px; font-size: clamp(22px, 2.6vw, 30px); }
+    .module-summary { margin: 0; color: var(--muted); max-width: 900px; }
+    .module-meta {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 16px;
+      align-items: center;
+      margin-top: 16px;
+    }
+    .module-progress-bar {
+      height: 12px;
+      background: rgba(255,255,255,0.08);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+    .module-progress-fill { display: block; height: 100%; width: 0; background: linear-gradient(90deg, #ffd43b, #8ce99a); }
+    .module-progress-text { margin-top: 8px; font-size: 13px; color: #dfe8ff; }
+    .deliverable { margin-top: 16px; padding: 14px 16px; background: rgba(255,255,255,0.04); border: 1px solid var(--line); border-radius: 16px; }
+    .checkpoint-list { margin-top: 18px; display: grid; gap: 10px; }
+    .checkpoint {
+      display: grid;
+      grid-template-columns: auto auto 1fr;
+      gap: 12px;
+      align-items: start;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: rgba(255,255,255,0.03);
+    }
+    .checkpoint input { margin-top: 4px; transform: scale(1.18); }
+    .cp-index {
+      min-width: 28px;
+      text-align: center;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 12px;
+      background: rgba(255,255,255,0.08);
+      color: #dbe7ff;
+    }
+    .checkpoint.completed { opacity: 0.72; }
+    .checkpoint.completed .cp-text { text-decoration: line-through; }
+    .notes-wrap { margin-top: 18px; }
+    .notes-wrap label { display: block; margin-bottom: 8px; font-weight: 700; }
+    textarea {
+      width: 100%;
+      min-height: 110px;
+      resize: vertical;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+    .two-col { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 22px; }
+    .hero-list { margin: 0; padding-left: 20px; }
+    .hero-list li { margin-bottom: 10px; color: var(--muted); }
+    .footer-note { margin-top: 26px; color: #d2dcf7; font-size: 14px; }
+    .hidden-by-filter { display: none !important; }
+    @media (max-width: 960px) {
+      .summary-grid, .two-col, .module-meta, .toolbar { grid-template-columns: 1fr; }
+      .module-header { flex-direction: column; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100vw - 18px, 1200px); }
+      .hero-card, .panel, .module { padding: 18px; }
+      .checkpoint { grid-template-columns: auto 1fr; }
+      .cp-index { grid-column: 2; justify-self: start; width: fit-content; }
+      .cp-text { grid-column: 2; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="hero-card">
+        <div class="eyebrow">Self-paced roadmap • no fixed day count • architecture-first</div>
+        <h1>Playwright with Python: Zero to Hero Progress Tracker</h1>
+        <p>This version is intentionally <strong>not</strong> a 30-day plan. It is a module-based roadmap that lets you learn at the depth your project needs. The structure treats <strong>Playwright architecture</strong>, <strong>framework choices</strong>, and <strong>BDD</strong> as first-class topics rather than optional add-ons.</p>
+        <p>The goal is not just to learn syntax. The goal is to become someone who can explain the Playwright mental model, choose the right framework style for the job, build stable tests, and operate a real suite in CI.</p>
+
+        <div class="summary-grid">
+          <div class="summary-card"><div class="label">Total modules</div><div class="value">9</div></div>
+          <div class="summary-card"><div class="label">Total checkpoints</div><div class="value" id="total-checkpoints">88</div></div>
+          <div class="summary-card"><div class="label">Completed</div><div class="value" id="completed-count">0</div></div>
+          <div class="summary-card"><div class="label">Progress</div><div class="value" id="progress-percent">0%</div></div>
+        </div>
+
+        <div class="global-progress">
+          <div class="progress-bar"><span class="progress-fill" id="global-progress-fill"></span></div>
+        </div>
+      </div>
+    </header>
+
+    <section class="toolbar">
+      <input id="search" class="search" type="search" placeholder="Search modules or checkpoints (e.g. context, bdd, trace, docker, auth)">
+      <div class="button-row">
+        <button id="filter-all" class="active-filter" type="button">Show all</button>
+        <button id="filter-remaining" type="button">Only remaining</button>
+        <button id="filter-done" type="button">Only completed</button>
+      </div>
+      <button id="copy-summary" type="button">Copy progress summary</button>
+      <button id="reset-progress" type="button">Reset all</button>
+    </section>
+
+    <nav class="jump-nav">
+      <a href="#foundations">1. Foundations and Environment</a><a href="#architecture">2. Playwright Architecture and Mental Model</a><a href="#locators">3. Locators, Assertions, and Stable Interaction</a><a href="#pytest">4. Pytest Runner, Fixtures, and Test Design</a><a href="#frameworks">5. Framework Styles and Project Patterns</a><a href="#advanced">6. Advanced Playwright Capabilities</a><a href="#bdd">7. BDD Track (pytest-bdd, behave, and business-readable automation)</a><a href="#scale">8. Scaling, CI/CD, Docker, and Reliability Engineering</a><a href="#capstone">9. Capstone Projects and Hero Exit Criteria</a>
+    </nav>
+
+    <section class="panel two-col">
+      <div>
+        <h2>Architecture snapshot</h2>
+        <p>Use this mental model constantly. Most Playwright confusion disappears once you understand <strong>which layer owns what</strong> and why the browser context is the isolation boundary.</p>
+        <div class="architecture-grid">
+          <div class="arch-layer">
+        <div class="arch-title">Runner / Orchestration</div>
+        <div class="arch-desc">pytest plugin, fixtures, markers, parametrization, CI commands</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">Playwright API surface</div>
+        <div class="arch-desc">sync library, async library, locators, expect, events, routes, tracing</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">BrowserType</div>
+        <div class="arch-desc">chromium, firefox, webkit</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">Browser</div>
+        <div class="arch-desc">one launched browser process or remote connection</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">BrowserContext</div>
+        <div class="arch-desc">isolated session profile; the main unit of test isolation</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">Page</div>
+        <div class="arch-desc">tab or popup inside a context</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">Frame</div>
+        <div class="arch-desc">main frame or iframe you target with frame_locator or frame APIs</div>
+    </div><div class="arch-layer">
+        <div class="arch-title">Cross-cutting layers</div>
+        <div class="arch-desc">auto-waiting, assertions, network control, emulation, auth, trace artifacts</div>
+    </div>
+        </div>
+      </div>
+      <div>
+        <h2>Hero means more than finishing docs</h2>
+        <ul class="hero-list">
+          <li>You can explain BrowserType, Browser, BrowserContext, Page, Frame, Locator, and Expect without notes.</li><li>You can choose between library mode, pytest, POM, hybrid API/UI, and BDD based on project needs rather than trend-following.</li><li>You can write resilient locators and remove sleep-based flakiness using Playwright&#x27;s waiting model.</li><li>You can debug failures with Inspector, traces, logs, and browser artifacts.</li><li>You can run the suite on multiple browsers, in parallel, and in CI without losing isolation.</li><li>You can justify when BDD helps the team and when plain pytest tests are better.</li><li>You have at least one public or shareable project that demonstrates your architecture choices and test maturity.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Framework and pattern comparison</h2>
+      <p>Playwright with Python is not one single shape. You can use Playwright as a raw library, the official pytest path, a POM-based suite structure, an API-plus-UI strategy, or a BDD overlay such as pytest-bdd or behave. This section helps you choose deliberately.</p>
+      <div class="framework-grid">
+        <article class="framework-card">
+        <div class="framework-badge">Framework style</div>
+        <h3>Playwright library only (sync)</h3>
+        <p><strong>Best for:</strong> Fast scripting, custom harnesses, proof-of-concepts, scraping-like automation, and direct control.</p>
+        <p><strong>Watch for:</strong> You own test structure, reporting, fixtures, and scaling decisions.</p>
+        <div class="framework-links"><a href="https://playwright.dev/python/docs/library" target="_blank" rel="noopener">Library docs</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">Framework style</div>
+        <h3>Playwright library only (async)</h3>
+        <p><strong>Best for:</strong> Async Python ecosystems where asyncio already matters.</p>
+        <p><strong>Watch for:</strong> Adds complexity if your project is otherwise synchronous.</p>
+        <div class="framework-links"><a href="https://playwright.dev/python/docs/library" target="_blank" rel="noopener">Library docs</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">Recommended default</div>
+        <h3>Playwright + pytest plugin</h3>
+        <p><strong>Best for:</strong> Most Python end-to-end test suites. Strong default because the official docs recommend this path.</p>
+        <p><strong>Watch for:</strong> You still need good fixture design and project structure to avoid messy suites.</p>
+        <div class="framework-links"><a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Intro / official recommendation</a><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Pytest plugin reference</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">Pattern, not a framework</div>
+        <h3>Page Object Model (POM)</h3>
+        <p><strong>Best for:</strong> Growing suites where repeated page interactions benefit from reuse and maintenance boundaries.</p>
+        <p><strong>Watch for:</strong> Heavy POM layers can become ceremony if your app or suite is still small.</p>
+        <div class="framework-links"><a href="https://playwright.dev/python/docs/pom" target="_blank" rel="noopener">POM docs</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">High-value pattern</div>
+        <h3>API + UI hybrid</h3>
+        <p><strong>Best for:</strong> Reducing UI setup cost and validating business outcomes across both browser and API layers.</p>
+        <p><strong>Watch for:</strong> Requires discipline so tests remain readable and the split between API and UI work stays intentional.</p>
+        <div class="framework-links"><a href="https://playwright.dev/python/docs/api-testing" target="_blank" rel="noopener">API testing</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">BDD option</div>
+        <h3>BDD with pytest-bdd</h3>
+        <p><strong>Best for:</strong> Teams that want Gherkin scenarios while staying inside pytest and reusing pytest fixtures.</p>
+        <p><strong>Watch for:</strong> Poorly written steps can hide important technical details or create duplicated business language.</p>
+        <div class="framework-links"><a href="https://pytest-bdd.readthedocs.io/" target="_blank" rel="noopener">pytest-bdd docs</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">BDD option</div>
+        <h3>BDD with behave</h3>
+        <p><strong>Best for:</strong> Teams that want a more traditional standalone BDD runner and step organization model.</p>
+        <p><strong>Watch for:</strong> Separate runner and plumbing can mean more manual integration work with your Playwright setup.</p>
+        <div class="framework-links"><a href="https://behave.readthedocs.io/en/latest/tutorial/" target="_blank" rel="noopener">behave tutorial</a><a href="https://behave.readthedocs.io/en/latest/behave/" target="_blank" rel="noopener">behave CLI</a></div>
+    </article><article class="framework-card">
+        <div class="framework-badge">Keyword-driven alternative</div>
+        <h3>Robot Framework Browser</h3>
+        <p><strong>Best for:</strong> Teams that prefer keyword-driven tests and lower-code workflows while using Playwright under the hood.</p>
+        <p><strong>Watch for:</strong> Abstraction can help some teams, but Python-first Playwright users may prefer direct code-level control.</p>
+        <div class="framework-links"><a href="https://docs.robotframework.org/docs/different_libraries/browser" target="_blank" rel="noopener">Browser Library docs</a></div>
+    </article>
+      </div>
+    </section>
+
+    <section class="module" id="foundations" data-module-id="foundations">
+            <div class="module-header">
+                <div>
+                    <h2>1. Foundations and Environment</h2>
+                    <p class="module-summary">Set up Playwright for Python, understand the official entry points, and run the same idea as a script and as a pytest test.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="foundations" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="foundations"></span></div>
+                    <div class="module-progress-text" data-module-text="foundations">0 / 9</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Installation / official pytest intro</a><a href="https://playwright.dev/python/docs/library" target="_blank" rel="noopener">Library mode (sync + async)</a><a href="https://playwright.dev/python/docs/browsers" target="_blank" rel="noopener">Browsers and install</a><a href="https://playwright.dev/python/docs/running-tests" target="_blank" rel="noopener">Running and debugging tests</a><a href="https://playwright.dev/python/docs/codegen" target="_blank" rel="noopener">Codegen</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A repo that runs one scenario in sync library mode, async library mode, and pytest mode.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="create a clean python virtual environment and install playwright plus browser binaries.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Create a clean Python virtual environment and install Playwright plus browser binaries.</span>
+            </label><label class="checkpoint" data-label="explain what playwright supports: chromium, firefox, and webkit, plus headed and headless execution.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Explain what Playwright supports: Chromium, Firefox, and WebKit, plus headed and headless execution.</span>
+            </label><label class="checkpoint" data-label="run a first sync playwright library script that opens a page, navigates, asserts a title, and closes cleanly.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Run a first sync Playwright library script that opens a page, navigates, asserts a title, and closes cleanly.</span>
+            </label><label class="checkpoint" data-label="run the same flow with the async api and explain when async is worth using in python projects.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Run the same flow with the async API and explain when async is worth using in Python projects.</span>
+            </label><label class="checkpoint" data-label="use codegen once to observe how playwright proposes locators and initial code structure.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Use codegen once to observe how Playwright proposes locators and initial code structure.</span>
+            </label><label class="checkpoint" data-label="create your first pytest-based playwright test with the official plugin.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Create your first pytest-based Playwright test with the official plugin.</span>
+            </label><label class="checkpoint" data-label="run the same test on chromium, firefox, and webkit from the cli.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Run the same test on Chromium, Firefox, and WebKit from the CLI.</span>
+            </label><label class="checkpoint" data-label="run tests in headed mode and with slow motion so you can observe browser behavior during learning.">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Run tests in headed mode and with slow motion so you can observe browser behavior during learning.</span>
+            </label><label class="checkpoint" data-label="write a short note for yourself: when would you choose library-only automation vs the pytest runner?">
+                <input type="checkbox" data-checkpoint-id="foundations-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Write a short note for yourself: when would you choose library-only automation vs the pytest runner?</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-foundations">Notes for this module</label>
+                <textarea id="note-foundations" data-note-id="foundations" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="architecture" data-module-id="architecture">
+            <div class="module-header">
+                <div>
+                    <h2>2. Playwright Architecture and Mental Model</h2>
+                    <p class="module-summary">Build the model that makes the rest of Playwright make sense: browser engines, contexts, pages, frames, events, locators, and the retry model.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="architecture" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="architecture"></span></div>
+                    <div class="module-progress-text" data-module-text="architecture">0 / 10</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/browser-contexts" target="_blank" rel="noopener">Isolation / Browser Contexts</a><a href="https://playwright.dev/python/docs/pages" target="_blank" rel="noopener">Pages</a><a href="https://playwright.dev/python/docs/frames" target="_blank" rel="noopener">Frames</a><a href="https://playwright.dev/python/docs/events" target="_blank" rel="noopener">Events</a><a href="https://playwright.dev/python/docs/actionability" target="_blank" rel="noopener">Auto-waiting / actionability</a><a href="https://playwright.dev/python/docs/test-assertions" target="_blank" rel="noopener">Assertions</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A one-page architecture diagram and a demo showing two isolated users, two pages, one popup, and one iframe interaction.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="explain the hierarchy: browsertype -&gt; browser -&gt; browsercontext -&gt; page -&gt; frame -&gt; locator / expect.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Explain the hierarchy: BrowserType -&gt; Browser -&gt; BrowserContext -&gt; Page -&gt; Frame -&gt; Locator / Expect.</span>
+            </label><label class="checkpoint" data-label="explain why browsercontext is the key test-isolation primitive in playwright.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Explain why BrowserContext is the key test-isolation primitive in Playwright.</span>
+            </label><label class="checkpoint" data-label="create two contexts in the same browser and prove that cookies or storage do not leak between them.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Create two contexts in the same browser and prove that cookies or storage do not leak between them.</span>
+            </label><label class="checkpoint" data-label="create multiple pages inside one context and explain when tabs belong together vs when you need another context.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Create multiple pages inside one context and explain when tabs belong together vs when you need another context.</span>
+            </label><label class="checkpoint" data-label="handle a popup or new tab using playwright event waiting apis instead of sleep-based guessing.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Handle a popup or new tab using Playwright event waiting APIs instead of sleep-based guessing.</span>
+            </label><label class="checkpoint" data-label="interact with an iframe using frame_locator rather than brittle frame switching habits from older tools.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Interact with an iframe using frame_locator rather than brittle frame switching habits from older tools.</span>
+            </label><label class="checkpoint" data-label="listen for request, response, console, dialog, and popup events and record what each one tells you.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Listen for request, response, console, dialog, and popup events and record what each one tells you.</span>
+            </label><label class="checkpoint" data-label="explain playwright&#x27;s actionability checks and why they reduce flakiness before actions run.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Explain Playwright&#x27;s actionability checks and why they reduce flakiness before actions run.</span>
+            </label><label class="checkpoint" data-label="explain web-first assertions and why they retry until the expected state appears or times out.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Explain web-first assertions and why they retry until the expected state appears or times out.</span>
+            </label><label class="checkpoint" data-label="draw your own architecture diagram from memory and review it until you can explain it out loud.">
+                <input type="checkbox" data-checkpoint-id="architecture-cp-10">
+                <span class="cp-index">10</span>
+                <span class="cp-text">Draw your own architecture diagram from memory and review it until you can explain it out loud.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-architecture">Notes for this module</label>
+                <textarea id="note-architecture" data-note-id="architecture" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="locators" data-module-id="locators">
+            <div class="module-header">
+                <div>
+                    <h2>3. Locators, Assertions, and Stable Interaction</h2>
+                    <p class="module-summary">Master the heart of Playwright stability: resilient locators, strictness, auto-waiting, and expressive assertions.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="locators" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="locators"></span></div>
+                    <div class="module-progress-text" data-module-text="locators">0 / 10</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/locators" target="_blank" rel="noopener">Locators</a><a href="https://playwright.dev/python/docs/test-assertions" target="_blank" rel="noopener">Assertions</a><a href="https://playwright.dev/python/docs/actionability" target="_blank" rel="noopener">Auto-waiting</a><a href="https://playwright.dev/python/docs/codegen" target="_blank" rel="noopener">Codegen</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A locator style guide and a refactoring example that replaces brittle selectors with resilient locator strategies.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="default to role, label, text, placeholder, alt text, title, and test id locators before raw css or xpath.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Default to role, label, text, placeholder, alt text, title, and test id locators before raw CSS or XPath.</span>
+            </label><label class="checkpoint" data-label="understand locator strictness and why ambiguous locators should usually be fixed instead of bypassed.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Understand locator strictness and why ambiguous locators should usually be fixed instead of bypassed.</span>
+            </label><label class="checkpoint" data-label="use locator filtering and chaining to target a specific item inside lists or repeated components.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Use locator filtering and chaining to target a specific item inside lists or repeated components.</span>
+            </label><label class="checkpoint" data-label="use list assertions and count assertions instead of manually scraping page text where possible.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Use list assertions and count assertions instead of manually scraping page text where possible.</span>
+            </label><label class="checkpoint" data-label="use page url and title assertions instead of string comparisons against page.url or page.title in most cases.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Use page URL and title assertions instead of string comparisons against page.url or page.title in most cases.</span>
+            </label><label class="checkpoint" data-label="practice accessible-name and aria-aware assertions when validating controls and semantics.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Practice accessible-name and ARIA-aware assertions when validating controls and semantics.</span>
+            </label><label class="checkpoint" data-label="remove explicit sleep calls from a test and replace them with locator expectations or event waiting.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Remove explicit sleep calls from a test and replace them with locator expectations or event waiting.</span>
+            </label><label class="checkpoint" data-label="refactor at least five brittle selectors into resilient playwright locators and document why each change is safer.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Refactor at least five brittle selectors into resilient Playwright locators and document why each change is safer.</span>
+            </label><label class="checkpoint" data-label="use codegen as a starting point, then manually improve the generated selectors and structure.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Use codegen as a starting point, then manually improve the generated selectors and structure.</span>
+            </label><label class="checkpoint" data-label="write your own project rulebook for selectors: allowed, discouraged, and prohibited locator styles.">
+                <input type="checkbox" data-checkpoint-id="locators-cp-10">
+                <span class="cp-index">10</span>
+                <span class="cp-text">Write your own project rulebook for selectors: allowed, discouraged, and prohibited locator styles.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-locators">Notes for this module</label>
+                <textarea id="note-locators" data-note-id="locators" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="pytest" data-module-id="pytest">
+            <div class="module-header">
+                <div>
+                    <h2>4. Pytest Runner, Fixtures, and Test Design</h2>
+                    <p class="module-summary">Learn the official Python testing path for Playwright and turn one-off tests into a maintainable suite.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="pytest" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="pytest"></span></div>
+                    <div class="module-progress-text" data-module-text="pytest">0 / 10</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Official pytest plugin reference</a><a href="https://playwright.dev/python/docs/running-tests" target="_blank" rel="noopener">Running and debugging tests</a><a href="https://docs.pytest.org/en/stable/reference/fixtures.html" target="_blank" rel="noopener">Pytest fixtures reference</a><a href="https://docs.pytest.org/en/stable/how-to/skipping.html" target="_blank" rel="noopener">Pytest skip / xfail</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A small suite with conftest-based fixtures, markers, parametrization, per-browser execution, and parallel runs.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="explain why the playwright python docs recommend the official pytest plugin for end-to-end tests.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Explain why the Playwright Python docs recommend the official pytest plugin for end-to-end tests.</span>
+            </label><label class="checkpoint" data-label="use built-in playwright fixtures such as page, context, browser, and new_context.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Use built-in Playwright fixtures such as page, context, browser, and new_context.</span>
+            </label><label class="checkpoint" data-label="create a pytest.ini or pyproject-based pytest configuration with useful defaults.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Create a pytest.ini or pyproject-based pytest configuration with useful defaults.</span>
+            </label><label class="checkpoint" data-label="use -k, markers, and folder organization to run a precise slice of your suite.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Use -k, markers, and folder organization to run a precise slice of your suite.</span>
+            </label><label class="checkpoint" data-label="use only_browser and skip_browser style control where browser-specific behavior matters.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Use only_browser and skip_browser style control where browser-specific behavior matters.</span>
+            </label><label class="checkpoint" data-label="use parametrization for test data, user roles, or environment variants.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Use parametrization for test data, user roles, or environment variants.</span>
+            </label><label class="checkpoint" data-label="create reusable fixtures in conftest.py for data factories, logged-in state, and shared setup.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Create reusable fixtures in conftest.py for data factories, logged-in state, and shared setup.</span>
+            </label><label class="checkpoint" data-label="override browser_context_args globally and per test to control locale, timezone, viewport, or device emulation.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Override browser_context_args globally and per test to control locale, timezone, viewport, or device emulation.</span>
+            </label><label class="checkpoint" data-label="run the suite in parallel with pytest-xdist and verify that tests remain isolated and deterministic.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Run the suite in parallel with pytest-xdist and verify that tests remain isolated and deterministic.</span>
+            </label><label class="checkpoint" data-label="use pwdebug, playwright inspector, breakpoints, and artifact output for fast triage.">
+                <input type="checkbox" data-checkpoint-id="pytest-cp-10">
+                <span class="cp-index">10</span>
+                <span class="cp-text">Use PWDEBUG, Playwright Inspector, breakpoints, and artifact output for fast triage.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-pytest">Notes for this module</label>
+                <textarea id="note-pytest" data-note-id="pytest" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="frameworks" data-module-id="frameworks">
+            <div class="module-header">
+                <div>
+                    <h2>5. Framework Styles and Project Patterns</h2>
+                    <p class="module-summary">Choose the right structure for the kind of automation you are building instead of treating every Playwright project the same way.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="frameworks" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="frameworks"></span></div>
+                    <div class="module-progress-text" data-module-text="frameworks">0 / 9</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/library" target="_blank" rel="noopener">Library mode</a><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Official pytest plugin</a><a href="https://playwright.dev/python/docs/pom" target="_blank" rel="noopener">Page Object Model</a><a href="https://playwright.dev/python/docs/api-testing" target="_blank" rel="noopener">API testing</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A short architecture decision record explaining which style you picked for your main project and why.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="compare library-only sync automation vs library-only async automation for scripting and custom harnesses.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Compare library-only sync automation vs library-only async automation for scripting and custom harnesses.</span>
+            </label><label class="checkpoint" data-label="compare library mode vs the official pytest runner for testing projects.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Compare library mode vs the official pytest runner for testing projects.</span>
+            </label><label class="checkpoint" data-label="understand that page object model is a suite-structure pattern, not a full framework by itself.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Understand that Page Object Model is a suite-structure pattern, not a full framework by itself.</span>
+            </label><label class="checkpoint" data-label="create one page object and one component object and decide what logic belongs there vs in tests.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Create one page object and one component object and decide what logic belongs there vs in tests.</span>
+            </label><label class="checkpoint" data-label="compare helper-functions, service-objects, and page-objects for maintainability in python projects.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Compare helper-functions, service-objects, and page-objects for maintainability in Python projects.</span>
+            </label><label class="checkpoint" data-label="build one hybrid test that prepares state through apirequestcontext and validates it in the ui.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Build one hybrid test that prepares state through APIRequestContext and validates it in the UI.</span>
+            </label><label class="checkpoint" data-label="decide whether your project should be primarily ui-first, api-plus-ui, or business-flow-first.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Decide whether your project should be primarily UI-first, API-plus-UI, or business-flow-first.</span>
+            </label><label class="checkpoint" data-label="document your package layout for tests, pages, components, fixtures, data, and utilities.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Document your package layout for tests, pages, components, fixtures, data, and utilities.</span>
+            </label><label class="checkpoint" data-label="write one paragraph on when not to use a heavy pom and when a thin abstraction is better.">
+                <input type="checkbox" data-checkpoint-id="frameworks-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Write one paragraph on when not to use a heavy POM and when a thin abstraction is better.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-frameworks">Notes for this module</label>
+                <textarea id="note-frameworks" data-note-id="frameworks" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="advanced" data-module-id="advanced">
+            <div class="module-header">
+                <div>
+                    <h2>6. Advanced Playwright Capabilities</h2>
+                    <p class="module-summary">Cover the features that separate a beginner suite from a realistic automation project.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="advanced" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="advanced"></span></div>
+                    <div class="module-progress-text" data-module-text="advanced">0 / 10</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/auth" target="_blank" rel="noopener">Authentication</a><a href="https://playwright.dev/python/docs/mock" target="_blank" rel="noopener">Mock APIs / network control</a><a href="https://playwright.dev/python/docs/api-testing" target="_blank" rel="noopener">API testing</a><a href="https://playwright.dev/python/docs/trace-viewer" target="_blank" rel="noopener">Trace viewer</a><a href="https://playwright.dev/python/docs/emulation" target="_blank" rel="noopener">Emulation</a><a href="https://playwright.dev/python/docs/clock" target="_blank" rel="noopener">Clock</a><a href="https://playwright.dev/python/docs/frames" target="_blank" rel="noopener">Frames</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A realistic flow that uses auth reuse, network control, API setup, emulation, time control, and trace-based debugging.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="persist authentication state safely with storage state and keep sensitive auth files out of source control.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Persist authentication state safely with storage state and keep sensitive auth files out of source control.</span>
+            </label><label class="checkpoint" data-label="build a reusable login strategy: ui login once, then reuse state where appropriate.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Build a reusable login strategy: UI login once, then reuse state where appropriate.</span>
+            </label><label class="checkpoint" data-label="use route interception to block, mock, or patch network traffic for deterministic tests.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Use route interception to block, mock, or patch network traffic for deterministic tests.</span>
+            </label><label class="checkpoint" data-label="use apirequestcontext to prepare server-side state before a ui flow and validate post-conditions after the flow.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Use APIRequestContext to prepare server-side state before a UI flow and validate post-conditions after the flow.</span>
+            </label><label class="checkpoint" data-label="use trace viewer to inspect actions, dom snapshots, logs, console output, and network activity.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Use Trace Viewer to inspect actions, DOM snapshots, logs, console output, and network activity.</span>
+            </label><label class="checkpoint" data-label="turn on traces, screenshots, and videos only where they help debugging instead of collecting noise everywhere.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Turn on traces, screenshots, and videos only where they help debugging instead of collecting noise everywhere.</span>
+            </label><label class="checkpoint" data-label="emulate at least one mobile device plus locale, timezone, permissions, and geolocation.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Emulate at least one mobile device plus locale, timezone, permissions, and geolocation.</span>
+            </label><label class="checkpoint" data-label="use the clock api for time-sensitive ui such as countdowns, sessions, or delayed notifications.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Use the Clock API for time-sensitive UI such as countdowns, sessions, or delayed notifications.</span>
+            </label><label class="checkpoint" data-label="handle uploads, downloads, dialogs, popups, and frames without falling back to arbitrary waits.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Handle uploads, downloads, dialogs, popups, and frames without falling back to arbitrary waits.</span>
+            </label><label class="checkpoint" data-label="create a repeatable debugging checklist you follow whenever a test fails locally or in ci.">
+                <input type="checkbox" data-checkpoint-id="advanced-cp-10">
+                <span class="cp-index">10</span>
+                <span class="cp-text">Create a repeatable debugging checklist you follow whenever a test fails locally or in CI.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-advanced">Notes for this module</label>
+                <textarea id="note-advanced" data-note-id="advanced" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="bdd" data-module-id="bdd">
+            <div class="module-header">
+                <div>
+                    <h2>7. BDD Track (pytest-bdd, behave, and business-readable automation)</h2>
+                    <p class="module-summary">Add BDD as a conscious layer on top of your automation instead of mixing step files, locators, and business language randomly.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="bdd" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="bdd"></span></div>
+                    <div class="module-progress-text" data-module-text="bdd">0 / 11</div>
+                </div>
+                <div class="module-links"><a href="https://pytest-bdd.readthedocs.io/" target="_blank" rel="noopener">pytest-bdd docs</a><a href="https://behave.readthedocs.io/en/latest/tutorial/" target="_blank" rel="noopener">behave tutorial</a><a href="https://behave.readthedocs.io/en/latest/behave/" target="_blank" rel="noopener">behave CLI / config</a><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Playwright pytest plugin</a><a href="https://playwright.dev/python/docs/pom" target="_blank" rel="noopener">Page Object Model</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> Three feature files backed by Playwright-based steps, plus a written rulebook for when your team should and should not use BDD.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="learn the core gherkin vocabulary: feature, scenario, given, when, then, background, and scenario outline.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Learn the core Gherkin vocabulary: Feature, Scenario, Given, When, Then, Background, and Scenario Outline.</span>
+            </label><label class="checkpoint" data-label="decide between pytest-bdd and behave based on whether you want to stay inside the pytest ecosystem or run a separate bdd runner.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Decide between pytest-bdd and behave based on whether you want to stay inside the pytest ecosystem or run a separate BDD runner.</span>
+            </label><label class="checkpoint" data-label="with pytest-bdd, build one feature file and one python test module using scenario, given, when, and then.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">With pytest-bdd, build one feature file and one Python test module using scenario, given, when, and then.</span>
+            </label><label class="checkpoint" data-label="reuse pytest fixtures from your playwright suite inside pytest-bdd steps.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Reuse pytest fixtures from your Playwright suite inside pytest-bdd steps.</span>
+            </label><label class="checkpoint" data-label="keep feature files business-readable by hiding locator and implementation noise behind steps or page objects.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Keep feature files business-readable by hiding locator and implementation noise behind steps or page objects.</span>
+            </label><label class="checkpoint" data-label="use scenario outline or equivalent data-driven patterns for examples without duplicating scenarios.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Use Scenario Outline or equivalent data-driven patterns for examples without duplicating scenarios.</span>
+            </label><label class="checkpoint" data-label="create a step organization rulebook so step names stay reusable and stable as the suite grows.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Create a step organization rulebook so step names stay reusable and stable as the suite grows.</span>
+            </label><label class="checkpoint" data-label="build at least three bdd features such as login, search, and checkout or approval workflow.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Build at least three BDD features such as login, search, and checkout or approval workflow.</span>
+            </label><label class="checkpoint" data-label="refactor playwright interactions out of step files when those files start becoming too technical.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Refactor Playwright interactions out of step files when those files start becoming too technical.</span>
+            </label><label class="checkpoint" data-label="try one tiny behave project so you understand how a pure bdd runner differs from pytest-bdd.">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-10">
+                <span class="cp-index">10</span>
+                <span class="cp-text">Try one tiny behave project so you understand how a pure BDD runner differs from pytest-bdd.</span>
+            </label><label class="checkpoint" data-label="write a decision note: which kinds of flows deserve bdd and which should remain normal pytest tests?">
+                <input type="checkbox" data-checkpoint-id="bdd-cp-11">
+                <span class="cp-index">11</span>
+                <span class="cp-text">Write a decision note: which kinds of flows deserve BDD and which should remain normal pytest tests?</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-bdd">Notes for this module</label>
+                <textarea id="note-bdd" data-note-id="bdd" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="scale" data-module-id="scale">
+            <div class="module-header">
+                <div>
+                    <h2>8. Scaling, CI/CD, Docker, and Reliability Engineering</h2>
+                    <p class="module-summary">Move from &#x27;tests that work on my machine&#x27; to a suite that is maintainable, parallel-safe, and CI-friendly.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="scale" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="scale"></span></div>
+                    <div class="module-progress-text" data-module-text="scale">0 / 10</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/docs/ci" target="_blank" rel="noopener">Continuous Integration</a><a href="https://playwright.dev/python/docs/docker" target="_blank" rel="noopener">Docker</a><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Pytest plugin reference</a><a href="https://playwright.dev/python/docs/browser-contexts" target="_blank" rel="noopener">Isolation</a><a href="https://playwright.dev/python/docs/trace-viewer" target="_blank" rel="noopener">Trace viewer</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> A repo that runs in CI, can execute in Docker, produces useful artifacts, and stays stable under parallel execution.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="set up ci for the suite and install playwright with browser dependencies in the pipeline.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Set up CI for the suite and install Playwright with browser dependencies in the pipeline.</span>
+            </label><label class="checkpoint" data-label="run tests on at least two browsers in ci and keep failures reproducible locally.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Run tests on at least two browsers in CI and keep failures reproducible locally.</span>
+            </label><label class="checkpoint" data-label="use the official docker guidance and pin image versions rather than relying on floating versions.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Use the official Docker guidance and pin image versions rather than relying on floating versions.</span>
+            </label><label class="checkpoint" data-label="understand why --init and --ipc=host are recommended in docker for playwright runs.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Understand why --init and --ipc=host are recommended in Docker for Playwright runs.</span>
+            </label><label class="checkpoint" data-label="run the suite in parallel and verify that test isolation prevents state leakage.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Run the suite in parallel and verify that test isolation prevents state leakage.</span>
+            </label><label class="checkpoint" data-label="define a failure-artifact policy for traces, screenshots, videos, and logs.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Define a failure-artifact policy for traces, screenshots, videos, and logs.</span>
+            </label><label class="checkpoint" data-label="separate smoke, regression, and high-cost tests with markers or suite structure.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Separate smoke, regression, and high-cost tests with markers or suite structure.</span>
+            </label><label class="checkpoint" data-label="document your data setup strategy so parallel runs and retries do not corrupt shared state.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Document your data setup strategy so parallel runs and retries do not corrupt shared state.</span>
+            </label><label class="checkpoint" data-label="create a flake-triage checklist: selector issue, data issue, timing issue, environment issue, or product bug.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Create a flake-triage checklist: selector issue, data issue, timing issue, environment issue, or product bug.</span>
+            </label><label class="checkpoint" data-label="measure suite pain points and identify which flows should move to api-level tests for speed.">
+                <input type="checkbox" data-checkpoint-id="scale-cp-10">
+                <span class="cp-index">10</span>
+                <span class="cp-text">Measure suite pain points and identify which flows should move to API-level tests for speed.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-scale">Notes for this module</label>
+                <textarea id="note-scale" data-note-id="scale" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section><section class="module" id="capstone" data-module-id="capstone">
+            <div class="module-header">
+                <div>
+                    <h2>9. Capstone Projects and Hero Exit Criteria</h2>
+                    <p class="module-summary">Convert your knowledge into portfolio-quality proof. Hero level is not more reading; it is showing you can choose, design, explain, and operate the right test architecture.</p>
+                </div>
+                <div class="module-actions">
+                    <button class="toggle-module" data-module-id="capstone" type="button">Toggle module</button>
+                </div>
+            </div>
+            <div class="module-meta">
+                <div class="module-progress-wrap">
+                    <div class="module-progress-bar"><span class="module-progress-fill" data-module-fill="capstone"></span></div>
+                    <div class="module-progress-text" data-module-text="capstone">0 / 9</div>
+                </div>
+                <div class="module-links"><a href="https://playwright.dev/python/" target="_blank" rel="noopener">Playwright Python home</a><a href="https://playwright.dev/python/docs/intro" target="_blank" rel="noopener">Official intro</a><a href="https://playwright.dev/python/docs/test-runners" target="_blank" rel="noopener">Pytest plugin</a><a href="https://pytest-bdd.readthedocs.io/" target="_blank" rel="noopener">BDD option: pytest-bdd</a><a href="https://docs.robotframework.org/docs/different_libraries/browser" target="_blank" rel="noopener">Robot Framework Browser</a></div>
+            </div>
+            <div class="deliverable"><strong>Module deliverable:</strong> One portfolio-grade Playwright Python repo with README, framework rationale, architecture diagram, CI, and business-facing test coverage.</div>
+            <div class="checkpoint-list">
+                <label class="checkpoint" data-label="build one realistic project such as e-commerce checkout, admin approval workflow, saas onboarding, or multi-role content publishing.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-1">
+                <span class="cp-index">01</span>
+                <span class="cp-text">Build one realistic project such as e-commerce checkout, admin approval workflow, SaaS onboarding, or multi-role content publishing.</span>
+            </label><label class="checkpoint" data-label="cover happy path, unhappy path, role-based path, and at least one data-driven path.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-2">
+                <span class="cp-index">02</span>
+                <span class="cp-text">Cover happy path, unhappy path, role-based path, and at least one data-driven path.</span>
+            </label><label class="checkpoint" data-label="use api setup or teardown where it removes unnecessary ui cost from the suite.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-3">
+                <span class="cp-index">03</span>
+                <span class="cp-text">Use API setup or teardown where it removes unnecessary UI cost from the suite.</span>
+            </label><label class="checkpoint" data-label="reuse authentication state and document security precautions for auth artifacts.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-4">
+                <span class="cp-index">04</span>
+                <span class="cp-text">Reuse authentication state and document security precautions for auth artifacts.</span>
+            </label><label class="checkpoint" data-label="use at least one page object or component abstraction where it clearly improves maintainability.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-5">
+                <span class="cp-index">05</span>
+                <span class="cp-text">Use at least one page object or component abstraction where it clearly improves maintainability.</span>
+            </label><label class="checkpoint" data-label="add either a bdd layer for the most business-critical flows or a written explanation for why bdd is not the right fit.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-6">
+                <span class="cp-index">06</span>
+                <span class="cp-text">Add either a BDD layer for the most business-critical flows or a written explanation for why BDD is not the right fit.</span>
+            </label><label class="checkpoint" data-label="run the project in ci and keep trace-based debugging available on failure.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-7">
+                <span class="cp-index">07</span>
+                <span class="cp-text">Run the project in CI and keep trace-based debugging available on failure.</span>
+            </label><label class="checkpoint" data-label="write a readme that explains architecture, folder layout, commands, browser matrix, and framework choices.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-8">
+                <span class="cp-index">08</span>
+                <span class="cp-text">Write a README that explains architecture, folder layout, commands, browser matrix, and framework choices.</span>
+            </label><label class="checkpoint" data-label="validate yourself against the hero checklist below and close only the gaps that are still real.">
+                <input type="checkbox" data-checkpoint-id="capstone-cp-9">
+                <span class="cp-index">09</span>
+                <span class="cp-text">Validate yourself against the hero checklist below and close only the gaps that are still real.</span>
+            </label>
+            </div>
+            <div class="notes-wrap">
+                <label for="note-capstone">Notes for this module</label>
+                <textarea id="note-capstone" data-note-id="capstone" placeholder="Capture decisions, bugs you hit, useful commands, architecture notes, and follow-ups."></textarea>
+            </div>
+        </section>
+
+    <section class="panel">
+      <h2>Suggested learning order</h2>
+      <p><strong>Best default order:</strong> modules 1 to 4 first, then 5 to choose your structure, then 6 for realistic capability, then 7 if your team wants business-readable BDD, then 8 and 9 for production maturity.</p>
+      <p><strong>Fastest path for most Python test engineers:</strong> Foundations -> Architecture -> Locators -> Pytest -> Advanced Playwright -> Scale -> Capstone. Add BDD only when it genuinely improves communication.</p>
+      <p class="footer-note">Tip: use the notes boxes to capture commands, selector rules, framework choices, failure patterns, and interview-ready explanations of your architecture decisions.</p>
+    </section>
+  </div>
+
+  <script>
+    const STORAGE_PREFIX = 'pw-python-zero-to-hero:';
+    const checkboxes = Array.from(document.querySelectorAll('input[type="checkbox"][data-checkpoint-id]'));
+    const notes = Array.from(document.querySelectorAll('textarea[data-note-id]'));
+    const modules = Array.from(document.querySelectorAll('.module'));
+    const searchInput = document.getElementById('search');
+    const globalFill = document.getElementById('global-progress-fill');
+    const completedCount = document.getElementById('completed-count');
+    const progressPercent = document.getElementById('progress-percent');
+    let filterMode = 'all';
+
+    function loadState() {
+      checkboxes.forEach(cb => {
+        const key = STORAGE_PREFIX + 'cb:' + cb.dataset.checkpointId;
+        cb.checked = localStorage.getItem(key) === '1';
+        syncCheckpointClass(cb);
+        cb.addEventListener('change', () => {
+          localStorage.setItem(key, cb.checked ? '1' : '0');
+          syncCheckpointClass(cb);
+          updateAll();
+        });
+      });
+
+      notes.forEach(note => {
+        const key = STORAGE_PREFIX + 'note:' + note.dataset.noteId;
+        note.value = localStorage.getItem(key) || '';
+        note.addEventListener('input', () => localStorage.setItem(key, note.value));
+      });
+    }
+
+    function syncCheckpointClass(cb) {
+      const wrap = cb.closest('.checkpoint');
+      if (!wrap) return;
+      wrap.classList.toggle('completed', cb.checked);
+    }
+
+    function updateAll() {
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      const pct = total ? Math.round(done / total * 100) : 0;
+      completedCount.textContent = String(done);
+      progressPercent.textContent = pct + '%';
+      globalFill.style.width = pct + '%';
+
+      modules.forEach(module => {
+        const id = module.dataset.moduleId;
+        const moduleBoxes = Array.from(module.querySelectorAll('input[type="checkbox"][data-checkpoint-id]'));
+        const moduleDone = moduleBoxes.filter(cb => cb.checked).length;
+        const modulePct = moduleBoxes.length ? Math.round(moduleDone / moduleBoxes.length * 100) : 0;
+        const fill = document.querySelector(`[data-module-fill="${id}"]`);
+        const text = document.querySelector(`[data-module-text="${id}"]`);
+        if (fill) fill.style.width = modulePct + '%';
+        if (text) text.textContent = `${moduleDone} / ${moduleBoxes.length}`;
+      });
+
+      applyFilters();
+    }
+
+    function matchesSearch(text) {
+      const q = searchInput.value.trim().toLowerCase();
+      return !q || text.includes(q);
+    }
+
+    function applyFilters() {
+      modules.forEach(module => {
+        const moduleText = module.textContent.toLowerCase();
+        let visibleCount = 0;
+        module.querySelectorAll('.checkpoint').forEach(cp => {
+          const cb = cp.querySelector('input[type="checkbox"]');
+          const matchesMode = filterMode === 'all' || (filterMode === 'remaining' && !cb.checked) || (filterMode === 'done' && cb.checked);
+          const matchesQuery = matchesSearch(cp.textContent.toLowerCase()) || matchesSearch(moduleText);
+          const visible = matchesMode && matchesQuery;
+          cp.classList.toggle('hidden-by-filter', !visible);
+          if (visible) visibleCount += 1;
+        });
+
+        const moduleMatches = matchesSearch(moduleText);
+        const shouldHideModule = visibleCount === 0 && !moduleMatches;
+        module.classList.toggle('hidden-by-filter', shouldHideModule);
+      });
+    }
+
+    function setFilter(mode) {
+      filterMode = mode;
+      document.getElementById('filter-all').classList.toggle('active-filter', mode === 'all');
+      document.getElementById('filter-remaining').classList.toggle('active-filter', mode === 'remaining');
+      document.getElementById('filter-done').classList.toggle('active-filter', mode === 'done');
+      applyFilters();
+    }
+
+    document.getElementById('filter-all').addEventListener('click', () => setFilter('all'));
+    document.getElementById('filter-remaining').addEventListener('click', () => setFilter('remaining'));
+    document.getElementById('filter-done').addEventListener('click', () => setFilter('done'));
+    searchInput.addEventListener('input', applyFilters);
+
+    document.querySelectorAll('.toggle-module').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const module = document.querySelector(`.module[data-module-id="${btn.dataset.moduleId}"]`);
+        if (!module) return;
+        const boxes = Array.from(module.querySelectorAll('input[type="checkbox"][data-checkpoint-id]'));
+        const allChecked = boxes.every(cb => cb.checked);
+        boxes.forEach(cb => {
+          cb.checked = !allChecked;
+          localStorage.setItem(STORAGE_PREFIX + 'cb:' + cb.dataset.checkpointId, cb.checked ? '1' : '0');
+          syncCheckpointClass(cb);
+        });
+        updateAll();
+      });
+    });
+
+    document.getElementById('reset-progress').addEventListener('click', () => {
+      if (!confirm('Reset all checklist progress and notes for this tracker?')) return;
+      Object.keys(localStorage)
+        .filter(key => key.startsWith(STORAGE_PREFIX))
+        .forEach(key => localStorage.removeItem(key));
+      loadState();
+      notes.forEach(note => note.value = '');
+      updateAll();
+    });
+
+    document.getElementById('copy-summary').addEventListener('click', async () => {
+      const lines = [];
+      const total = checkboxes.length;
+      const done = checkboxes.filter(cb => cb.checked).length;
+      lines.push(`Playwright Python tracker progress: ${done} / ${total} (${Math.round(done / total * 100)}%)`);
+      modules.forEach(module => {
+        const title = module.querySelector('h2')?.textContent || 'Module';
+        const boxes = Array.from(module.querySelectorAll('input[type="checkbox"][data-checkpoint-id]'));
+        const moduleDone = boxes.filter(cb => cb.checked).length;
+        lines.push(`- ${title}: ${moduleDone} / ${boxes.length}`);
+      });
+      const text = lines.join('
+');
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Progress summary copied to clipboard.');
+      } catch (e) {
+        alert(text);
+      }
+    });
+
+    loadState();
+    updateAll();
+  </script>
+</body>
+</html>

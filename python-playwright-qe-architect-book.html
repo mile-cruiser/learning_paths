@@ -1,0 +1,2461 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Python Playwright Quality Architect Book</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5f6b76;
+      --line: #d9e0e7;
+      --soft: #f4f7fa;
+      --panel: #ffffff;
+      --accent: #2f7d32;
+      --accent2: #7a4b00;
+      --warn: #fff7df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.58;
+    }
+    .cover {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: #17202a;
+      color: #fff;
+      padding: 48px 28px;
+      border-bottom: 8px solid #63a46c;
+    }
+    .wrap, main { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: 42px; margin: 0 0 16px; letter-spacing: 0; }
+    h2 { font-size: 28px; margin: 0 0 14px; }
+    h3 { font-size: 21px; margin: 18px 0 8px; }
+    h4 { font-size: 16px; margin: 14px 0 6px; }
+    p { margin: 0 0 12px; }
+    main { padding: 24px; }
+    section, article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    article { page-break-before: always; }
+    .subtitle { max-width: 860px; color: #dfe7ef; font-size: 18px; }
+    .print { margin-top: 24px; }
+    button {
+      padding: 10px 14px;
+      border: 1px solid #fff;
+      border-radius: 6px;
+      background: #fff;
+      color: #17202a;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+    .note {
+      background: var(--warn);
+      border: 1px solid #ecd089;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .diagram {
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      page-break-inside: avoid;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .node {
+      border: 1px solid #98abc0;
+      background: #fff;
+      border-radius: 6px;
+      padding: 9px 10px;
+      min-width: 130px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .arrow { color: var(--muted); font-weight: 700; }
+    .layers { display: grid; gap: 8px; max-width: 820px; }
+    .layer {
+      border: 1px solid #98abc0;
+      background: #fff;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li { margin: 6px 0; }
+    .box { font-family: "Courier New", monospace; font-weight: 700; margin-right: 6px; }
+    pre {
+      background: #111827;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    code { font-family: "Courier New", monospace; }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 9px; vertical-align: top; text-align: left; }
+    th { background: #eef3f7; }
+    .score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .score div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; }
+    .toc ol { columns: 2; }
+    .small { color: var(--muted); font-size: 14px; }
+    @media (max-width: 860px) {
+      .grid, .grid-3, .split, .score { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      h1 { font-size: 32px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .cover { min-height: 100vh; }
+      section, article { border: 0; border-radius: 0; margin: 0 0 14px; }
+      button { display: none; }
+      a { color: #000; text-decoration: none; }
+      .diagram, pre, table, .card { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div class="wrap">
+      <span class="tag">Personal Book</span>
+      <h1>Python + Playwright Quality Architect Book</h1>
+      <p class="subtitle">A printable offline study book for learning Python, pytest, Playwright, API-assisted testing, trace-based debugging, reporting, CI, governance, and lean quality automation architecture.</p>
+      <p class="subtitle">Use it as a modern automation companion to the Java Selenium book. This book favors clarity, fixtures, browser context isolation, Playwright-native waiting, and evidence-rich failures.</p>
+      <div class="print"><button onclick="window.print()">Print or Save as PDF</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#how">How to Use This Book</a></li>
+        <li><a href="#map">Quality Architect Learning Map</a></li>
+        <li><a href="#scrum-quality">Modern Scrum Quality Ownership</a></li>
+        <li><a href="#python-runtime">Python Runtime and Project Setup</a></li>
+        <li><a href="#python-language">Python Language Basics for Team-Owned Automation</a></li>
+        <li><a href="#python-oop">Python OOP, Dataclasses, Typing, and Exceptions</a></li>
+        <li><a href="#python-files-config">Python Collections, Files, JSON/CSV, Config, and Utilities</a></li>
+        <li><a href="#python-packaging">Python Packaging, Virtual Environments, and Dependency Management</a></li>
+        <li><a href="#python-test-framework-landscape">Python Test Framework Landscape</a></li>
+        <li><a href="#advanced-python-architecture">Advanced Python for Quality Automation Architecture</a></li>
+        <li><a href="#pytest-foundations">pytest Foundations</a></li>
+        <li><a href="#pytest-fixtures-hooks">pytest Fixtures, Hooks, Markers, and Parametrization</a></li>
+        <li><a href="#pytest-parallel-rerun">pytest Parallel Execution, Reruns, and Failure Handling</a></li>
+        <li><a href="#playwright-foundations">Playwright Python Foundations</a></li>
+        <li><a href="#playwright-locators">Playwright Locators, Assertions, and Auto-Waiting</a></li>
+        <li><a href="#playwright-contexts">Playwright Browser Contexts, Auth State, and Isolation</a></li>
+        <li><a href="#playwright-interactions">Playwright Browser Interactions</a></li>
+        <li><a href="#playwright-framework-design">Playwright Framework Design</a></li>
+        <li><a href="#playwright-framework-styles">Playwright Framework Styles</a></li>
+        <li><a href="#api-assisted">API-Assisted UI Testing</a></li>
+        <li><a href="#test-data-architecture">Test Data Architecture</a></li>
+        <li><a href="#reporting-evidence">Reporting and Evidence Architecture</a></li>
+        <li><a href="#playwright-debugging">Playwright Traces, Screenshots, Videos, and Debugging</a></li>
+        <li><a href="#azure-devops">Azure DevOps Reporting</a></li>
+        <li><a href="#jenkins-cicd">Jenkins CI/CD</a></li>
+        <li><a href="#reporting-alternatives">Reporting Alternatives</a></li>
+        <li><a href="#advanced-execution">Advanced Playwright Execution</a></li>
+        <li><a href="#advanced-playwright-capabilities">Advanced Playwright Capabilities</a></li>
+        <li><a href="#playwright-boundaries">Playwright Boundaries and Specialized Tools</a></li>
+        <li><a href="#logging-architecture">Logging Architecture</a></li>
+        <li><a href="#python-qe-service">Python Quality Utility Service</a></li>
+        <li><a href="#qe-governance">Quality Governance and Enterprise Execution</a></li>
+        <li><a href="#non-functional">Non-Functional Testing Awareness</a></li>
+        <li><a href="#architecture">Framework Architecture Blueprints</a></li>
+        <li><a href="#principles">Quality Architect Thinking</a></li>
+        <li><a href="#capstone">Capstone Portfolio Project</a></li>
+        <li><a href="#appendix-python">Appendix A. Quick Python Reference</a></li>
+        <li><a href="#appendix-pytest">Appendix B. Quick pytest Reference</a></li>
+        <li><a href="#appendix-playwright">Appendix C. Quick Playwright Reference</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+      </ol>
+    </section>
+
+    <section id="how">
+      <h2>How to Use This Book</h2>
+      <p>This book is written for a learner with basic programming knowledge who wants to become strong enough to design automation like a quality architect inside a modern scrum team. Read slowly. Type examples. Break examples on purpose. Then repair them and write down what you learned.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Study Rhythm</h3>
+          <ul class="checklist">
+            <li><span class="box">[ ]</span>Read one chapter and explain it out loud in simple words.</li>
+            <li><span class="box">[ ]</span>Type the code example by hand.</li>
+            <li><span class="box">[ ]</span>Complete the mini-lab and acceptance criteria.</li>
+            <li><span class="box">[ ]</span>Save evidence: trace, screenshot, report, log, or command output.</li>
+            <li><span class="box">[ ]</span>Write one architecture note: what decision did I make and why?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Mastery Score</h3>
+          <div class="score">
+            <div><strong>Beginner</strong><br>You can explain the topic and run a small example.</div>
+            <div><strong>Practitioner</strong><br>You can use it in a project and debug common failures.</div>
+            <div><strong>Architect Ready</strong><br>You can set standards, explain tradeoffs, and review another person's design.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><strong>Internet note:</strong> Public-site browser exercises need internet. Python theory, examples, diagrams, architecture, and checklists remain useful offline.</div>
+      <div class="grid">
+        <div class="card">
+          <h3>Self-Review Questions</h3>
+          <p>Use these questions at the end of every chapter, even when the chapter has extra topic-specific questions.</p>
+          <ol>
+            <li>Can I explain this topic to a school student using a simple example?</li>
+            <li>Can I show where this topic belongs in a real Python Playwright framework?</li>
+            <li>Can I name one common mistake and how an architect would prevent it?</li>
+            <li>Can I prove completion with code, a diagram, evidence, or an ADR?</li>
+          </ol>
+        </div>
+        <div class="card">
+          <h3>Mastery Checklist</h3>
+          <ul class="checklist">
+            <li><span class="box">[ ]</span><strong>Beginner:</strong> I understand the words and can run a small example.</li>
+            <li><span class="box">[ ]</span><strong>Practitioner:</strong> I can use the topic in a project and debug normal failures.</li>
+            <li><span class="box">[ ]</span><strong>Architect Ready:</strong> I can set a team standard, explain tradeoffs, and review someone else's implementation.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <article id="map">
+      <h2>1. Quality Architect Learning Map</h2>
+      <p><strong>School-kid explanation:</strong> A quality architect is not a separate person who owns all testing alone. A quality architect designs the roads, signs, rules, and repair plan so the whole scrum team can build, test, debug, and release safely.</p>
+      <p><strong>Architect guidance:</strong> Python + Playwright architecture should be powerful but lean. Use pytest fixtures, browser contexts, Playwright locators, traces, and API setup before inventing heavy wrappers.</p>
+      <div class="diagram">
+        <h3>Diagram: Python Automation Project Architecture</h3>
+        <div class="layers">
+          <div class="layer">tests: pytest scenario intent and assertions</div>
+          <div class="layer">fixtures: browser, context, page, user, data, cleanup</div>
+          <div class="layer">screens/pages: Playwright locators and page behavior</div>
+          <div class="layer">services: API clients, setup helpers, contract checks</div>
+          <div class="layer">core: config, logging, evidence, utilities</div>
+          <div class="layer">ci/reports: JUnit XML, HTML, trace, screenshots, videos, artifacts</div>
+        </div>
+      </div>
+      <h3>Architect Questions</h3>
+      <ul>
+        <li>Can a new test be written without copying browser setup?</li>
+        <li>Can fixtures prepare and clean data without hiding too much behavior?</li>
+        <li>Can every failure explain test name, environment, browser, data, trace, screenshot, and error?</li>
+        <li>Can the framework run locally, in CI, in parallel, and in cloud execution without test rewrites?</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Draw your future Python Playwright framework layers.</li>
+        <li><span class="box">[ ]</span>Write three ADR titles: fixture strategy, evidence strategy, API setup strategy.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can describe how Python, pytest, Playwright, API setup, reporting, and CI connect.</li></ul>
+    </article>
+
+    <article id="scrum-quality">
+      <h2>2. Modern Scrum Quality Ownership</h2>
+      <p><strong>School-kid explanation:</strong> In a modern scrum team, quality is not thrown over a wall to one special role. The same team that understands the requirement also helps shape acceptance criteria, writes product code, writes automation, runs tests, investigates failures, and keeps tests healthy.</p>
+      <p><strong>Why the whole team owns this:</strong> Automation is part of product engineering. If a test fails, the team should ask whether the product is broken, the test is broken, the data is wrong, the environment is unstable, or the framework needs repair. The answer may involve any team member.</p>
+      <div class="diagram">
+        <h3>Diagram: Scrum Team Quality Ownership Flow</h3>
+        <div class="flow">
+          <div class="node">Refinement</div><div class="arrow">-&gt;</div>
+          <div class="node">Development</div><div class="arrow">-&gt;</div>
+          <div class="node">Automation</div><div class="arrow">-&gt;</div>
+          <div class="node">CI Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Team Triage</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Requirement-to-Automation Evidence Flow</h3>
+        <div class="flow">
+          <div class="node">Requirement</div><div class="arrow">-&gt;</div>
+          <div class="node">Acceptance Criteria</div><div class="arrow">-&gt;</div>
+          <div class="node">Test Strategy</div><div class="arrow">-&gt;</div>
+          <div class="node">Automated Checks</div><div class="arrow">-&gt;</div>
+          <div class="node">Release Evidence</div>
+        </div>
+      </div>
+      <h3>Sample Refinement Checklist</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Acceptance criteria are clear, testable, and agreed by the scrum team.</li>
+        <li><span class="box">[ ]</span>Test data needs are known: seeded data, dynamic data, cleanup, and privacy rules.</li>
+        <li><span class="box">[ ]</span>UI has stable locator contracts such as accessible names or <code>data-testid</code>.</li>
+        <li><span class="box">[ ]</span>API setup/cleanup support is identified where browser-only setup would be slow.</li>
+        <li><span class="box">[ ]</span>Observability exists: logs, API response, error message, trace, screenshot, and report evidence.</li>
+        <li><span class="box">[ ]</span>CI evidence is defined: smoke, regression, browser matrix, artifacts, and quality gate.</li>
+      </ul>
+      <div class="diagram">
+        <h3>Diagram: Failed Automation Triage Ownership Flow</h3>
+        <div class="flow">
+          <div class="node">Failed Check</div><div class="arrow">-&gt;</div>
+          <div class="node">Inspect Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Classify Cause</div><div class="arrow">-&gt;</div>
+          <div class="node">Owning Team Fixes</div><div class="arrow">-&gt;</div>
+          <div class="node">Prevent Repeat</div>
+        </div>
+      </div>
+      <h3>Failure Triage Table</h3>
+      <table>
+        <tr><th>Cause</th><th>Signal</th><th>Team Action</th></tr>
+        <tr><td>Product defect</td><td>User-visible behavior violates acceptance criteria.</td><td>Fix product code and keep/extend the test.</td></tr>
+        <tr><td>Test defect</td><td>Automation asserts the wrong behavior or uses brittle timing.</td><td>Fix the test and review framework rules.</td></tr>
+        <tr><td>Data issue</td><td>Record missing, duplicate, dirty, expired, or shared across tests.</td><td>Fix data setup, uniqueness, cleanup, or seed policy.</td></tr>
+        <tr><td>Environment issue</td><td>Service down, deployment incomplete, configuration mismatch.</td><td>Stabilize environment and improve readiness checks.</td></tr>
+        <tr><td>Tool/framework issue</td><td>Browser install, dependency, fixture, report, or CI artifact failure.</td><td>Fix framework/tooling and add evidence for future diagnosis.</td></tr>
+      </table>
+      <h3>Developer Pull Request Checklist</h3>
+      <pre><code>Feature + automation PR checklist:
+[ ] Requirement and acceptance criteria are linked.
+[ ] Product code and automation are reviewed together.
+[ ] Locators/test IDs or accessible names are stable.
+[ ] Test data setup and cleanup are clear.
+[ ] API-assisted setup is used where it reduces slow UI setup.
+[ ] Trace, screenshot, logs, and report evidence are available on failure.
+[ ] Failed automation ownership is assigned to the feature/component team.
+[ ] CI quality gate impact is understood.</code></pre>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain how refinement, implementation, automation, execution, failure triage, and maintenance are shared by the scrum team.</li>
+        <li>You can classify failed automation into product, test, data, environment, or framework causes.</li>
+        <li>You can write a refinement checklist that makes automation easier before code is written.</li>
+      </ul>
+    </article>
+
+    <article id="python-runtime">
+      <h2>3. Python Runtime and Project Setup</h2>
+      <p><strong>School-kid explanation:</strong> Python code is a recipe. The Python interpreter is the cook that reads the recipe and performs the steps. A project is the kitchen where recipes, ingredients, tools, and rules are organized.</p>
+      <p><strong>Why the scrum team cares:</strong> Automation fails before the first test if Python versions, paths, packages, or project folders are messy. A clean setup makes local runs and CI runs predictable for everyone who builds or debugs the feature.</p>
+      <div class="diagram">
+        <h3>Diagram: Python Execution and Package/Import Flow</h3>
+        <div class="flow">
+          <div class="node">.py File</div><div class="arrow">-&gt;</div>
+          <div class="node">Python Interpreter</div><div class="arrow">-&gt;</div>
+          <div class="node">Imports Packages</div><div class="arrow">-&gt;</div>
+          <div class="node">Runs Code</div><div class="arrow">-&gt;</div>
+          <div class="node">Returns Result</div>
+        </div>
+      </div>
+      <h3>Core Setup Terms</h3>
+      <table>
+        <tr><th>Term</th><th>Meaning</th><th>Team Use</th></tr>
+        <tr><td>Python interpreter</td><td>The program that runs Python code.</td><td>Runs pytest, tools, API scripts, and utilities.</td></tr>
+        <tr><td>Script</td><td>A file such as <code>run_health_check.py</code>.</td><td>Useful for small team quality tools.</td></tr>
+        <tr><td>Module</td><td>A Python file that can be imported.</td><td><code>config.py</code>, <code>api_client.py</code>, <code>login_screen.py</code>.</td></tr>
+        <tr><td>Package</td><td>A folder of modules.</td><td>Organizes framework code into layers.</td></tr>
+      </table>
+      <h3>Project Structure Example</h3>
+      <pre><code>playwright_qe/
+  pyproject.toml
+  requirements.txt
+  tests/
+  pages/
+  fixtures/
+  services/
+  core/
+  data/
+  reports/</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Running tests with a different Python version locally and in CI.</li>
+        <li>Keeping helper code in random folders that cannot be imported cleanly.</li>
+        <li>Using absolute machine paths inside tests.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a project folder layout on paper.</li>
+        <li><span class="box">[ ]</span>Explain where tests, screen objects, API clients, and config belong.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can explain interpreter, script, module, package, import, and project structure.</li></ul>
+      <div class="score"><div><strong>Beginner</strong><br>Runs Python scripts.</div><div><strong>Practitioner</strong><br>Organizes importable packages.</div><div><strong>Architect Ready</strong><br>Designs a project layout that local and CI runs share.</div></div>
+    </article>
+
+    <article id="python-language">
+      <h2>4. Python Language Basics for Team-Owned Automation</h2>
+      <p><strong>School-kid explanation:</strong> Variables are labeled boxes, strings are text, conditions make choices, loops repeat work, and functions give names to reusable actions.</p>
+      <p><strong>Architect guidance:</strong> Framework code should read like a clear explanation. A test named <code>test_admin_can_create_task</code> is more useful than one named <code>test_001</code>.</p>
+      <pre><code>def build_task_title(prefix: str) -&gt; str:
+    return f"{prefix}-automation"
+
+priority = "high"
+if priority == "high":
+    print("Run in smoke suite")
+
+for role in ["admin", "manager", "viewer"]:
+    print(f"Create user for {role}")</code></pre>
+      <h3>Functions for QE</h3>
+      <p>A function should do one clear job. Good helpers include <code>load_config()</code>, <code>unique_email()</code>, and <code>create_user_via_api()</code>. Weak helpers hide too much, such as <code>do_everything_for_test()</code>.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Writing long test functions that include setup, UI steps, API calls, and cleanup all together.</li>
+        <li>Using unclear variable names such as <code>x</code>, <code>temp</code>, or <code>data1</code>.</li>
+        <li>Returning different kinds of values from the same helper.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write a function that returns a unique task title.</li>
+        <li><span class="box">[ ]</span>Write a loop that prints test case names for three user roles.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can use variables, strings, conditions, loops, and functions to build small quality automation helpers.</li></ul>
+    </article>
+
+    <article id="python-oop">
+      <h2>5. Python OOP, Dataclasses, Typing, and Exceptions</h2>
+      <p><strong>School-kid explanation:</strong> A class is a blueprint, and an object is something built from that blueprint. A dataclass is a simple blueprint for data. Type hints are labels that tell readers what kind of value to expect.</p>
+      <p><strong>Architect guidance:</strong> Use classes when they represent a stable idea: screen objects, API clients, config, evidence, or data models. Prefer composition over deep inheritance. A screen object can receive a Playwright <code>Page</code> instead of inheriting from a giant base class.</p>
+      <h3>Python dataclass Model</h3>
+      <pre><code>from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class TestUser:
+    username: str
+    password: str
+    role: str
+
+admin = TestUser(username="admin_1", password="secret", role="admin")</code></pre>
+      <h3>Custom Exception Example</h3>
+      <pre><code>class FrameworkError(Exception):
+    """Base error for automation framework failures."""
+
+class ConfigError(FrameworkError):
+    """Raised when required configuration is missing."""
+
+class EvidenceError(FrameworkError):
+    """Raised when trace, screenshot, video, or log evidence cannot be saved."""
+
+def require_config_value(config: dict, key: str) -&gt; str:
+    if key not in config:
+        raise ConfigError(f"Missing required config key: {key}")
+    return config[key]</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Creating base classes for everything before there is a real need.</li>
+        <li>Ignoring type hints, then passing the wrong object into fixtures or screens.</li>
+        <li>Catching every exception and hiding the original failure.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a frozen dataclass for <code>TaskData</code>.</li>
+        <li><span class="box">[ ]</span>Create <code>ConfigError</code> and raise it when <code>base_url</code> is missing.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design simple data models, use typing, and create custom exception classes without overengineering.</li></ul>
+    </article>
+
+    <article id="python-files-config">
+      <h2>6. Python Collections, Files, JSON/CSV, Config, and Utilities</h2>
+      <p><strong>School-kid explanation:</strong> Lists hold many items, dictionaries hold key/value facts, files store information outside the program, and config tells tests how to behave in each environment.</p>
+      <h3>Config Reader and JSON/CSV Reader</h3>
+      <pre><code>import csv
+import json
+from pathlib import Path
+
+def load_json(path: str) -&gt; dict:
+    with Path(path).open(encoding="utf-8") as file:
+        return json.load(file)
+
+def read_csv_rows(path: str) -&gt; list[dict]:
+    with Path(path).open(newline="", encoding="utf-8") as file:
+        return list(csv.DictReader(file))
+
+config = load_json("config/qa.json")
+base_url = config["base_url"]</code></pre>
+      <p><strong>Architect guidance:</strong> Validate configuration before tests start. A missing URL should fail with <code>ConfigError</code>, not with a confusing browser timeout ten minutes later.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Putting passwords or tokens in JSON committed to source control.</li>
+        <li>Letting invalid data files fail deep inside UI steps.</li>
+        <li>Mixing environment config with test data.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write a JSON config with <code>base_url</code>, <code>browser</code>, and <code>timeout</code>.</li>
+        <li><span class="box">[ ]</span>Write validation rules for required config keys.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can read JSON/CSV safely, validate config, and separate config from test data.</li></ul>
+    </article>
+
+    <article id="python-packaging">
+      <h2>7. Python Packaging, Virtual Environments, and Dependency Management</h2>
+      <p><strong>School-kid explanation:</strong> A virtual environment is a clean toolbox for one project. It keeps this project's tools separate from other projects.</p>
+      <pre><code>python -m venv .venv
+.venv\Scripts\activate
+pip install pytest playwright pytest-html pytest-xdist pytest-rerunfailures
+playwright install
+pip freeze &gt; requirements.txt</code></pre>
+      <h3>pyproject.toml and requirements.txt</h3>
+      <p><code>requirements.txt</code> is simple and common in automation projects. <code>pyproject.toml</code> is a modern project configuration file. A team can use either, but the decision must be documented and used consistently in local and CI setup.</p>
+      <pre><code>[project]
+name = "playwright-qe-framework"
+version = "0.1.0"
+dependencies = [
+  "pytest",
+  "playwright",
+  "pytest-html",
+  "pytest-xdist"
+]</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Installing packages globally and then wondering why CI cannot reproduce the run.</li>
+        <li>Forgetting <code>playwright install</code> after installing the Python package.</li>
+        <li>Using different dependency versions across team members.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write the setup commands a new team member should run.</li>
+        <li><span class="box">[ ]</span>Explain whether your capstone uses <code>requirements.txt</code> or <code>pyproject.toml</code>.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can create a <code>venv</code>, install dependencies with <code>pip</code>, and explain dependency reproducibility.</li></ul>
+    </article>
+
+    <article id="python-test-framework-landscape">
+      <h2>8. Python Test Framework Landscape: pytest, unittest, nose, and nose2</h2>
+      <p><strong>School-kid explanation:</strong> Python has more than one way to organize tests. Think of test frameworks as different school notebook systems. Some are modern and easy to arrange, some are built into Python, and some are older systems you may still find in old projects.</p>
+      <p><strong>Architect guidance:</strong> This book uses <code>pytest</code> as the main framework because it fits Playwright well: fixtures are clean, parametrization is simple, plugins are strong, and reports integrate nicely with CI. But architects must recognize <code>unittest</code>, <code>nose</code>, <code>nosetests</code>, and <code>nose2</code> because real companies often have legacy test suites.</p>
+      <div class="diagram">
+        <h3>Diagram: Python Test Framework Landscape</h3>
+        <div class="flow">
+          <div class="node">Python Testing</div><div class="arrow">-&gt;</div>
+          <div class="node">pytest: main path</div><div class="arrow">|</div>
+          <div class="node">unittest: built-in</div><div class="arrow">|</div>
+          <div class="node">nose/nosetests: legacy</div><div class="arrow">|</div>
+          <div class="node">nose2: unittest plugins</div>
+        </div>
+      </div>
+      <h3>Comparison Table</h3>
+      <table>
+        <tr><th>Framework</th><th>What It Is</th><th>Where You See It</th><th>Architect Recommendation</th></tr>
+        <tr><td>pytest</td><td>Modern Python test framework with fixtures, markers, plugins, and simple assertions.</td><td>New Python automation, Playwright projects, API tests, utility testing.</td><td>Primary choice for this book and most new Playwright frameworks.</td></tr>
+        <tr><td>unittest</td><td>Python's built-in class-based testing framework using <code>TestCase</code>.</td><td>Standard-library style tests, older enterprise projects, library code.</td><td>Understand it and maintain it, but prefer pytest for new Playwright work.</td></tr>
+        <tr><td>nose / nosetests</td><td>Older test runner that extended unittest-style testing.</td><td>Legacy projects that have not modernized.</td><td>Treat as legacy; do not choose for a new framework.</td></tr>
+        <tr><td>nose2</td><td>A successor-style framework built around unittest plus plugins.</td><td>Some projects that wanted nose-like plugin behavior.</td><td>Architect-awareness topic, not the main Playwright path.</td></tr>
+        <tr><td>pytest-bdd</td><td>A pytest plugin for Gherkin/BDD scenarios.</td><td>Teams that need business-readable examples.</td><td>Use when collaboration needs BDD; avoid ceremony-only adoption.</td></tr>
+      </table>
+      <h3>unittest vs pytest Execution Style</h3>
+      <div class="diagram">
+        <h3>Diagram: unittest vs pytest Execution Style</h3>
+        <div class="split">
+          <div class="card"><strong>unittest</strong><br>Class inherits <code>TestCase</code><br><code>setUp</code> prepares data<br><code>self.assertEqual</code> checks result</div>
+          <div class="card"><strong>pytest</strong><br>Plain function or class<br>Fixtures prepare data<br>Normal <code>assert</code> checks result</div>
+        </div>
+      </div>
+      <h3>Small unittest.TestCase Example</h3>
+      <pre><code>import unittest
+
+class LoginRulesTest(unittest.TestCase):
+    def setUp(self):
+        self.valid_user = {"username": "admin", "active": True}
+
+    def test_active_user_can_login(self):
+        self.assertTrue(self.valid_user["active"])
+
+if __name__ == "__main__":
+    unittest.main()</code></pre>
+      <h3>Equivalent pytest Function Example</h3>
+      <pre><code>def test_active_user_can_login():
+    valid_user = {"username": "admin", "active": True}
+    assert valid_user["active"] is True</code></pre>
+      <h3>Simple pytest Test Running Legacy-Style Assertion</h3>
+      <pre><code>import unittest
+
+def test_legacy_assertion_still_possible():
+    case = unittest.TestCase()
+    case.assertEqual("Dashboard", "Dashboard")</code></pre>
+      <p>This does not mean new pytest tests should be written like unittest. It means pytest can often coexist while a team migrates old tests gradually.</p>
+      <h3>Legacy Framework Migration Decision Flow</h3>
+      <div class="diagram">
+        <h3>Diagram: Legacy Framework Migration Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Find Legacy Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Still Valuable?</div><div class="arrow">-&gt;</div>
+          <div class="node">Keep Intent</div><div class="arrow">-&gt;</div>
+          <div class="node">Move Setup to Fixtures</div><div class="arrow">-&gt;</div>
+          <div class="node">Retire Old Runner</div>
+        </div>
+      </div>
+      <h3>Migration Pseudocode</h3>
+      <pre><code># Migration rule:
+# 1. Keep the test intent.
+# 2. Keep useful assertions.
+# 3. Move repeated setUp/tearDown logic into pytest fixtures.
+# 4. Replace class inheritance only when it makes the test clearer.
+# 5. Do not rewrite everything at once without business value.
+
+@pytest.fixture
+def active_user(api_client):
+    user = api_client.create_user(active=True)
+    yield user
+    api_client.delete_user(user.id)
+
+def test_active_user_can_login(active_user):
+    assert active_user.active is True</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Choosing <code>nose</code> for a new project because an old project used it.</li>
+        <li>Rewriting thousands of legacy tests before deciding which tests still protect real value.</li>
+        <li>Mixing pytest fixtures and unittest inheritance in confusing ways without a migration policy.</li>
+        <li>Calling a migration successful when reports, CI commands, and evidence are worse than before.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Rewrite the <code>unittest.TestCase</code> example as a pytest function.</li>
+        <li><span class="box">[ ]</span>Write a migration checklist for a project that still uses <code>nosetests</code>.</li>
+        <li><span class="box">[ ]</span>Write one ADR: "pytest as primary framework for Playwright automation."</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why this book uses pytest as the primary framework.</li>
+        <li>You can identify <code>unittest</code>, <code>nose</code>, <code>nosetests</code>, <code>nose2</code>, and <code>pytest-bdd</code>.</li>
+        <li>You can review a legacy test suite and suggest a safe migration path toward pytest.</li>
+      </ul>
+      <h3>Self-Review Questions</h3>
+      <ol>
+        <li>Why is <code>pytest</code> usually better for new Playwright Python frameworks?</li>
+        <li>Why should an architect still understand <code>unittest</code>?</li>
+        <li>Why should <code>nose</code> / <code>nosetests</code> be treated as legacy knowledge?</li>
+        <li>What should be preserved during migration: framework style or business test intent?</li>
+      </ol>
+      <h3>Mastery Checklist</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can name pytest, unittest, nose, nose2, and pytest-bdd.</div>
+        <div><strong>Practitioner</strong><br>I can read legacy unittest or nose-style tests and run pytest examples.</div>
+        <div><strong>Architect Ready</strong><br>I can choose pytest for new work and design a safe migration path for legacy suites.</div>
+      </div>
+    </article>
+
+    <article id="advanced-python-architecture">
+      <h2>9. Advanced Python for Quality Automation Architecture</h2>
+      <p><strong>School-kid explanation:</strong> Advanced Python is not magic. It is a set of stronger tools. A decorator wraps a function. A context manager cleans up after work. A generator gives one item at a time. A cache remembers stable answers. These tools help a scrum team build automation that is clean, fast, and easier to repair.</p>
+      <p><strong>Architect guidance:</strong> Use advanced Python only when it makes the framework clearer, safer, or easier to maintain. Do not add clever code to impress people. The best framework code can be explained to the whole team.</p>
+      <div class="diagram">
+        <h3>Diagram: Advanced Python Concept Map</h3>
+        <div class="flow">
+          <div class="node">Decorators</div><div class="arrow">|</div>
+          <div class="node">Context Managers</div><div class="arrow">|</div>
+          <div class="node">Typing</div><div class="arrow">|</div>
+          <div class="node">Mocks</div><div class="arrow">|</div>
+          <div class="node">Caching</div><div class="arrow">-&gt;</div>
+          <div class="node">Quality Architecture</div>
+        </div>
+      </div>
+
+      <h3>Decorators</h3>
+      <p>A decorator wraps a function to add behavior before or after it runs. In quality automation, decorators can measure time, log steps, add retry policy to safe utilities, or attach evidence metadata.</p>
+      <div class="diagram">
+        <h3>Diagram: Decorator Wrapping Flow</h3>
+        <div class="flow">
+          <div class="node">Call Function</div><div class="arrow">-&gt;</div>
+          <div class="node">Decorator Before</div><div class="arrow">-&gt;</div>
+          <div class="node">Original Function</div><div class="arrow">-&gt;</div>
+          <div class="node">Decorator After</div><div class="arrow">-&gt;</div>
+          <div class="node">Return Result</div>
+        </div>
+      </div>
+      <h4>Timing Decorator</h4>
+      <pre><code>from functools import wraps
+from time import perf_counter
+
+def timed_step(name: str):
+    def decorator(func):
+        @wraps(func)
+        def wrapper(*args, **kwargs):
+            start = perf_counter()
+            try:
+                return func(*args, **kwargs)
+            finally:
+                elapsed = perf_counter() - start
+                print(f"{name} took {elapsed:.2f}s")
+        return wrapper
+    return decorator
+
+@timed_step("create user by API")
+def create_user(api_client, role: str):
+    return api_client.create_user(role=role)</code></pre>
+
+      <h3>Context Managers</h3>
+      <p>A context manager owns a resource for a short time and cleans it up automatically. The <code>with</code> statement is useful for evidence capture, temporary files, browser cleanup, logs, and safe resources.</p>
+      <div class="diagram">
+        <h3>Diagram: Context Manager Resource Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Enter with</div><div class="arrow">-&gt;</div>
+          <div class="node">Prepare Resource</div><div class="arrow">-&gt;</div>
+          <div class="node">Use Resource</div><div class="arrow">-&gt;</div>
+          <div class="node">Cleanup</div><div class="arrow">-&gt;</div>
+          <div class="node">Exit</div>
+        </div>
+      </div>
+      <h4>Evidence Context Manager</h4>
+      <pre><code>from contextlib import contextmanager
+from pathlib import Path
+
+@contextmanager
+def evidence_folder(test_name: str):
+    folder = Path("reports") / test_name
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        yield folder
+    finally:
+        print(f"Evidence saved under {folder}")
+
+def test_login(page):
+    with evidence_folder("test_login") as folder:
+        page.goto("https://app.example/login")
+        page.screenshot(path=folder / "login-page.png")</code></pre>
+
+      <h3>Generators, Iterators, and Comprehensions</h3>
+      <p>An iterator gives values one by one. A generator is a simple way to create an iterator using <code>yield</code>. This helps when reading large report files or test data without loading everything into memory.</p>
+      <h4>Generator for Reading Large Report Rows</h4>
+      <pre><code>import csv
+from pathlib import Path
+
+def iter_report_rows(path: str):
+    with Path(path).open(newline="", encoding="utf-8") as file:
+        reader = csv.DictReader(file)
+        for row in reader:
+            yield row
+
+failed_tests = [
+    row["test_name"]
+    for row in iter_report_rows("reports/results.csv")
+    if row["status"] == "failed"
+]
+
+failure_count_by_suite = {
+    row["suite"]: int(row["failures"])
+    for row in iter_report_rows("reports/suites.csv")
+}</code></pre>
+
+      <h3>Advanced Typing</h3>
+      <p>Typing helps the team understand contracts before code runs. It is especially useful for configuration, report adapters, API clients, and reusable internal packages.</p>
+      <h4>TypedDict Config Shape and Literal Values</h4>
+      <pre><code>from typing import Literal, Optional, TypedDict
+
+BrowserName = Literal["chromium", "firefox", "webkit"]
+EnvironmentName = Literal["qa", "stage", "prod"]
+
+class RunConfig(TypedDict):
+    base_url: str
+    browser: BrowserName
+    environment: EnvironmentName
+    timeout_seconds: int
+    grid_url: Optional[str]</code></pre>
+      <h4>Protocol Report Adapter and Generic Result Wrapper</h4>
+      <pre><code>from typing import Generic, Protocol, TypeVar
+
+class ReportAdapter(Protocol):
+    def attach_text(self, name: str, text: str) -&gt; None: ...
+    def attach_file(self, name: str, path: str) -&gt; None: ...
+
+T = TypeVar("T")
+
+class Result(Generic[T]):
+    def __init__(self, value: T, source: str):
+        self.value = value
+        self.source = source
+
+def publish_failure(adapter: ReportAdapter, error: Exception) -&gt; None:
+    adapter.attach_text("error", str(error))</code></pre>
+      <h4>ABC vs Protocol</h4>
+      <pre><code>from abc import ABC, abstractmethod
+
+class EvidenceStore(ABC):
+    @abstractmethod
+    def save(self, name: str, content: bytes) -&gt; str:
+        raise NotImplementedError
+
+# ABC is useful when you want explicit inheritance.
+# Protocol is useful when you care about behavior, not inheritance.</code></pre>
+      <h4>property Example</h4>
+      <pre><code>class TestRun:
+    def __init__(self, total: int, failed: int):
+        self.total = total
+        self.failed = failed
+
+    @property
+    def pass_rate(self) -&gt; float:
+        if self.total == 0:
+            return 0.0
+        return (self.total - self.failed) / self.total</code></pre>
+
+      <h3>Mocking, monkeypatch, and Dependency Injection</h3>
+      <p>Mocking replaces a dependency in a test. Dependency injection means passing dependencies in instead of creating them secretly inside a class. Together, they make utilities easier to test.</p>
+      <div class="diagram">
+        <h3>Diagram: Dependency Injection Flow</h3>
+        <div class="flow">
+          <div class="node">Test Chooses Dependency</div><div class="arrow">-&gt;</div>
+          <div class="node">Inject into Service</div><div class="arrow">-&gt;</div>
+          <div class="node">Service Uses Contract</div><div class="arrow">-&gt;</div>
+          <div class="node">Easy to Mock</div>
+        </div>
+      </div>
+      <h4>mock.patch and monkeypatch</h4>
+      <pre><code>from unittest.mock import patch
+
+def read_secret(name: str) -&gt; str:
+    import os
+    return os.environ[name]
+
+def test_read_secret_with_patch():
+    with patch.dict("os.environ", {"API_TOKEN": "fake-token"}):
+        assert read_secret("API_TOKEN") == "fake-token"
+
+def test_read_secret_with_monkeypatch(monkeypatch):
+    monkeypatch.setenv("API_TOKEN", "fake-token")
+    assert read_secret("API_TOKEN") == "fake-token"</code></pre>
+      <h4>Dependency Injection Example</h4>
+      <pre><code>class QualityGate:
+    def __init__(self, report_adapter: ReportAdapter):
+        self.report_adapter = report_adapter
+
+    def block_if_critical_failed(self, critical_failed: int) -&gt; bool:
+        if critical_failed &gt; 0:
+            self.report_adapter.attach_text("quality-gate", "BLOCK")
+            return True
+        return False</code></pre>
+
+      <h3>Async Python and Playwright Sync vs Async API</h3>
+      <p><code>async</code>, <code>await</code>, and <code>asyncio</code> allow Python to wait for slow work without blocking everything. Playwright Python offers both sync API and async API. For most team automation, the sync API is easier to teach and maintain. Use async when your framework already needs async service calls, high-concurrency tooling, or integration with async application code.</p>
+      <div class="diagram">
+        <h3>Diagram: Sync vs Async Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Team Learning?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use sync API</div><div class="arrow">|</div>
+          <div class="node">Async app/tooling?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use async API</div>
+        </div>
+      </div>
+      <h4>Async API Client Example</h4>
+      <pre><code>import asyncio
+import httpx
+
+async def get_health(base_url: str) -&gt; dict:
+    async with httpx.AsyncClient(base_url=base_url) as client:
+        response = await client.get("/health")
+        response.raise_for_status()
+        return response.json()
+
+health = asyncio.run(get_health("https://api.example"))</code></pre>
+      <h4>Playwright Sync vs Async Comparison</h4>
+      <pre><code># sync API: simpler for most test teams
+def test_login_sync(page):
+    page.goto("https://app.example")
+
+# async API: useful when the framework is async end-to-end
+async def test_login_async(async_page):
+    await async_page.goto("https://app.example")</code></pre>
+
+      <h3>CLI Utilities, Environment Variables, and Secrets</h3>
+      <p>A quality framework often includes command-line tools: summarize reports, check release readiness, generate test data, or validate config. Secrets should come from environment variables or secret stores, not committed files.</p>
+      <h4>argparse CLI Runner and Environment Variable Secret Reader</h4>
+      <pre><code>import argparse
+import os
+
+def get_required_secret(name: str) -&gt; str:
+    value = os.getenv(name)
+    if not value:
+        raise ConfigError(f"Missing environment variable: {name}")
+    return value
+
+parser = argparse.ArgumentParser()
+parser.add_argument("--environment", choices=["qa", "stage"], required=True)
+parser.add_argument("--junit", required=True)
+args = parser.parse_args()
+
+token = get_required_secret("API_TOKEN")
+print(f"Checking release readiness for {args.environment}")</code></pre>
+
+      <h3>uv, pip, venv, and the Quality Toolchain</h3>
+      <p><code>pip</code> and <code>venv</code> are common and important. <code>uv</code> is a modern fast tool that can create environments, manage dependencies, lock versions, and run commands. A quality architect should understand both old and modern workflows.</p>
+      <div class="diagram">
+        <h3>Diagram: Quality Toolchain Flow</h3>
+        <div class="flow">
+          <div class="node">uv/pip</div><div class="arrow">-&gt;</div>
+          <div class="node">ruff</div><div class="arrow">-&gt;</div>
+          <div class="node">black</div><div class="arrow">-&gt;</div>
+          <div class="node">mypy</div><div class="arrow">-&gt;</div>
+          <div class="node">pre-commit</div><div class="arrow">-&gt;</div>
+          <div class="node">CI Gate</div>
+        </div>
+      </div>
+      <h4>uv Commands</h4>
+      <pre><code>uv init
+uv add pytest playwright pytest-html pytest-xdist pytest-rerunfailures
+uv add --dev ruff black mypy pre-commit
+uv run playwright install
+uv run pytest
+uv sync
+
+# legacy requirements compatibility
+uv venv
+uv pip install -r requirements.txt
+uv pip sync requirements.txt</code></pre>
+      <h4>ruff, black, mypy, pre-commit Commands</h4>
+      <pre><code>uv run ruff check .
+uv run black .
+uv run mypy .
+uv run pre-commit install
+uv run pre-commit run --all-files</code></pre>
+
+      <h3>Internal Package Design</h3>
+      <p>Reusable team automation code should be packaged clearly. A small internal package makes imports stable and lets multiple tests share config, API clients, evidence, and quality gates without copy-paste.</p>
+      <h4>Internal Package Layout</h4>
+      <pre><code>quality_automation/
+  pyproject.toml
+  src/
+    quality_automation/
+      config/
+      evidence/
+      api/
+      reports/
+      caching/
+      cli/
+  tests/
+    unit/
+    integration/</code></pre>
+
+      <h3>Caching Concepts for Automation Frameworks</h3>
+      <p><strong>Beginner meaning:</strong> A cache remembers an expensive answer so you do not repeat work. If reading a schema file takes time and the schema does not change during a run, caching it can help. If user data changes often, caching it can make tests lie.</p>
+      <div class="diagram">
+        <h3>Diagram: Cache Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Expensive Lookup?</div><div class="arrow">-&gt;</div>
+          <div class="node">Stable Data?</div><div class="arrow">-&gt;</div>
+          <div class="node">Cache</div><div class="arrow">|</div>
+          <div class="node">Mutable/Test State?</div><div class="arrow">-&gt;</div>
+          <div class="node">Do Not Cache</div>
+        </div>
+      </div>
+      <h4>Safe and Risky Caches</h4>
+      <table>
+        <tr><th>Cache Candidate</th><th>Safe?</th><th>Reason</th></tr>
+        <tr><td>Immutable config</td><td>Usually safe</td><td>Stable for one test run.</td></tr>
+        <tr><td>Schema files</td><td>Usually safe</td><td>Static metadata.</td></tr>
+        <tr><td>Browser/device matrix metadata</td><td>Usually safe</td><td>Does not change during a run.</td></tr>
+        <tr><td>API token retrieval</td><td>Sometimes safe</td><td>Needs expiry and refresh rules.</td></tr>
+        <tr><td>User sessions</td><td>Risky</td><td>Can expire or leak between tests.</td></tr>
+        <tr><td>Mutable test data</td><td>Risky</td><td>Can make tests assert old state.</td></tr>
+        <tr><td>Changing API responses</td><td>Risky</td><td>Can hide product behavior.</td></tr>
+      </table>
+      <h4>lru_cache, Dictionary Cache, and TTL Cache Pseudocode</h4>
+      <pre><code>from functools import lru_cache
+from time import monotonic
+
+@lru_cache(maxsize=8)
+def load_schema(name: str) -&gt; dict:
+    return load_json(f"schemas/{name}.json")
+
+DEVICE_CACHE: dict[str, dict] = {}
+
+def get_device_profile(name: str) -&gt; dict:
+    if name not in DEVICE_CACHE:
+        DEVICE_CACHE[name] = load_json(f"devices/{name}.json")
+    return DEVICE_CACHE[name]
+
+TOKEN_CACHE = {"value": None, "expires_at": 0.0}
+
+def get_token(auth_client):
+    if TOKEN_CACHE["value"] and TOKEN_CACHE["expires_at"] &gt; monotonic():
+        return TOKEN_CACHE["value"]
+    token = auth_client.create_token()
+    TOKEN_CACHE["value"] = token.value
+    TOKEN_CACHE["expires_at"] = monotonic() + token.ttl_seconds
+    return token.value</code></pre>
+      <h4>Cache Invalidation Rule</h4>
+      <p>Cache only stable, reusable data; never cache data that makes tests lie. In parallel tests, avoid shared mutable caches unless the cache is read-only, thread/process safe, and clearly reset between runs.</p>
+
+      <h3>External Caches: Memcached, Redis, and Test Environment Behavior</h3>
+      <p><strong>Beginner meaning:</strong> A local Python cache lives inside one Python process. An external cache lives outside the test process, usually as a separate service. Memcached, sometimes called memcache, is an external in-memory key/value cache. Redis is another common external cache/store. Applications use these tools to remember expensive answers such as sessions, permissions, feature flags, prices, lookup data, API responses, or computed results.</p>
+      <p><strong>Architect guidance:</strong> External cache behavior can make UI/API automation look flaky when the product is actually serving stale cached data. The scrum team should understand cache keys, TTL, invalidation rules, and test-environment safety before blaming Playwright or pytest.</p>
+      <div class="diagram">
+        <h3>Diagram: Local Cache vs External Cache</h3>
+        <div class="split">
+          <div class="card"><strong>Local Python cache</strong><br><code>lru_cache</code>, dictionary cache, TTL object.<br>Lives inside one test process and disappears when the process ends.</div>
+          <div class="card"><strong>External distributed cache</strong><br>Memcached, memcache, Redis.<br>Shared by application servers, tests, workers, and sometimes multiple environments.</div>
+        </div>
+      </div>
+      <h4>Cache-Affected Product Behavior</h4>
+      <table>
+        <tr><th>Example</th><th>Symptom in Automation</th><th>Likely Cache Question</th></tr>
+        <tr><td>Role/permission change</td><td>User still cannot see the new menu.</td><td>Was the permission cache invalidated for this user?</td></tr>
+        <tr><td>Stale feature flag</td><td>UI still shows old behavior after flag update.</td><td>Does the feature flag cache refresh by TTL or explicit invalidation?</td></tr>
+        <tr><td>Stale product price or lookup value</td><td>API and UI disagree about displayed value.</td><td>Which layer cached the lookup?</td></tr>
+        <tr><td>Logout/session behavior</td><td>User still appears logged in after logout.</td><td>Is the session cache cleared or expired?</td></tr>
+        <tr><td>Old API response</td><td>Test sees previous state after update.</td><td>Is an API response cached by key or route?</td></tr>
+      </table>
+      <div class="diagram">
+        <h3>Diagram: Cache-Affected Automation Failure Flow</h3>
+        <div class="flow">
+          <div class="node">Test Updates Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Application Cache Still Old</div><div class="arrow">-&gt;</div>
+          <div class="node">UI/API Shows Stale State</div><div class="arrow">-&gt;</div>
+          <div class="node">Automation Fails</div><div class="arrow">-&gt;</div>
+          <div class="node">Team Checks Cache Evidence</div>
+        </div>
+      </div>
+      <h4>External Cache Testing Decision Flow</h4>
+      <div class="diagram">
+        <h3>Diagram: External Cache Testing Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Need Fresh State?</div><div class="arrow">-&gt;</div>
+          <div class="node">Unique Data Key</div><div class="arrow">-&gt;</div>
+          <div class="node">Explicit Invalidation?</div><div class="arrow">-&gt;</div>
+          <div class="node">Non-Prod Clear Endpoint</div><div class="arrow">|</div>
+          <div class="node">Wait TTL Only If Needed</div>
+        </div>
+      </div>
+      <h4>Pseudo Cache-Clear API Call for Non-Prod Only</h4>
+      <pre><code>def clear_cache_key(api_client, environment: str, cache_key: str):
+    if environment == "prod":
+        raise FrameworkError("Never clear cache through test hooks in production")
+
+    response = api_client.post(
+        "/test-support/cache/clear",
+        json={"cache_key": cache_key},
+    )
+    assert response.status_code == 204</code></pre>
+      <h4>pytest Fixture That Clears a Specific Test Cache Key After Test</h4>
+      <pre><code>import pytest
+from uuid import uuid4
+
+@pytest.fixture
+def isolated_permission_cache_key(api_client, environment):
+    cache_key = f"permission:test-user:{uuid4()}"
+    yield cache_key
+    clear_cache_key(api_client, environment, cache_key)</code></pre>
+      <h4>Permission Update Scenario Requiring Cache Invalidation</h4>
+      <pre><code>def test_admin_permission_update_is_visible(page, api_client, environment, isolated_permission_cache_key):
+    user = api_client.create_user(role="viewer", cache_key=isolated_permission_cache_key)
+    api_client.update_permissions(user.id, permissions=["TASK_CREATE"])
+
+    # Prefer explicit non-prod invalidation over sleeping for cache expiry.
+    clear_cache_key(api_client, environment, isolated_permission_cache_key)
+
+    page.goto(f"https://app.example/users/{user.id}")
+    expect(page.get_by_role("button", name="Create task")).to_be_visible()</code></pre>
+      <h4>Memcached/Redis Usage Warning Block</h4>
+      <pre><code># Architect warning:
+# Do not use Memcached or Redis as hidden test state storage for parallel tests.
+# Prefer explicit API setup, unique test data, and clear cleanup.
+# If the application uses Memcached/Redis, collect cache evidence when failures
+# look like stale permissions, feature flags, sessions, prices, or API responses.</code></pre>
+      <h4>Evidence Checklist for Cache-Related Failures</h4>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Cache key or key pattern involved.</li>
+        <li><span class="box">[ ]</span>TTL and expected refresh/invalidation rule.</li>
+        <li><span class="box">[ ]</span>User, role, feature flag, environment, and test data id.</li>
+        <li><span class="box">[ ]</span>API request/response before and after invalidation.</li>
+        <li><span class="box">[ ]</span>UI screenshot or trace showing stale state.</li>
+        <li><span class="box">[ ]</span>Whether Memcached, memcache, Redis, CDN, browser storage, or application memory cache was involved.</li>
+      </ul>
+      <h4>External Cache Anti-Patterns</h4>
+      <ul>
+        <li>Clearing all cache in a shared QA environment and disrupting other team members.</li>
+        <li>Manually clearing cache before every test to hide product cache invalidation bugs.</li>
+        <li>Using Memcached or Redis as test state storage for parallel tests.</li>
+        <li>Caching mutable test data and relying on cached state from previous tests.</li>
+        <li>Waiting for TTL in every test instead of designing explicit testability hooks for non-prod environments.</li>
+      </ul>
+      <p><strong>Architect rule:</strong> External cache should be part of the team's testability discussion. Use unique test data keys, avoid shared cached state, prefer API setup/cleanup and explicit invalidation where supported, and use a test-only cache-clear endpoint only in non-production environments.</p>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using decorators so heavily that the test's real behavior is hidden.</li>
+        <li>Mocking every dependency and accidentally testing only mocks.</li>
+        <li>Choosing async because it sounds advanced, not because the framework needs it.</li>
+        <li>Caching mutable test data and creating false passes or false failures.</li>
+        <li>Clearing external cache globally instead of using specific cache keys and non-prod-safe invalidation.</li>
+        <li>Skipping code quality tools until the framework is already hard to clean up.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a timing decorator and use it on an API setup helper.</li>
+        <li><span class="box">[ ]</span>Create an evidence context manager that writes screenshots under a test folder.</li>
+        <li><span class="box">[ ]</span>Define a <code>Protocol</code> for a report adapter and inject it into a quality gate.</li>
+        <li><span class="box">[ ]</span>Mock an environment variable using <code>mock.patch</code> and pytest <code>monkeypatch</code>.</li>
+        <li><span class="box">[ ]</span>Design a cache policy for config, schema, token, and test data.</li>
+        <li><span class="box">[ ]</span>Write a cache-related failure triage note for stale permissions, stale feature flag, or session behavior.</li>
+        <li><span class="box">[ ]</span>Write a <code>uv</code>-based setup command list and quality toolchain commands.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain decorators, context managers, generators, comprehensions, typing contracts, mocking, dependency injection, async Python, CLI utilities, secrets, uv, quality tools, internal packages, and caching in quality automation terms.</li>
+        <li>You can choose sync vs async Playwright based on team needs rather than fashion.</li>
+        <li>You can design safe caches and explain cache invalidation risk in parallel automation.</li>
+        <li>You can explain how Memcached, memcache, Redis, external cache, distributed cache, cache key, and TTL can affect automation failures.</li>
+        <li>You can define a code quality toolchain with <code>ruff</code>, <code>black</code>, <code>mypy</code>, and <code>pre-commit</code>.</li>
+      </ul>
+      <h3>Self-Review Questions</h3>
+      <ol>
+        <li>What behavior should a decorator add, and when would it hide too much?</li>
+        <li>Which framework resources need context manager cleanup?</li>
+        <li>Where would <code>Protocol</code> be better than inheritance?</li>
+        <li>What should never be cached in a test framework?</li>
+        <li>How would you explain <code>uv</code> to a teammate who only knows <code>pip</code>?</li>
+      </ol>
+      <h3>Mastery Checklist</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can recognize advanced Python features and explain their purpose.</div>
+        <div><strong>Practitioner</strong><br>I can use them in helpers, services, reports, and tests without hiding behavior.</div>
+        <div><strong>Architect Ready</strong><br>I can set team standards for typing, mocking, async, dependency management, quality tools, packaging, and caching.</div>
+      </div>
+    </article>
+
+    <article id="pytest-foundations">
+      <h2>10. pytest Foundations</h2>
+      <p><strong>School-kid explanation:</strong> pytest is the test organizer. It finds tests, runs them, checks assertions, prepares fixtures, and reports what passed or failed.</p>
+      <div class="diagram">
+        <h3>Diagram: pytest Execution Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Discover Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Resolve Fixtures</div><div class="arrow">-&gt;</div>
+          <div class="node">Run Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Teardown Fixtures</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Result</div>
+        </div>
+      </div>
+      <pre><code>from playwright.sync_api import expect
+
+def test_page_title(page):
+    page.goto("https://example.com")
+    expect(page).to_have_title("Example Domain")</code></pre>
+      <h3>Discovery Rules</h3>
+      <p>pytest normally discovers files named <code>test_*.py</code> and functions named <code>test_*</code>. Clear names are part of architecture because reports become easier to understand.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using vague test names that do not explain behavior.</li>
+        <li>Writing many assertions without messages or clear intent.</li>
+        <li>Depending on test execution order.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write three test names that describe business behavior.</li>
+        <li><span class="box">[ ]</span>Run one passing and one failing assertion.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can explain test discovery, assertions, and the pytest lifecycle.</li></ul>
+    </article>
+
+    <article id="pytest-fixtures-hooks">
+      <h2>11. pytest Fixtures, Hooks, Markers, and Parametrization</h2>
+      <p><strong>School-kid explanation:</strong> A fixture is a helper that prepares the table before an experiment and cleans it afterward. Hooks let pytest call your code at special moments. Markers label tests. Parametrization runs the same test with different data.</p>
+      <div class="diagram">
+        <h3>Diagram: pytest Fixture Scope and Cleanup Flow</h3>
+        <div class="flow">
+          <div class="node">Fixture Setup</div><div class="arrow">-&gt;</div>
+          <div class="node">yield Value</div><div class="arrow">-&gt;</div>
+          <div class="node">Test Uses Value</div><div class="arrow">-&gt;</div>
+          <div class="node">Cleanup After yield</div>
+        </div>
+      </div>
+      <h3>conftest.py Structure and Fixture with yield Cleanup</h3>
+      <pre><code># conftest.py
+import pytest
+from playwright.sync_api import sync_playwright
+
+@pytest.fixture
+def test_user(api_client):
+    user = api_client.create_user(role="admin")
+    yield user
+    api_client.delete_user(user.id)
+
+@pytest.fixture
+def run_metadata(request):
+    return {"test_name": request.node.name, "marker": list(request.node.iter_markers())}</code></pre>
+      <h3>pytest Markers and Parametrization</h3>
+      <div class="diagram">
+        <h3>Diagram: Data-Driven pytest Execution Flow</h3>
+        <div class="flow">
+          <div class="node">Param Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Same Test Function</div><div class="arrow">-&gt;</div>
+          <div class="node">Multiple Cases</div><div class="arrow">-&gt;</div>
+          <div class="node">Separate Results</div>
+        </div>
+      </div>
+      <pre><code>import pytest
+
+@pytest.mark.smoke
+@pytest.mark.parametrize("role,can_create", [
+    ("admin", True),
+    ("viewer", False),
+])
+def test_task_creation_permission(role, can_create, users):
+    user = users.with_role(role)
+    assert user.can_create_task is can_create</code></pre>
+      <div class="diagram">
+        <h3>Diagram: pytest Hooks/Reporting Flow</h3>
+        <div class="flow">
+          <div class="node">Test Event</div><div class="arrow">-&gt;</div>
+          <div class="node">pytest Hook</div><div class="arrow">-&gt;</div>
+          <div class="node">Collect Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Artifact</div>
+        </div>
+      </div>
+      <h3>pytest Hook for Attaching Evidence</h3>
+      <pre><code>def pytest_runtest_makereport(item, call):
+    if call.when == "call" and call.excinfo is not None:
+        page = item.funcargs.get("page")
+        if page:
+            screenshot_path = f"reports/screenshots/{item.name}.png"
+            page.screenshot(path=screenshot_path)</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Putting too much hidden behavior inside fixtures.</li>
+        <li>Using session-scoped fixtures for data that tests modify.</li>
+        <li>Creating markers without documenting when to use them.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create fixtures for config, test user, and run metadata.</li>
+        <li><span class="box">[ ]</span>Add markers for smoke, regression, api, ui, and quarantine.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design fixtures with cleanup, use markers, parametrize tests, and explain hook responsibility.</li></ul>
+    </article>
+
+    <article id="pytest-parallel-rerun">
+      <h2>12. pytest Parallel Execution, Reruns, and Failure Handling</h2>
+      <p><strong>School-kid explanation:</strong> Parallel execution is many students doing different worksheets at the same time. They need separate pencils and desks. Rerun means retrying a failed worksheet once, but it must not hide a real mistake.</p>
+      <div class="diagram">
+        <h3>Diagram: pytest Parallel Execution</h3>
+        <div class="flow">
+          <div class="node">pytest-xdist</div><div class="arrow">-&gt;</div>
+          <div class="node">Worker 1</div><div class="arrow">|</div>
+          <div class="node">Worker 2</div><div class="arrow">|</div>
+          <div class="node">Isolated Contexts</div><div class="arrow">-&gt;</div>
+          <div class="node">Merged Report</div>
+        </div>
+      </div>
+      <pre><code>pytest -n 4 -m smoke
+pytest --reruns 1 --reruns-delay 2
+pytest --junitxml=reports/junit.xml --html=reports/report.html</code></pre>
+      <p><strong>Architect guidance:</strong> A rerun is a diagnostic tool, not a broom. If a test passes only on retry, the report should still show that a retry happened. Flaky failures need owner, evidence, and repair date.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Sharing one data record across parallel workers.</li>
+        <li>Using reruns to hide broken waits or unstable test data.</li>
+        <li>Saving all worker artifacts to the same file name.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design artifact names that include worker id and test name.</li>
+        <li><span class="box">[ ]</span>Write a flaky test policy: retry limit, owner, quarantine rule.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can use <code>xdist</code>, rerun plugins, JUnit XML, and failure evidence without hiding risk.</li></ul>
+    </article>
+
+    <article id="playwright-foundations">
+      <h2>13. Playwright Python Foundations</h2>
+      <p><strong>School-kid explanation:</strong> Playwright controls the browser like a careful user. It opens pages, clicks buttons, fills forms, waits for readiness, takes screenshots, records traces, and can also make API requests.</p>
+      <div class="diagram">
+        <h3>Diagram: Playwright Browser/Context/Page Model</h3>
+        <div class="flow">
+          <div class="node">Browser</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser Context</div><div class="arrow">-&gt;</div>
+          <div class="node">Page</div><div class="arrow">-&gt;</div>
+          <div class="node">Locator</div>
+        </div>
+      </div>
+      <pre><code>from playwright.sync_api import expect
+
+def test_example(page):
+    page.goto("https://example.com")
+    expect(page.get_by_role("heading")).to_contain_text("Example Domain")</code></pre>
+      <p><strong>Architect guidance:</strong> Playwright already has strong waiting, contexts, tracing, and locators. Do not wrap every command just to make it look like old Selenium. Add abstractions only when they improve clarity or reduce real duplication.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using CSS selectors when role/text/label locators would be more user-focused.</li>
+        <li>Adding sleeps instead of using Playwright assertions and auto-waiting.</li>
+        <li>Creating a large base page that hides useful Playwright features.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write a test that opens a page and verifies a heading.</li>
+        <li><span class="box">[ ]</span>Explain browser, context, page, and locator in simple words.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can explain the Playwright object model and write a basic Playwright pytest test.</li></ul>
+    </article>
+
+    <article id="playwright-locators">
+      <h2>14. Playwright Locators, Assertions, and Auto-Waiting</h2>
+      <p><strong>School-kid explanation:</strong> A locator is an address for an element. Playwright locators are smart because they keep checking until the element is ready, like looking both ways before crossing the road.</p>
+      <div class="diagram">
+        <h3>Diagram: Locator and Auto-Waiting/Actionability Flow</h3>
+        <div class="flow">
+          <div class="node">Find Locator</div><div class="arrow">-&gt;</div>
+          <div class="node">Check Visible</div><div class="arrow">-&gt;</div>
+          <div class="node">Check Stable</div><div class="arrow">-&gt;</div>
+          <div class="node">Perform Action</div><div class="arrow">-&gt;</div>
+          <div class="node">Assert Result</div>
+        </div>
+      </div>
+      <h3>Playwright Locator and Assertion Examples</h3>
+      <pre><code>from playwright.sync_api import expect
+
+page.get_by_label("Username").fill("standard_user")
+page.get_by_label("Password").fill("secret")
+page.get_by_role("button", name="Login").click()
+
+expect(page.get_by_role("heading", name="Dashboard")).to_be_visible()
+expect(page.get_by_text("Welcome")).to_contain_text("Welcome")</code></pre>
+      <h3>Locator Strategy</h3>
+      <table>
+        <tr><th>Locator</th><th>Use When</th><th>Why</th></tr>
+        <tr><td><code>get_by_role</code></td><td>Buttons, links, headings, inputs.</td><td>Matches how users and accessibility see the page.</td></tr>
+        <tr><td><code>get_by_label</code></td><td>Form fields.</td><td>Encourages accessible labels.</td></tr>
+        <tr><td><code>get_by_test_id</code></td><td>Stable product contract exists.</td><td>Useful for complex UI when user-facing locators are not enough.</td></tr>
+        <tr><td>CSS</td><td>Last resort or internal components.</td><td>Powerful but often tied to implementation details.</td></tr>
+      </table>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using brittle XPath copied from browser developer tools.</li>
+        <li>Expecting auto-waiting to solve bad test data or wrong page state.</li>
+        <li>Checking implementation details instead of user-visible outcomes.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write three locators: role, label, and test id.</li>
+        <li><span class="box">[ ]</span>Rewrite one CSS locator into a user-facing locator.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can choose readable Playwright locators and assertions without hard sleeps.</li></ul>
+    </article>
+
+    <article id="playwright-contexts">
+      <h2>15. Playwright Browser Contexts, Auth State, and Isolation</h2>
+      <p><strong>School-kid explanation:</strong> A browser context is like a fresh browser profile. It has its own cookies, local storage, and session. Two contexts can use the same browser but stay separate.</p>
+      <div class="diagram">
+        <h3>Diagram: Context Isolation</h3>
+        <div class="split">
+          <div class="card">Context A<br>cookies A<br>storage A<br>user admin</div>
+          <div class="card">Context B<br>cookies B<br>storage B<br>user viewer</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Auth Storage State Reuse Flow</h3>
+        <div class="flow">
+          <div class="node">Login Once</div><div class="arrow">-&gt;</div>
+          <div class="node">Save storage state</div><div class="arrow">-&gt;</div>
+          <div class="node">Create New Context</div><div class="arrow">-&gt;</div>
+          <div class="node">Reuse Auth</div>
+        </div>
+      </div>
+      <h3>browser context/auth storage Examples</h3>
+      <pre><code>def test_save_auth_state(browser):
+    context = browser.new_context()
+    page = context.new_page()
+    page.goto("https://app.example/login")
+    page.get_by_label("Username").fill("admin")
+    page.get_by_label("Password").fill("secret")
+    page.get_by_role("button", name="Login").click()
+    context.storage_state(path="auth/admin.json")
+
+def test_reuse_auth_state(browser):
+    context = browser.new_context(storage_state="auth/admin.json")
+    page = context.new_page()
+    page.goto("https://app.example/dashboard")</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Sharing one context across tests that modify state.</li>
+        <li>Saving auth state with expired or environment-specific credentials.</li>
+        <li>Using auth reuse for tests that are supposed to verify login behavior.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Draw when to use fresh auth vs saved storage state.</li>
+        <li><span class="box">[ ]</span>Design a fixture for an authenticated admin context.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can explain context isolation, storage state, and authentication reuse tradeoffs.</li></ul>
+    </article>
+
+    <article id="playwright-interactions">
+      <h2>16. Playwright Browser Interactions</h2>
+      <p><strong>School-kid explanation:</strong> Browser interactions are user actions: clicking, typing, selecting, uploading, downloading, handling dialogs, switching frames, and working with popups.</p>
+      <h3>Upload, Download, Dialog, and Frame Examples</h3>
+      <pre><code># upload
+page.get_by_label("Resume").set_input_files("test-data/resume.pdf")
+
+# download
+with page.expect_download() as download_info:
+    page.get_by_role("button", name="Download").click()
+download = download_info.value
+download.save_as("reports/downloads/report.pdf")
+
+# dialog
+page.on("dialog", lambda dialog: dialog.accept())
+page.get_by_role("button", name="Delete").click()
+
+# frame
+frame = page.frame_locator("iframe[name='payment']")
+frame.get_by_label("Card number").fill("4111111111111111")</code></pre>
+      <h3>Popups and Browser State</h3>
+      <pre><code>with page.expect_popup() as popup_info:
+    page.get_by_role("link", name="Open help").click()
+help_page = popup_info.value
+
+page.evaluate("window.localStorage.setItem('theme', 'dark')")
+theme = page.evaluate("window.localStorage.getItem('theme')")</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Trying to automate the operating system file picker instead of using <code>set_input_files</code>.</li>
+        <li>Forgetting to wait with <code>expect_download</code> or <code>expect_popup</code>.</li>
+        <li>Leaving storage or cookies dirty when test isolation matters.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write pseudocode for upload and download verification.</li>
+        <li><span class="box">[ ]</span>Explain when frame locators are needed.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can automate common browser interactions using Playwright-native APIs.</li></ul>
+    </article>
+
+    <article id="playwright-framework-design">
+      <h2>17. Playwright Framework Design</h2>
+      <p><strong>School-kid explanation:</strong> A framework is not just code. It is a team system: folders, naming rules, fixtures, helpers, evidence, commands, and review standards.</p>
+      <p><strong>Architect guidance:</strong> Playwright frameworks should be lean. Use fixtures and screen objects for clarity. Avoid giant wrapper engines that rename every Playwright command and hide useful behavior.</p>
+      <div class="diagram">
+        <h3>Diagram: Screen Object vs Fixture Ownership</h3>
+        <div class="flow">
+          <div class="node">pytest Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Fixtures Own Setup</div><div class="arrow">-&gt;</div>
+          <div class="node">Screen Object Owns UI</div><div class="arrow">-&gt;</div>
+          <div class="node">Playwright Locator</div>
+        </div>
+      </div>
+      <h3>screen object example</h3>
+      <pre><code>from playwright.sync_api import Page, expect
+
+class LoginScreen:
+    def __init__(self, page: Page):
+        self.page = page
+        self.username = page.get_by_label("Username")
+        self.password = page.get_by_label("Password")
+        self.login_button = page.get_by_role("button", name="Login")
+
+    def open(self, base_url: str) -&gt; "LoginScreen":
+        self.page.goto(f"{base_url}/login")
+        return self
+
+    def login_as(self, username: str, password: str) -&gt; None:
+        self.username.fill(username)
+        self.password.fill(password)
+        self.login_button.click()
+
+    def assert_error_visible(self) -&gt; None:
+        expect(self.page.get_by_role("alert")).to_be_visible()</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Making screen objects responsible for API setup, test data, and reporting.</li>
+        <li>Creating base classes that all screens inherit just to share two helper methods.</li>
+        <li>Hiding Playwright assertions behind unclear custom assertions.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design one screen object with locators and two actions.</li>
+        <li><span class="box">[ ]</span>Write what belongs in fixtures, screens, services, and tests.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design lean Playwright layers without copying heavy Selenium patterns.</li></ul>
+    </article>
+
+    <article id="playwright-framework-styles">
+      <h2>18. Playwright Framework Styles: Screen Objects, Data-Driven, Hybrid, and BDD</h2>
+      <p><strong>School-kid explanation:</strong> Framework style is the way the team organizes tests. Playwright works best when the style is clear, simple, and does not hide Playwright's strengths.</p>
+      <div class="diagram">
+        <h3>Diagram: Playwright Framework Style Map</h3>
+        <div class="flow">
+          <div class="node">Fixtures-first</div><div class="arrow">+</div>
+          <div class="node">Screen Objects</div><div class="arrow">+</div>
+          <div class="node">Data-driven</div><div class="arrow">+</div>
+          <div class="node">BDD where useful</div><div class="arrow">-&gt;</div>
+          <div class="node">Hybrid</div>
+        </div>
+      </div>
+      <h3>Styles Compared</h3>
+      <table>
+        <tr><th>Style</th><th>Use When</th><th>Risk</th></tr>
+        <tr><td>Screen objects</td><td>You need readable UI actions without hiding Playwright.</td><td>Can become giant if workflows are placed inside screens.</td></tr>
+        <tr><td>Page objects</td><td>Team prefers Selenium-like naming.</td><td>May encourage heavier abstraction than needed.</td></tr>
+        <tr><td>Fixtures-first</td><td>Setup/cleanup is important.</td><td>Fixtures can become magical.</td></tr>
+        <tr><td>Data-driven</td><td>Same behavior needs many inputs.</td><td>Huge data files can hide logic.</td></tr>
+        <tr><td>BDD</td><td>Business and delivery teams discuss examples together.</td><td>Extra ceremony if only automation engineers read it.</td></tr>
+      </table>
+      <div class="diagram">
+        <h3>Diagram: pytest-bdd Feature-to-Step-to-Screen-Object Flow</h3>
+        <div class="flow">
+          <div class="node">Feature</div><div class="arrow">-&gt;</div>
+          <div class="node">Scenario</div><div class="arrow">-&gt;</div>
+          <div class="node">Step Function</div><div class="arrow">-&gt;</div>
+          <div class="node">Screen Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Playwright</div>
+        </div>
+      </div>
+      <h3>pytest-bdd Gherkin Feature</h3>
+      <pre><code>Feature: Login
+  Scenario: Valid user logs in
+    Given the login page is open
+    When the user logs in with valid credentials
+    Then the dashboard should be visible</code></pre>
+      <h3>pytest-bdd Step Definitions</h3>
+      <pre><code>from pytest_bdd import given, when, then, scenarios
+from playwright.sync_api import expect
+
+scenarios("features/login.feature")
+
+@given("the login page is open")
+def open_login(page, base_url):
+    LoginScreen(page).open(base_url)
+
+@when("the user logs in with valid credentials")
+def login(page, standard_user):
+    LoginScreen(page).login_as(standard_user.username, standard_user.password)
+
+@then("the dashboard should be visible")
+def dashboard_visible(page):
+    expect(page.get_by_role("heading", name="Dashboard")).to_be_visible()</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using BDD when no business partner reads or helps write scenarios.</li>
+        <li>Putting locators directly in step definitions instead of screen objects.</li>
+        <li>Calling a framework hybrid without defining clear rules.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write one test as plain pytest, parametrized pytest, and Gherkin.</li>
+        <li><span class="box">[ ]</span>Write an ADR choosing your framework style.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can choose between screen objects, page objects, fixtures-first, data-driven, hybrid, and BDD with pytest-bdd.</li></ul>
+    </article>
+
+    <article id="api-assisted">
+      <h2>19. API-Assisted UI Testing</h2>
+      <p><strong>School-kid explanation:</strong> Do not click through ten screens just to prepare test data if an API can do it in one second. Use the browser for the user journey and the API for setup, cleanup, and backend verification.</p>
+      <div class="diagram">
+        <h3>Diagram: API-Assisted UI Test Flow</h3>
+        <div class="flow">
+          <div class="node">API Create</div><div class="arrow">-&gt;</div>
+          <div class="node">UI Action</div><div class="arrow">-&gt;</div>
+          <div class="node">API Verify</div><div class="arrow">-&gt;</div>
+          <div class="node">API Cleanup</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Evidence</div>
+        </div>
+      </div>
+      <h3>API Setup/Cleanup Using Playwright request context</h3>
+      <pre><code>def test_create_task_from_ui(page, playwright, base_url):
+    request = playwright.request.new_context(base_url=base_url)
+    response = request.post("/api/tasks", data={"title": "Review report"})
+    assert response.ok
+    task_id = response.json()["id"]
+
+    page.goto(f"{base_url}/tasks/{task_id}")
+    expect(page.get_by_text("Review report")).to_be_visible()
+
+    request.delete(f"/api/tasks/{task_id}")</code></pre>
+      <p>Teams may also use <code>requests</code> or <code>httpx</code> for API clients. The important design is the same: hide HTTP details in a service client, return clear models, and always clean up data.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using API setup that creates impossible product states.</li>
+        <li>Cleaning up only when the UI test passes.</li>
+        <li>Testing every backend rule through slow browser clicks.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design an API client with create, get, and delete methods.</li>
+        <li><span class="box">[ ]</span>Mark which request/response evidence should be attached on failure.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design API-assisted UI tests that are faster, cleaner, and still realistic.</li></ul>
+    </article>
+
+    <article id="test-data-architecture">
+      <h2>20. Test Data Architecture</h2>
+      <p><strong>School-kid explanation:</strong> Test data is the food your tests eat. If it is stale, shared, or dirty, tests become sick. Good data is clear, unique, valid, and cleaned up.</p>
+      <div class="diagram">
+        <h3>Diagram: Test Data Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Build Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Create in System</div><div class="arrow">-&gt;</div>
+          <div class="node">Use in Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Validate</div><div class="arrow">-&gt;</div>
+          <div class="node">Cleanup</div>
+        </div>
+      </div>
+      <h3>test data builder/factory examples</h3>
+      <pre><code>from dataclasses import dataclass
+from uuid import uuid4
+
+@dataclass(frozen=True)
+class TaskData:
+    title: str
+    priority: str = "Medium"
+
+class TaskDataFactory:
+    @staticmethod
+    def default_task() -&gt; TaskData:
+        return TaskData(title=f"task-{uuid4()}")
+
+    @staticmethod
+    def urgent_task() -&gt; TaskData:
+        return TaskData(title=f"urgent-{uuid4()}", priority="High")</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using one shared user or task in every parallel test.</li>
+        <li>Putting test data builders inside screen objects.</li>
+        <li>Not knowing who owns cleanup when setup fails halfway.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a factory for users and tasks.</li>
+        <li><span class="box">[ ]</span>Write cleanup rules for dynamic data and seeded data.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design builders, factories, unique values, seeded data, dynamic data, and cleanup safely.</li></ul>
+    </article>
+
+    <article id="reporting-evidence">
+      <h2>21. Reporting and Evidence Architecture</h2>
+      <p><strong>School-kid explanation:</strong> A report is not a decoration. It is a detective file. It should help someone understand what happened without rerunning the test immediately.</p>
+      <div class="diagram">
+        <h3>Diagram: Reporting Architecture</h3>
+        <div class="flow">
+          <div class="node">Test Event</div><div class="arrow">-&gt;</div>
+          <div class="node">Evidence Collector</div><div class="arrow">-&gt;</div>
+          <div class="node">Artifacts</div><div class="arrow">-&gt;</div>
+          <div class="node">JUnit/HTML</div><div class="arrow">-&gt;</div>
+          <div class="node">CI Publisher</div>
+        </div>
+      </div>
+      <h3>Minimum Evidence</h3>
+      <table>
+        <tr><th>Evidence</th><th>Why It Matters</th></tr>
+        <tr><td>Test name, marker, owner</td><td>Helps triage and accountability.</td></tr>
+        <tr><td>Environment, browser, project</td><td>Shows where the failure happened.</td></tr>
+        <tr><td>Trace, screenshot, video</td><td>Shows what the user and browser experienced.</td></tr>
+        <tr><td>Console/network/API response</td><td>Helps developers diagnose cause.</td></tr>
+        <tr><td>Retry count</td><td>Shows flakiness instead of hiding it.</td></tr>
+      </table>
+      <h3>Allure/pytest-html/JUnit XML Examples</h3>
+      <pre><code>pytest --junitxml=reports/junit.xml --html=reports/report.html --self-contained-html
+pytest --alluredir=reports/allure-results</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Saving screenshots but not linking them from the report.</li>
+        <li>Creating beautiful reports with no useful debugging evidence.</li>
+        <li>Overwriting artifacts from parallel tests.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design a report folder structure for local and CI runs.</li>
+        <li><span class="box">[ ]</span>Write the evidence required for UI, API, and setup failures.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design Playwright-native evidence reports using trace, screenshot, video, logs, JUnit XML, and HTML.</li></ul>
+    </article>
+
+    <article id="playwright-debugging">
+      <h2>22. Playwright Traces, Screenshots, Videos, and Debugging</h2>
+      <p><strong>School-kid explanation:</strong> A trace is a time machine. It records actions, page snapshots, console messages, network calls, and timing so you can replay the failure story.</p>
+      <div class="diagram">
+        <h3>Diagram: Trace/Screenshot/Video Evidence Flow</h3>
+        <div class="flow">
+          <div class="node">Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Trace</div><div class="arrow">+</div>
+          <div class="node">Screenshot</div><div class="arrow">+</div>
+          <div class="node">Video</div><div class="arrow">+</div>
+          <div class="node">Debug Story</div>
+        </div>
+      </div>
+      <h3>Trace/Screenshot/Video Configuration Examples</h3>
+      <pre><code># pytest.ini
+[pytest]
+addopts = --tracing retain-on-failure --screenshot only-on-failure --video retain-on-failure
+
+# command line
+pytest --headed --slowmo 300
+playwright show-trace reports/traces/test-login.zip</code></pre>
+      <h3>Console and Network Evidence</h3>
+      <pre><code>def test_capture_console(page):
+    messages = []
+    page.on("console", lambda msg: messages.append(msg.text))
+    page.goto("https://app.example")
+    assert "TypeError" not in "\n".join(messages)</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Turning on video for every run without managing storage.</li>
+        <li>Ignoring trace because a screenshot exists.</li>
+        <li>Debugging by adding sleeps instead of inspecting actionability and network evidence.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Define when trace, screenshot, and video are kept.</li>
+        <li><span class="box">[ ]</span>Write a failure triage checklist using trace evidence.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can collect and explain trace, screenshot, video, console, and network evidence.</li></ul>
+    </article>
+
+    <article id="azure-devops">
+      <h2>23. Azure DevOps Reporting</h2>
+      <p><strong>School-kid explanation:</strong> Azure DevOps is a factory board. It runs the tests, stores the results, and keeps the evidence so the team can see build health.</p>
+      <div class="diagram">
+        <h3>Diagram: Azure DevOps Publish Flow</h3>
+        <div class="flow">
+          <div class="node">Install Python</div><div class="arrow">-&gt;</div>
+          <div class="node">Run pytest</div><div class="arrow">-&gt;</div>
+          <div class="node">PublishTestResults</div><div class="arrow">-&gt;</div>
+          <div class="node">Publish Artifacts</div>
+        </div>
+      </div>
+      <h3>Azure Pipeline YAML</h3>
+      <pre><code>steps:
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.12'
+- script: |
+    python -m venv .venv
+    .venv\Scripts\pip install -r requirements.txt
+    .venv\Scripts\playwright install
+    .venv\Scripts\pytest --junitxml=reports/junit.xml --html=reports/report.html
+  displayName: Run Playwright tests
+- task: PublishTestResults@2
+  inputs:
+    testResultsFormat: JUnit
+    testResultsFiles: reports/junit.xml
+- task: PublishPipelineArtifact@1
+  inputs:
+    targetPath: reports
+    artifact: playwright-evidence</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Publishing only JUnit XML and forgetting traces, screenshots, and videos.</li>
+        <li>Not naming artifacts by suite, environment, browser, or build number.</li>
+        <li>Letting secrets appear in logs.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can publish pytest results and Playwright evidence in Azure DevOps.</li></ul>
+    </article>
+
+    <article id="jenkins-cicd">
+      <h2>24. Jenkins CI/CD</h2>
+      <p><strong>School-kid explanation:</strong> Jenkins is a robot helper that can check out code, install tools, run tests, and archive reports whenever the team asks.</p>
+      <div class="diagram">
+        <h3>Diagram: Jenkins Pipeline Flow</h3>
+        <div class="flow">
+          <div class="node">Checkout</div><div class="arrow">-&gt;</div>
+          <div class="node">Install</div><div class="arrow">-&gt;</div>
+          <div class="node">Run pytest</div><div class="arrow">-&gt;</div>
+          <div class="node">Archive Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Quality Gate</div>
+        </div>
+      </div>
+      <h3>Jenkinsfile Example</h3>
+      <pre><code>pipeline {
+  agent any
+  parameters {
+    choice(name: 'BROWSER', choices: ['chromium', 'firefox', 'webkit'])
+    choice(name: 'ENVIRONMENT', choices: ['qa', 'stage'])
+    string(name: 'MARKERS', defaultValue: 'smoke')
+  }
+  stages {
+    stage('Test') {
+      steps {
+        bat 'python -m venv .venv'
+        bat '.venv\\Scripts\\pip install -r requirements.txt'
+        bat '.venv\\Scripts\\playwright install'
+        bat '.venv\\Scripts\\pytest -m %MARKERS% --browser %BROWSER% --junitxml=reports/junit.xml --html=reports/report.html'
+      }
+    }
+  }
+  post {
+    always {
+      junit 'reports/junit.xml'
+      archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true
+    }
+  }
+}</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Hard-coding environment and browser instead of using parameters.</li>
+        <li>Failing the build but not archiving artifacts.</li>
+        <li>Running full regression on every tiny change when smoke would be enough.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design a Jenkins pipeline that installs Playwright, runs pytest, publishes JUnit, and archives evidence.</li></ul>
+    </article>
+
+    <article id="reporting-alternatives">
+      <h2>25. Reporting Alternatives: Allure, ReportPortal, pytest-html</h2>
+      <p><strong>School-kid explanation:</strong> Different reports are different notebooks. Some are simple, some are beautiful, some are dashboards, and some connect deeply to CI.</p>
+      <table>
+        <tr><th>Tool</th><th>Good For</th><th>Tradeoff</th></tr>
+        <tr><td>pytest-html</td><td>Simple offline HTML report.</td><td>Less rich history and analytics.</td></tr>
+        <tr><td>JUnit XML</td><td>CI test result publishing.</td><td>Not a human-friendly evidence report by itself.</td></tr>
+        <tr><td>Allure</td><td>Rich steps, attachments, categories, history.</td><td>Needs setup and report generation.</td></tr>
+        <tr><td>ReportPortal</td><td>Enterprise analytics and flaky tracking.</td><td>More infrastructure and administration.</td></tr>
+        <tr><td>Azure/Jenkins artifacts</td><td>CI storage of trace, screenshot, video, logs.</td><td>Needs naming and retention standards.</td></tr>
+      </table>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Choosing a reporting tool before defining the evidence users need.</li>
+        <li>Using Allure steps for everything and making reports noisy.</li>
+        <li>Not linking trace files from the report or CI artifact summary.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Choose a primary report for local debugging.</li>
+        <li><span class="box">[ ]</span>Choose a CI result format and artifact strategy.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can compare Allure, ReportPortal, pytest-html, JUnit XML, Jenkins, and Azure reporting.</li></ul>
+    </article>
+
+    <article id="advanced-execution">
+      <h2>26. Advanced Playwright Execution: Projects, Parallelism, Sharding, Cloud</h2>
+      <p><strong>School-kid explanation:</strong> Advanced execution means running the same test system in many useful ways: different browsers, multiple workers, separate shards, or cloud machines.</p>
+      <div class="diagram">
+        <h3>Diagram: Parallel/Sharding/Cloud Execution Flow</h3>
+        <div class="flow">
+          <div class="node">pytest Command</div><div class="arrow">-&gt;</div>
+          <div class="node">Projects/Browsers</div><div class="arrow">-&gt;</div>
+          <div class="node">Workers/Shards</div><div class="arrow">-&gt;</div>
+          <div class="node">Cloud/Grid</div><div class="arrow">-&gt;</div>
+          <div class="node">Merged Evidence</div>
+        </div>
+      </div>
+      <pre><code>pytest --browser chromium --browser firefox
+pytest -n 4
+pytest --splits 4 --group 1
+
+# cloud concept: pass endpoint and credentials through environment/config
+PLAYWRIGHT_WS_ENDPOINT=wss://cloud.example/playwright pytest -m smoke</code></pre>
+      <p><strong>Architect guidance:</strong> Local is best for quick debugging. CI parallelism is best for regular feedback. Cloud is best when you need many browsers, devices, operating systems, or hosted videos. The tests should not care where the browser runs.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Mixing data between parallel workers.</li>
+        <li>Hard-coding cloud credentials in code.</li>
+        <li>Running every local debug attempt in paid cloud execution.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can explain projects, parallelism, sharding, cloud execution, and artifact merging.</li></ul>
+    </article>
+
+    <article id="advanced-playwright-capabilities">
+      <h2>27. Advanced Playwright Capabilities: Devices, Network, Docker, and Debug Tooling</h2>
+      <p><strong>School-kid explanation:</strong> Playwright can pretend to be different browsers, screen sizes, places, languages, and network situations. It can also watch or change network traffic, run inside Docker, and help you discover good locators with debugging tools.</p>
+      <p><strong>Architect guidance:</strong> These powers should be used with purpose. Device emulation is useful for responsive behavior, but it is not the same as a real phone in a user's hand. Network mocking is useful for controlled scenarios, but it should not replace enough real integration coverage. Docker is useful for repeatable CI, but versions must be pinned carefully.</p>
+
+      <h3>Device, Mobile, and Environment Emulation</h3>
+      <p>Device emulation means Playwright creates a browser context with mobile-like settings: viewport, user agent, device scale factor, touch support, locale, timezone, geolocation, permissions, color scheme, offline mode, and JavaScript behavior. This is excellent for checking responsive layouts and browser behavior. It is not a physical device lab.</p>
+      <div class="diagram">
+        <h3>Diagram: Device and Environment Emulation Flow</h3>
+        <div class="flow">
+          <div class="node">Choose Device/Profile</div><div class="arrow">-&gt;</div>
+          <div class="node">Create Context</div><div class="arrow">-&gt;</div>
+          <div class="node">Apply Viewport/Locale/Permissions</div><div class="arrow">-&gt;</div>
+          <div class="node">Run Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Collect Evidence</div>
+        </div>
+      </div>
+      <h4>Mobile/Tablet Emulation Example</h4>
+      <pre><code>from playwright.sync_api import expect
+
+def test_mobile_menu(playwright):
+    iphone = playwright.devices["iPhone 13"]
+    browser = playwright.chromium.launch()
+    context = browser.new_context(**iphone, locale="en-US", timezone_id="Asia/Kolkata")
+    page = context.new_page()
+
+    page.goto("https://app.example")
+    page.get_by_role("button", name="Menu").click()
+    expect(page.get_by_role("navigation")).to_be_visible()
+
+    context.close()
+    browser.close()</code></pre>
+      <h4>Geolocation, Permissions, Dark Mode, Offline, and JavaScript Disabled</h4>
+      <pre><code>context = browser.new_context(
+    viewport={"width": 390, "height": 844},
+    geolocation={"latitude": 12.9716, "longitude": 77.5946},
+    permissions=["geolocation"],
+    color_scheme="dark",
+    offline=False,
+    java_script_enabled=True,
+)
+
+offline_context = browser.new_context(offline=True)
+no_js_context = browser.new_context(java_script_enabled=False)</code></pre>
+      <h4>Device Emulation Rules</h4>
+      <ul>
+        <li>Use emulation for layout, touch, locale, permission, timezone, and offline checks.</li>
+        <li>Use real devices or cloud device farms for hardware, OS, browser-version, and device-specific confidence.</li>
+        <li>Do not claim "mobile certified" only because viewport emulation passed.</li>
+      </ul>
+
+      <h3>Network Mocking, Routing, HAR, and Contract Boundaries</h3>
+      <p>Playwright can watch, block, change, or mock network calls. This is powerful when you need predictable edge cases: a failed API response, a slow response, an empty result, or a third-party dependency being unavailable.</p>
+      <div class="diagram">
+        <h3>Diagram: Network Routing and Mocking Flow</h3>
+        <div class="flow">
+          <div class="node">Browser Request</div><div class="arrow">-&gt;</div>
+          <div class="node">route Handler</div><div class="arrow">-&gt;</div>
+          <div class="node">Continue/Fulfill/Abort</div><div class="arrow">-&gt;</div>
+          <div class="node">UI Behavior</div><div class="arrow">-&gt;</div>
+          <div class="node">Evidence</div>
+        </div>
+      </div>
+      <h4>Route, Abort, Mock, and HAR Examples</h4>
+      <pre><code>def test_empty_tasks_state(page):
+    page.route("**/api/tasks", lambda route: route.fulfill(
+        status=200,
+        content_type="application/json",
+        body="[]",
+    ))
+    page.goto("https://app.example/tasks")
+    expect(page.get_by_text("No tasks yet")).to_be_visible()
+
+def test_block_analytics(page):
+    page.route("**/analytics/**", lambda route: route.abort())
+    page.goto("https://app.example")
+
+def test_replay_from_har(browser):
+    context = browser.new_context()
+    context.route_from_har("test-data/tasks.har", update=False)
+    page = context.new_page()
+    page.goto("https://app.example/tasks")</code></pre>
+      <h4>Architect Rules for Mocking</h4>
+      <ul>
+        <li>Mock for controlled UI states, rare failures, or third-party instability.</li>
+        <li>Do not mock the exact integration that the test claims to verify.</li>
+        <li>Document mocked tests clearly in names, markers, and reports.</li>
+      </ul>
+
+      <h3>Docker and Containerized Playwright Execution</h3>
+      <p>Docker makes the test machine repeatable. The same image can run locally, in Jenkins, or in Azure. This reduces "works on my machine" failures, but only if Playwright, browsers, OS dependencies, and project dependencies are versioned together.</p>
+      <div class="diagram">
+        <h3>Diagram: Dockerized Playwright Execution Flow</h3>
+        <div class="flow">
+          <div class="node">Pinned Image</div><div class="arrow">-&gt;</div>
+          <div class="node">Install Dependencies</div><div class="arrow">-&gt;</div>
+          <div class="node">Install Browsers</div><div class="arrow">-&gt;</div>
+          <div class="node">Run pytest</div><div class="arrow">-&gt;</div>
+          <div class="node">Export Artifacts</div>
+        </div>
+      </div>
+      <h4>Dockerfile Concept</h4>
+      <pre><code>FROM python:3.12-slim
+
+WORKDIR /tests
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+RUN playwright install --with-deps
+
+COPY . .
+CMD ["pytest", "--junitxml=reports/junit.xml", "--html=reports/report.html"]</code></pre>
+      <h4>Container Rules</h4>
+      <ul>
+        <li>Pin Python, Playwright, and browser installation strategy.</li>
+        <li>Mount or publish the <code>reports/</code> folder so traces and videos survive container exit.</li>
+        <li>Keep secrets outside the image; inject them through CI secret variables.</li>
+      </ul>
+
+      <h3>Codegen, Inspector, and Debug Workflow</h3>
+      <p>Codegen and Inspector are learning and discovery tools. They can help you find good locators and understand page behavior. They should not be treated as a machine that writes final framework-quality tests.</p>
+      <div class="diagram">
+        <h3>Diagram: Codegen to Production Test Flow</h3>
+        <div class="flow">
+          <div class="node">Explore with Codegen</div><div class="arrow">-&gt;</div>
+          <div class="node">Choose Locators</div><div class="arrow">-&gt;</div>
+          <div class="node">Refactor to Screen Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Add Assertions</div><div class="arrow">-&gt;</div>
+          <div class="node">Review</div>
+        </div>
+      </div>
+      <pre><code>playwright codegen https://app.example
+PWDEBUG=1 pytest tests/ui/test_login.py --headed
+pytest tests/ui/test_login.py --headed --slowmo 300</code></pre>
+
+      <h3>Browser Matrix and Installation Strategy</h3>
+      <p>Playwright supports Chromium, Firefox, and WebKit. A quality architect helps the scrum team decide the browser matrix from product usage, risk, CI time, and release needs. Do not run every test on every browser if the signal is not worth the time.</p>
+      <div class="diagram">
+        <h3>Diagram: Browser Matrix Strategy Flow</h3>
+        <div class="flow">
+          <div class="node">Usage Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Risk Areas</div><div class="arrow">-&gt;</div>
+          <div class="node">Smoke Matrix</div><div class="arrow">-&gt;</div>
+          <div class="node">Regression Matrix</div><div class="arrow">-&gt;</div>
+          <div class="node">CI Schedule</div>
+        </div>
+      </div>
+      <pre><code>playwright install chromium
+playwright install firefox
+playwright install webkit
+pytest --browser chromium --browser firefox --browser webkit</code></pre>
+
+      <h3>Multi-Page, Tabs, Popups, and Context Architecture</h3>
+      <p>One browser context can contain multiple pages. A payment flow may open a popup. A help link may open a new tab. A workflow object may coordinate multiple pages, while each screen object still owns its own locators.</p>
+      <div class="diagram">
+        <h3>Diagram: Multi-Page Context Ownership Flow</h3>
+        <div class="flow">
+          <div class="node">Context</div><div class="arrow">-&gt;</div>
+          <div class="node">Main Page</div><div class="arrow">+</div>
+          <div class="node">Popup Page</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflow Coordinates</div><div class="arrow">-&gt;</div>
+          <div class="node">Evidence per Page</div>
+        </div>
+      </div>
+      <pre><code>with page.expect_popup() as popup_info:
+    page.get_by_role("link", name="Open invoice").click()
+
+invoice_page = popup_info.value
+expect(invoice_page.get_by_role("heading", name="Invoice")).to_be_visible()
+
+# Evidence names should identify which page failed:
+page.screenshot(path="reports/screenshots/main-page.png")
+invoice_page.screenshot(path="reports/screenshots/invoice-popup.png")</code></pre>
+
+      <h3>Page Object Model vs Screen Object Model</h3>
+      <p>Playwright supports page object style for larger suites, but Python Playwright teams often use the name screen object to emphasize lean UI ownership. The rule is the same: locators and page-specific behavior live in one place; tests describe intent; workflows coordinate multi-screen journeys.</p>
+      <table>
+        <tr><th>Pattern</th><th>Good Use</th><th>Risk</th></tr>
+        <tr><td>Screen object</td><td>Lean Playwright tests with clear locators and actions.</td><td>Can grow too large if workflows are added.</td></tr>
+        <tr><td>Page object</td><td>Teams familiar with Selenium-style naming.</td><td>Can encourage heavy base classes.</td></tr>
+        <tr><td>Workflow object</td><td>Business journey across pages/popups.</td><td>Can become a hidden test script if overused.</td></tr>
+      </table>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Claiming real-device coverage from viewport emulation alone.</li>
+        <li>Mocking so much network behavior that the test no longer checks the real product path.</li>
+        <li>Using codegen output as final test code without refactoring or review.</li>
+        <li>Running every browser/device combination on every commit and slowing feedback to a crawl.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design a browser/device matrix for smoke and regression suites.</li>
+        <li><span class="box">[ ]</span>Write one route mock for an empty API response and one test that uses a real API response.</li>
+        <li><span class="box">[ ]</span>Write a Docker execution checklist for CI.</li>
+        <li><span class="box">[ ]</span>Use codegen output and refactor it into a screen object method.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can design device emulation tests and explain the difference from real-device testing.</li>
+        <li>You can use network routing, mocking, and HAR replay without crossing contract boundaries.</li>
+        <li>You can describe Dockerized Playwright execution and browser installation strategy.</li>
+        <li>You can use codegen and Inspector as discovery tools, not final-test generators.</li>
+      </ul>
+      <h3>Self-Review Questions</h3>
+      <ol>
+        <li>Which checks belong in emulation, and which need real devices?</li>
+        <li>What should a network-mocked test prove?</li>
+        <li>How will CI preserve reports after a Docker container exits?</li>
+        <li>Which browser matrix gives the best signal without wasting time?</li>
+      </ol>
+      <h3>Mastery Checklist</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can run tests with different browser and context settings.</div>
+        <div><strong>Practitioner</strong><br>I can use device emulation, routing, Docker, codegen, and multi-page flows safely.</div>
+        <div><strong>Architect Ready</strong><br>I can define execution matrices, mocking boundaries, container strategy, and debug standards.</div>
+      </div>
+    </article>
+
+    <article id="playwright-boundaries">
+      <h2>28. Playwright Boundaries: Real Devices, Component Testing, and Specialized Tools</h2>
+      <p><strong>School-kid explanation:</strong> A very good hammer is still not every tool in the toolbox. Playwright is excellent for browser user journeys, but some quality questions need real devices or specialized tools.</p>
+      <p><strong>Architect guidance:</strong> A quality architect earns trust by saying both what Playwright is good at and where it should stop. This prevents a team from forcing browser automation to solve every quality problem.</p>
+
+      <div class="diagram">
+        <h3>Diagram: Playwright Boundary Decision Map</h3>
+        <div class="flow">
+          <div class="node">Quality Question</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser Journey?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use Playwright</div><div class="arrow">|</div>
+          <div class="node">Device/Component/Special Risk?</div><div class="arrow">-&gt;</div>
+          <div class="node">Specialized Tool</div>
+        </div>
+      </div>
+
+      <h3>Real Devices and Device Farms</h3>
+      <p>Use real devices or cloud device platforms when risk depends on hardware, operating system behavior, real mobile browser differences, camera, biometric prompts, battery/network behavior, or device-specific bugs. Use Playwright emulation for fast feedback before choosing a smaller real-device matrix.</p>
+      <table>
+        <tr><th>Need</th><th>Playwright Emulation</th><th>Real Device / Cloud Device Farm</th></tr>
+        <tr><td>Responsive layout</td><td>Good fast coverage.</td><td>Useful for release confidence.</td></tr>
+        <tr><td>Touch behavior</td><td>Good simulation.</td><td>Needed for hardware/browser confidence.</td></tr>
+        <tr><td>Actual mobile browser quirks</td><td>Limited.</td><td>Best choice.</td></tr>
+        <tr><td>Camera, biometric, device hardware</td><td>Limited or not realistic.</td><td>Best choice.</td></tr>
+      </table>
+
+      <h3>Component Testing Awareness</h3>
+      <p>Component testing checks a UI component by itself, not as part of a full end-to-end journey. In many teams, component testing is owned closer to frontend developers and often uses JavaScript or TypeScript tooling. For this Python Playwright book, the architect-level skill is knowing when component tests belong in the strategy, not trying to force Python UI tests to replace them.</p>
+      <h4>Component Testing Decision Example</h4>
+      <pre><code># Architect note, not Python component-test code:
+# Risk: Button component visual states break across themes.
+# Best layer: frontend component tests + visual snapshots.
+# Playwright Python role: one or two end-to-end journeys proving the user flow.
+# Do not duplicate every component state through slow UI journeys.</code></pre>
+
+      <h3>Specialized Tool Boundaries</h3>
+      <table>
+        <tr><th>Concern</th><th>Playwright Role</th><th>Specialized Tool Role</th></tr>
+        <tr><td>Accessibility</td><td>Navigate pages and trigger scans.</td><td>axe-style rules, manual assistive-tech checks.</td></tr>
+        <tr><td>Visual quality</td><td>Take screenshots.</td><td>Baseline comparison, tolerances, visual review workflow.</td></tr>
+        <tr><td>Performance</td><td>Smoke obvious slowness and capture timings.</td><td>Load testing, profiling, synthetic monitoring.</td></tr>
+        <tr><td>Security</td><td>Check visible authorization behavior.</td><td>SAST, DAST, penetration testing, threat modeling.</td></tr>
+        <tr><td>Contract testing</td><td>API-assisted setup and validation.</td><td>Provider/consumer contract tools.</td></tr>
+      </table>
+
+      <h3>Architect Decision Rules</h3>
+      <ul>
+        <li>Use Playwright for browser journeys, user-visible behavior, smoke coverage, and evidence-rich debugging.</li>
+        <li>Use component tests for component states that do not need a full browser journey.</li>
+        <li>Use real devices when hardware, OS, or actual mobile browser behavior matters.</li>
+        <li>Use specialized tools where the risk is deeper than UI automation can honestly validate.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Trying to prove every CSS state with end-to-end tests.</li>
+        <li>Calling emulated mobile tests a complete real-device strategy.</li>
+        <li>Using Playwright as a security or performance testing replacement instead of a signal source.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Pick one feature and split coverage into E2E, component, API, accessibility, and visual checks.</li>
+        <li><span class="box">[ ]</span>Design a small real-device matrix for release confidence.</li>
+        <li><span class="box">[ ]</span>Write an ADR explaining where Playwright Python ends for your capstone.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why Playwright emulation is not the same as real-device testing.</li>
+        <li>You can place component testing in a complete team quality strategy without making it the Python book's main path.</li>
+        <li>You can choose specialized tools when Playwright would give weak or misleading confidence.</li>
+      </ul>
+      <h3>Self-Review Questions</h3>
+      <ol>
+        <li>Which risks need real devices rather than emulation?</li>
+        <li>Which checks are better as component tests than end-to-end tests?</li>
+        <li>What would be dishonest to claim from Playwright-only coverage?</li>
+      </ol>
+      <h3>Mastery Checklist</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can name Playwright boundaries.</div>
+        <div><strong>Practitioner</strong><br>I can split coverage across Playwright and specialized tools.</div>
+        <div><strong>Architect Ready</strong><br>I can defend a balanced quality strategy with honest risk coverage.</div>
+      </div>
+    </article>
+
+    <article id="logging-architecture">
+      <h2>29. Logging Architecture</h2>
+      <p><strong>School-kid explanation:</strong> Logs are the framework diary. They explain what the framework did and why, especially when something breaks.</p>
+      <div class="diagram">
+        <h3>Diagram: Logging and Report Attachment Flow</h3>
+        <div class="flow">
+          <div class="node">Framework Action</div><div class="arrow">-&gt;</div>
+          <div class="node">Logger</div><div class="arrow">-&gt;</div>
+          <div class="node">Log File</div><div class="arrow">-&gt;</div>
+          <div class="node">Attach on Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Report</div>
+        </div>
+      </div>
+      <h3>logging examples with secret masking</h3>
+      <pre><code>import logging
+
+logger = logging.getLogger(__name__)
+
+def mask_secret(value: str) -&gt; str:
+    return value[:4] + "****" if value else ""
+
+def login(username: str, token: str):
+    logger.info("Login requested for user=%s token=%s", username, mask_secret(token))</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Logging passwords, tokens, cookies, or private user data.</li>
+        <li>Logging too little: "failed" with no page, action, environment, or data.</li>
+        <li>Logging too much: huge debug noise in every successful CI run.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design useful framework logs and attach them to reports without leaking secrets.</li></ul>
+    </article>
+
+    <article id="python-qe-service">
+      <h2>30. Python Quality Utility Service</h2>
+      <p><strong>School-kid explanation:</strong> Python can do more than browser tests. It can also build small tools that read reports, summarize run health, parse logs, and help release decisions.</p>
+      <div class="diagram">
+        <h3>Diagram: Python Quality Utility Service Architecture</h3>
+        <div class="layers">
+          <div class="layer">API routes: receive run metadata and health summaries</div>
+          <div class="layer">Services: quality gate, flaky trend, artifact index</div>
+          <div class="layer">Parsers: JUnit XML, JSON, logs, CI output</div>
+          <div class="layer">Storage: local JSON, SQLite, or team database</div>
+          <div class="layer">Outputs: console summary, HTML report, notification payload</div>
+        </div>
+      </div>
+      <pre><code>def calculate_quality_gate(total: int, failed: int, critical_failed: int) -&gt; str:
+    if critical_failed &gt; 0:
+        return "BLOCK"
+    if failed / max(total, 1) &gt; 0.05:
+        return "REVIEW"
+    return "PASS"</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Building a service before the team understands what decisions it supports.</li>
+        <li>Mixing report parsing, storage, and quality gate rules in one function.</li>
+        <li>Ignoring tests for the utility service itself.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can design a small Python utility service that supports team-owned reporting and release readiness.</li></ul>
+    </article>
+
+    <article id="qe-governance">
+      <h2>31. Quality Governance and Enterprise Execution</h2>
+      <p><strong>School-kid explanation:</strong> Governance means team rules that keep automation healthy. Without rules, tests become flaky, ignored, and expensive.</p>
+      <div class="diagram">
+        <h3>Diagram: Flaky Test Quarantine Flow</h3>
+        <div class="flow">
+          <div class="node">Flaky Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Tag quarantine</div><div class="arrow">-&gt;</div>
+          <div class="node">Assign Owner</div><div class="arrow">-&gt;</div>
+          <div class="node">Fix or Delete</div><div class="arrow">-&gt;</div>
+          <div class="node">Return to Suite</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Pull Request Quality Gate Flow</h3>
+        <div class="flow">
+          <div class="node">Pull Request</div><div class="arrow">-&gt;</div>
+          <div class="node">Review</div><div class="arrow">-&gt;</div>
+          <div class="node">Static Checks</div><div class="arrow">-&gt;</div>
+          <div class="node">Smoke Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Merge Decision</div>
+        </div>
+      </div>
+      <h3>Governance Rules</h3>
+      <ul>
+        <li>Every test has a clear name, marker, owner, and purpose.</li>
+        <li>Flaky tests are fixed, quarantined with a deadline, or deleted.</li>
+        <li>Pull requests must include evidence strategy, data cleanup, marker choice, and fixture impact.</li>
+        <li>Quality gate rules must separate product defects, environment failures, and automation failures.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write a PR checklist for Python Playwright tests.</li>
+        <li><span class="box">[ ]</span>Define marker rules for smoke, regression, api, ui, quarantine, and slow.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can define governance standards that keep automation trusted over time.</li></ul>
+    </article>
+
+    <article id="non-functional">
+      <h2>32. Non-Functional Testing Awareness</h2>
+      <p><strong>School-kid explanation:</strong> Functional tests ask, "Does it work?" Non-functional tests ask, "Is it usable, fast, safe, accessible, and visually correct enough?"</p>
+      <div class="diagram">
+        <h3>Diagram: Non-Functional Testing Map</h3>
+        <div class="flow">
+          <div class="node">Accessibility</div><div class="arrow">|</div>
+          <div class="node">Visual Testing</div><div class="arrow">|</div>
+          <div class="node">Performance Smoke</div><div class="arrow">|</div>
+          <div class="node">Security Testing</div><div class="arrow">|</div>
+          <div class="node">Playwright Awareness</div>
+        </div>
+      </div>
+      <h3>Where Playwright Helps</h3>
+      <ul>
+        <li>Accessibility: navigate pages and run axe-style checks, but use specialized libraries for rules.</li>
+        <li>Visual testing: take screenshots, but use visual comparison tools for baselines and tolerances.</li>
+        <li>Performance smoke: observe load timing and obvious slowness, but use load tools for scale testing.</li>
+        <li>Security testing: verify UI authorization behavior, but use specialized security tools for deeper risks.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can explain where Playwright helps and where specialized tools are better.</li></ul>
+    </article>
+
+    <article id="architecture">
+      <h2>33. Framework Architecture Blueprints</h2>
+      <p><strong>School-kid explanation:</strong> A blueprint shows where each piece belongs before you build. Good architecture prevents tests from becoming a pile of scripts.</p>
+      <div class="diagram">
+        <h3>Diagram: Playwright Python Architecture</h3>
+        <div class="layers">
+          <div class="layer">pytest tests: scenario intent and assertions</div>
+          <div class="layer">fixtures: setup, cleanup, browser contexts, users</div>
+          <div class="layer">screens: locators and UI behavior</div>
+          <div class="layer">services: API setup, cleanup, contract checks</div>
+          <div class="layer">core: config, evidence, logging, utilities</div>
+          <div class="layer">ci: reports, artifacts, quality gates</div>
+        </div>
+      </div>
+      <h3>capstone folder structure</h3>
+      <pre><code>playwright_qe/
+  tests/ui/
+  tests/api/
+  screens/
+  services/
+  fixtures/
+  core/config/
+  core/evidence/
+  core/logging/
+  data/
+  reports/
+  docs/adrs/</code></pre>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can draw and defend a Playwright framework blueprint with clear responsibilities.</li></ul>
+    </article>
+
+    <article id="principles">
+      <h2>34. Quality Architect Thinking</h2>
+      <p><strong>School-kid explanation:</strong> Architect thinking means asking, "Will this still be clear, useful, and fixable when the project grows?"</p>
+      <h3>Design Principles</h3>
+      <table>
+        <tr><th>Principle</th><th>Simple Meaning</th><th>Playwright Example</th></tr>
+        <tr><td>SOLID</td><td>Small responsibilities and stable contracts.</td><td>API client does API work; screen object does UI work.</td></tr>
+        <tr><td>KISS</td><td>Keep it simple.</td><td>Use fixtures before inventing a large framework engine.</td></tr>
+        <tr><td>YAGNI</td><td>Do not build what you do not need yet.</td><td>Do not add BDD unless collaboration needs it.</td></tr>
+        <tr><td>DRY</td><td>Remove useful duplication.</td><td>Share login setup, but do not hide every click.</td></tr>
+        <tr><td>Low Coupling</td><td>Layers know as little as needed.</td><td>Tests do not know artifact storage internals.</td></tr>
+      </table>
+      <div class="diagram">
+        <h3>Diagram: ADR Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Problem</div><div class="arrow">-&gt;</div>
+          <div class="node">Options</div><div class="arrow">-&gt;</div>
+          <div class="node">Decision</div><div class="arrow">-&gt;</div>
+          <div class="node">Consequences</div><div class="arrow">-&gt;</div>
+          <div class="node">Review</div>
+        </div>
+      </div>
+      <h3>Acceptance Criteria</h3>
+      <ul><li>You can write ADRs and explain tradeoffs using SOLID, KISS, YAGNI, DRY, coupling, cohesion, and evidence value.</li></ul>
+    </article>
+
+    <article id="capstone">
+      <h2>35. Capstone Portfolio Project</h2>
+      <p>Build a Python Playwright quality automation framework and a small Python quality utility service for a scrum team. The capstone should prove you can design, implement, explain, and review a production-style automation stack from refinement through CI evidence and failure triage.</p>
+      <div class="diagram">
+        <h3>Diagram: End-to-End Capstone Architecture</h3>
+        <div class="flow">
+          <div class="node">pytest Suite</div><div class="arrow">-&gt;</div>
+          <div class="node">Fixtures</div><div class="arrow">-&gt;</div>
+          <div class="node">Playwright UI</div><div class="arrow">+</div>
+          <div class="node">API Client</div><div class="arrow">-&gt;</div>
+          <div class="node">Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">CI Quality Gate</div>
+        </div>
+      </div>
+      <h3>Required Deliverables</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>README with setup, run commands, markers, and architecture diagram.</li>
+        <li><span class="box">[ ]</span>pytest project with fixtures for browser, context, page, user, config, and cleanup.</li>
+        <li><span class="box">[ ]</span>Screen objects for at least five user journeys.</li>
+        <li><span class="box">[ ]</span>Data-driven test using parametrization.</li>
+        <li><span class="box">[ ]</span>API client for setup, cleanup, and contract checks.</li>
+        <li><span class="box">[ ]</span>Trace, screenshot, video, log, JUnit XML, and HTML report configuration.</li>
+        <li><span class="box">[ ]</span>Jenkinsfile or Azure pipeline YAML.</li>
+        <li><span class="box">[ ]</span>Three ADRs: fixture strategy, evidence strategy, API-assisted setup.</li>
+      </ul>
+      <h3>Final Mastery Rubric</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>Runs pytest and explains fixtures, locators, and traces.</div>
+        <div><strong>Practitioner</strong><br>Builds reliable UI/API tests with isolated data and evidence.</div>
+        <div><strong>Architect Ready</strong><br>Designs lean Playwright frameworks, CI evidence, governance, and quality gates.</div>
+      </div>
+    </article>
+
+    <article id="appendix-python">
+      <h2>Appendix A. Quick Python Reference</h2>
+      <table>
+        <tr><th>Topic</th><th>Remember</th></tr>
+        <tr><td>Function</td><td>One named reusable action.</td></tr>
+        <tr><td>Class</td><td>Blueprint for objects with behavior.</td></tr>
+        <tr><td>dataclass</td><td>Small readable model for data.</td></tr>
+        <tr><td>typing</td><td>Hints that help readers and tools understand values.</td></tr>
+        <tr><td>custom exception</td><td>A clear framework-specific alarm.</td></tr>
+      </table>
+    </article>
+
+    <article id="appendix-pytest">
+      <h2>Appendix B. Quick pytest Reference</h2>
+      <table>
+        <tr><th>Feature</th><th>Use</th></tr>
+        <tr><td>fixture</td><td>Setup and cleanup.</td></tr>
+        <tr><td>conftest.py</td><td>Shared fixtures and hooks.</td></tr>
+        <tr><td>marker</td><td>Group tests such as smoke, regression, api.</td></tr>
+        <tr><td>parametrize</td><td>Run same test with many inputs.</td></tr>
+        <tr><td>xdist</td><td>Parallel execution.</td></tr>
+        <tr><td>rerun</td><td>Limited retry for flaky diagnosis.</td></tr>
+      </table>
+    </article>
+
+    <article id="appendix-playwright">
+      <h2>Appendix C. Quick Playwright Reference</h2>
+      <table>
+        <tr><th>Feature</th><th>Use</th></tr>
+        <tr><td>browser context</td><td>Isolated browser profile.</td></tr>
+        <tr><td>storage state</td><td>Reuse authentication safely.</td></tr>
+        <tr><td>locator</td><td>Find elements with auto-waiting.</td></tr>
+        <tr><td>expect</td><td>Playwright assertion with waiting.</td></tr>
+        <tr><td>trace</td><td>Debugging time machine.</td></tr>
+        <tr><td>APIRequestContext</td><td>Playwright API client for setup, cleanup, and API tests.</td></tr>
+      </table>
+    </article>
+
+    <article id="glossary">
+      <h2>Glossary</h2>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>pytest</td><td>A Python test runner and organization tool.</td></tr>
+        <tr><td>Fixture</td><td>Reusable setup and cleanup for tests.</td></tr>
+        <tr><td>Playwright</td><td>A browser automation library for modern web apps.</td></tr>
+        <tr><td>Browser Context</td><td>An isolated browser session, like a separate profile.</td></tr>
+        <tr><td>Locator</td><td>A Playwright object that finds and acts on elements.</td></tr>
+        <tr><td>Auto-waiting</td><td>Playwright waiting for elements to be actionable before interaction.</td></tr>
+        <tr><td>Trace</td><td>A recording of actions, snapshots, network, console, and timing.</td></tr>
+        <tr><td>pytest-bdd</td><td>A pytest plugin for BDD-style Gherkin scenarios.</td></tr>
+        <tr><td>API Testing</td><td>Testing service behavior through HTTP requests and responses.</td></tr>
+        <tr><td>ADR</td><td>Architecture Decision Record: a short note explaining a decision and consequences.</td></tr>
+        <tr><td>Quality Gate</td><td>A rule that decides whether a build is acceptable.</td></tr>
+      </table>
+    </article>
+  </main>
+</body>
+</html>

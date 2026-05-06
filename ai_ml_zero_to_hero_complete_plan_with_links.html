@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Zero to Hero in AI &amp; ML — Complete Extended Roadmap</title>
+<style>
+
+    :root{
+      --bg:#0b1020;
+      --panel:#131a2e;
+      --panel-2:#19223d;
+      --text:#ecf1ff;
+      --muted:#a9b7dc;
+      --accent:#6ea8fe;
+      --accent-2:#8ef0c2;
+      --warn:#ffd166;
+      --danger:#ff7b7b;
+      --line:#2a3557;
+      --shadow:0 12px 32px rgba(0,0,0,.25);
+      --radius:18px;
+      --max:1180px;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 10% 10%, rgba(110,168,254,.15), transparent 22%),
+        radial-gradient(circle at 90% 5%, rgba(142,240,194,.12), transparent 20%),
+        linear-gradient(180deg,#09101f 0%,#0b1020 100%);
+      color:var(--text);
+      line-height:1.6;
+    }
+    a{color:#9bc3ff}
+    .container{max-width:var(--max);margin:0 auto;padding:24px}
+    .hero{padding:48px 24px 24px;}
+    .hero-card{
+      background:linear-gradient(180deg, rgba(25,34,61,.92), rgba(16,22,41,.96));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:24px;
+      padding:34px;
+      box-shadow:var(--shadow);
+      position:relative;
+      overflow:hidden;
+    }
+    .hero-card:before{
+      content:"";
+      position:absolute;
+      inset:auto -100px -100px auto;
+      width:260px;height:260px;
+      background:radial-gradient(circle, rgba(110,168,254,.25), transparent 60%);
+      pointer-events:none;
+    }
+    h1,h2,h3,h4{line-height:1.2;margin:0 0 12px}
+    h1{font-size:clamp(2rem, 4vw, 3.4rem)}
+    h2{font-size:clamp(1.4rem, 2.2vw, 2rem);margin-top:0}
+    h3{font-size:1.15rem}
+    p{margin:0 0 12px}
+    .subtitle{font-size:1.05rem;color:var(--muted);max-width:920px}
+    .badge-row{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+    .badge{
+      display:inline-flex;align-items:center;gap:8px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.04);
+      border-radius:999px;
+      padding:8px 12px;
+      color:var(--text);
+      font-size:.93rem;
+    }
+    .callout{
+      margin-top:16px;
+      padding:14px 16px;
+      background:rgba(255,209,102,.08);
+      border:1px solid rgba(255,209,102,.25);
+      border-radius:16px;
+      color:#fff3ca;
+    }
+    .nav{
+      position:sticky;top:0;z-index:20;
+      backdrop-filter: blur(10px);
+      background:rgba(8,12,24,.74);
+      border-bottom:1px solid rgba(255,255,255,.08);
+    }
+    .nav-inner{
+      max-width:var(--max);margin:0 auto;padding:10px 24px;
+      display:flex;gap:10px;flex-wrap:wrap;
+    }
+    .nav a{
+      text-decoration:none;
+      font-size:.92rem;
+      color:var(--muted);
+      padding:8px 10px;border-radius:999px;
+    }
+    .nav a:hover{background:rgba(255,255,255,.06);color:var(--text)}
+    section{margin:26px 0}
+    .panel{
+      background:linear-gradient(180deg, rgba(19,26,46,.95), rgba(15,20,36,.98));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius);
+      padding:24px;
+      box-shadow:var(--shadow);
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:repeat(12,1fr);
+      gap:16px;
+    }
+    .card{
+      background:linear-gradient(180deg, rgba(25,34,61,.8), rgba(19,26,46,.9));
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:18px;
+      padding:18px;
+      min-height:100%;
+    }
+    .span-3{grid-column:span 3}
+    .span-4{grid-column:span 4}
+    .span-5{grid-column:span 5}
+    .span-6{grid-column:span 6}
+    .span-7{grid-column:span 7}
+    .span-8{grid-column:span 8}
+    .span-12{grid-column:span 12}
+    .muted{color:var(--muted)}
+    ul{margin:10px 0 0 20px;padding:0}
+    li{margin:8px 0}
+    .metric{
+      font-size:1.9rem;font-weight:700;margin-bottom:6px;
+      letter-spacing:-.02em;
+    }
+    table{
+      width:100%;
+      border-collapse:collapse;
+      overflow:hidden;
+      border-radius:14px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.02);
+    }
+    th,td{
+      text-align:left;
+      padding:14px 12px;
+      vertical-align:top;
+      border-bottom:1px solid rgba(255,255,255,.06);
+    }
+    th{
+      font-size:.92rem;
+      color:#d4defa;
+      background:rgba(255,255,255,.04);
+    }
+    tr:last-child td{border-bottom:none}
+    .week{
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      background:rgba(255,255,255,.03);
+      margin:12px 0;
+      overflow:hidden;
+    }
+    .week summary{
+      list-style:none;
+      cursor:pointer;
+      padding:16px 18px;
+      display:flex;justify-content:space-between;gap:16px;align-items:flex-start;
+      font-weight:600;
+    }
+    .week summary::-webkit-details-marker{display:none}
+    .week .body{padding:0 18px 18px}
+    .pill{
+      display:inline-block;
+      margin-right:8px;margin-top:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      font-size:.82rem;
+      background:rgba(110,168,254,.12);
+      border:1px solid rgba(110,168,254,.22);
+      color:#d7e6ff;
+    }
+    .success{background:rgba(142,240,194,.12);border-color:rgba(142,240,194,.22);color:#dffdf0}
+    .warn{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.22);color:#fff3ca}
+    .danger{background:rgba(255,123,123,.12);border-color:rgba(255,123,123,.22);color:#ffe0e0}
+    .phase{
+      display:flex;align-items:flex-start;justify-content:space-between;gap:18px;
+      margin-bottom:10px;
+    }
+    .two-col{columns:2;column-gap:24px}
+    .three-col{columns:3;column-gap:24px}
+    .checklist li{list-style:"✓  "}
+    .avoid li{list-style:"✗  "}
+    .project{
+      padding:16px;border-radius:16px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      margin:10px 0;
+    }
+    .footer-note{
+      color:var(--muted);
+      font-size:.92rem;
+    }
+    .kpi-grid{
+      display:grid;grid-template-columns:repeat(4,1fr);gap:16px;
+    }
+    .small{font-size:.92rem}
+    .hr{height:1px;background:rgba(255,255,255,.08);margin:18px 0}
+    code{
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.08);
+      padding:2px 6px;
+      border-radius:8px;
+      font-size:.92em;
+    }
+    .refs ol{margin:0;padding-left:20px}
+    .refs li{margin:10px 0}
+    @media (max-width: 960px){
+      .span-3,.span-4,.span-5,.span-6,.span-7,.span-8{grid-column:span 12}
+      .kpi-grid{grid-template-columns:repeat(2,1fr)}
+      .two-col,.three-col{columns:1}
+    }
+    @media (max-width: 640px){
+      .container{padding:16px}
+      .hero{padding:24px 16px 16px}
+      .hero-card{padding:24px}
+      .nav-inner{padding:10px 16px}
+      .kpi-grid{grid-template-columns:1fr}
+      th,td{padding:10px}
+    }
+    @media print{
+      body{background:#fff;color:#111}
+      .nav{display:none}
+      .panel,.hero-card,.card,.week,.project{box-shadow:none;background:#fff;border:1px solid #ddd}
+      a{color:#0645ad}
+    }
+
+  
+    .resource-guide{
+      margin-top:18px;
+      padding:16px 18px;
+      background:rgba(110,168,254,.08);
+      border:1px solid rgba(110,168,254,.22);
+      border-radius:16px;
+      color:#e7f0ff;
+    }
+    .resource-guide p{margin:8px 0}
+    .resources{
+      margin-top:16px;
+      padding:16px;
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:16px;
+      background:rgba(10,16,32,.38);
+    }
+    .resources h4{
+      margin:0 0 10px;
+      font-size:1rem;
+      color:#dbe7ff;
+    }
+    .resource-grid{
+      display:grid;
+      grid-template-columns:repeat(2,minmax(0,1fr));
+      gap:12px;
+      margin-top:8px;
+    }
+    .resource-item{
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.03);
+      border-radius:14px;
+      padding:12px 13px;
+      min-height:100%;
+    }
+    .resource-item a{
+      color:#c9e0ff;
+      text-decoration:none;
+      font-weight:600;
+    }
+    .resource-item a:hover{text-decoration:underline}
+    .resource-note{
+      margin-top:6px;
+      color:var(--muted);
+      font-size:.92rem;
+      line-height:1.45;
+    }
+    .tag{
+      display:inline-block;
+      font-size:.74rem;
+      padding:4px 8px;
+      border-radius:999px;
+      margin-bottom:7px;
+      border:1px solid rgba(255,255,255,.1);
+      background:rgba(255,255,255,.05);
+      color:#dce8ff;
+    }
+    .tag.start{background:rgba(110,168,254,.14);border-color:rgba(110,168,254,.25)}
+    .tag.hands{background:rgba(142,240,194,.12);border-color:rgba(142,240,194,.22);color:#e4fff1}
+    .tag.reference{background:rgba(255,209,102,.12);border-color:rgba(255,209,102,.22);color:#fff2cc}
+    .tag.optional{background:rgba(255,123,123,.10);border-color:rgba(255,123,123,.18);color:#ffe6e6}
+    .tag.lane{background:rgba(170,125,255,.12);border-color:rgba(170,125,255,.2);color:#efe4ff}
+    .resource-hint{
+      margin-top:8px;
+      color:var(--muted);
+      font-size:.88rem;
+    }
+    @media (max-width: 900px){
+      .resource-grid{grid-template-columns:1fr}
+    }
+</style>
+</head>
+<body>
+<header class="hero">
+<div class="container">
+<div class="hero-card" id="overview">
+<p class="muted" style="text-transform:uppercase;letter-spacing:.14em;font-size:.82rem;margin-bottom:8px;">Complete zero-to-hero roadmap</p>
+<h1>Zero to Hero in AI &amp; ML</h1>
+<p class="subtitle">
+          A practical, career-focused roadmap for going from beginner to genuinely job-ready in AI/ML without becoming a half-baked product.
+          This version keeps the polished structure of the original plan, but expands it into a more realistic <strong>9-month path</strong> and explicitly includes the topics that are often skipped:
+          <strong>Linux, OOP, debugging, SQL, statistics, feature engineering, deep learning, transformers, RAG, FastAPI, Docker, CI/CD, MLflow, deployment, monitoring, security, and system design</strong>.
+        </p>
+<div class="badge-row">
+<span class="badge">Primary language: Python</span>
+<span class="badge">Timeline: 9 months / 36 weeks</span>
+<span class="badge">Default pace: 12–18 hrs/week</span>
+<span class="badge">Output: 6 portfolio projects</span>
+<span class="badge">Focus: employability + depth</span>
+</div>
+<div class="callout">
+<strong>Reality check:</strong> “Hero” does not mean you know every paper or every framework.
+          It means you can <em>understand data, train models, evaluate them properly, package them well, deploy them, and explain the trade-offs like an engineer</em>.
+        </div>
+</div>
+</div>
+</header>
+<div class="nav">
+<div class="nav-inner">
+<a href="#overview">Overview</a>
+<a href="#added">Missing topics added</a>
+<a href="#stack">Stack</a>
+<a href="#setup">Setup</a>
+<a href="#roadmap">Roadmap</a>
+<a href="#projects">Projects</a>
+<a href="#career">Career plan</a>
+<a href="#checklist">Readiness</a>
+<a href="#next">After completion</a>
+</div>
+</div>
+<main class="container">
+<section class="panel">
+<h2>What changed in this upgraded version</h2>
+<p class="muted">The earlier plan was strong, but this one fills the gaps that usually matter once you move from “learner” to “someone who can actually ship AI systems.”</p>
+<div class="grid">
+<div class="card span-3">
+<div class="metric">9 months</div>
+<p><strong>Extended timeline</strong></p>
+<p class="muted small">Gives room to absorb fundamentals and still ship real projects.</p>
+</div>
+<div class="card span-3">
+<div class="metric">6 projects</div>
+<p><strong>Portfolio output</strong></p>
+<p class="muted small">A mix of analytics, ML, deep learning, GenAI, and production work.</p>
+</div>
+<div class="card span-3">
+<div class="metric">Python-first</div>
+<p><strong>Primary stack</strong></p>
+<p class="muted small">One main language and one coherent ecosystem keep learning efficient.</p>
+</div>
+<div class="card span-3">
+<div class="metric">Full path</div>
+<p><strong>Missing topics included</strong></p>
+<p class="muted small">Docker, CI/CD, Linux, testing, deployment, monitoring, and system design are explicitly in scope.</p>
+</div>
+</div>
+</section>
+<section class="panel" id="added">
+<h2>Missing topics now explicitly included</h2>
+<div class="grid">
+<div class="card span-6">
+<h3>Programming and engineering fundamentals</h3>
+<ul class="checklist"><li>Python syntax, functions, modules, files, exceptions</li><li>Object-oriented programming and package structure</li><li>Linux/terminal basics, shell commands, and process awareness</li><li>Virtual environments, dependency management, and reproducibility</li><li>Debugging, logging, testing, type hints, linting, and formatting</li></ul>
+</div>
+<div class="card span-6">
+<h3>Data and analytics foundations</h3>
+<ul class="checklist"><li>NumPy, pandas, notebooks, and file formats like CSV/JSON/Parquet</li><li>SQL fundamentals plus joins, aggregations, and window-function awareness</li><li>Exploratory data analysis, visualization, data cleaning, and data storytelling</li><li>Statistics, probability, sampling, distributions, and experiment thinking</li><li>Data leakage, bias, class imbalance, and missing-value strategies</li></ul>
+</div>
+<div class="card span-6">
+<h3>Core machine learning</h3>
+<ul class="checklist"><li>Regression, classification, baselines, train/validation/test splits</li><li>Feature engineering, preprocessing pipelines, and cross-validation</li><li>Tree models, ensemble intuition, and gradient boosting awareness</li><li>Hyperparameter tuning, model comparison, and error analysis</li><li>Interpretability, feature importance, and explainability awareness</li></ul>
+</div>
+<div class="card span-6">
+<h3>Specialization-ready ML breadth</h3>
+<ul class="checklist"><li>Unsupervised learning: clustering, PCA, anomaly detection</li><li>Optional lanes: time series, recommenders, NLP, or computer vision</li><li>Metric selection based on business risk and failure modes</li><li>Batch versus online inference thinking</li><li>Cost, latency, and maintainability trade-offs</li></ul>
+</div>
+<div class="card span-6">
+<h3>Deep learning and GenAI</h3>
+<ul class="checklist"><li>PyTorch, tensors, training loops, checkpoints, and transfer learning</li><li>CNNs, sequence modeling intuition, embeddings, and modern NLP workflows</li><li>Transformers, Hugging Face, pretrained models, and evaluation</li><li>Prompting, structured outputs, tool calling concepts, and guardrails</li><li>RAG, embeddings, vector search, citations, evals, and hallucination control</li></ul>
+</div>
+<div class="card span-6">
+<h3>Production and MLOps</h3>
+<ul class="checklist"><li>FastAPI, REST basics, request/response validation, and logging</li><li>Docker, Docker Compose, and environment-variable management</li><li>GitHub Actions CI/CD, pre-commit hooks, and smoke tests</li><li>MLflow, artifact/version discipline, and reproducible experiments</li><li>Cloud deployment, monitoring, drift awareness, secrets, auth, and system design</li></ul>
+</div>
+</div>
+</section>
+<section class="panel" id="stack">
+<h2>Recommended stack for this roadmap</h2>
+<p class="muted">Use one coherent stack all the way through. You can add alternatives later, but do not fragment your early learning.</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Recommendation</th>
+<th>Why this belongs in the plan</th>
+</tr>
+</thead>
+<tbody>
+<tr><td><strong>Primary language</strong></td><td>Python</td><td>Most modern AI/ML libraries, tutorials, and job-ready tooling center around Python.</td></tr>
+<tr><td><strong>Core data stack</strong></td><td>NumPy, pandas, matplotlib, Jupyter</td><td>For tabular work, analysis, visualization, and quick experimentation.</td></tr>
+<tr><td><strong>SQL and storage</strong></td><td>PostgreSQL + SQL</td><td>You need data access skills, not only model skills.</td></tr>
+<tr><td><strong>Classical ML</strong></td><td>scikit-learn</td><td>Best beginner-to-intermediate framework for reliable ML workflows.</td></tr>
+<tr><td><strong>Deep learning</strong></td><td>PyTorch</td><td>Widely used for modern deep learning and research-to-production learning.</td></tr>
+<tr><td><strong>LLM and transformers</strong></td><td>Hugging Face + embeddings stack</td><td>Covers pretrained models, inference, and modern GenAI workflows.</td></tr>
+<tr><td><strong>Serving layer</strong></td><td>FastAPI</td><td>Clean way to expose inference APIs and demos.</td></tr>
+<tr><td><strong>Containers and infra</strong></td><td>Docker + Docker Compose</td><td>Required for reproducibility and deployability.</td></tr>
+<tr><td><strong>CI/CD and quality</strong></td><td>GitHub Actions, pytest, ruff/black or equivalent</td><td>Keeps projects reliable and professional.</td></tr>
+<tr><td><strong>Experiment tracking</strong></td><td>MLflow</td><td>You need trackable runs, metrics, and artifacts.</td></tr>
+<tr><td><strong>Cloud target</strong></td><td>OCI or AWS or GCP</td><td>One cloud is enough at first; OCI is a sensible optional path for Oracle alignment.</td></tr>
+</tbody>
+</table>
+</section>
+<section class="panel" id="setup">
+<h2>Before you start: environment and study system</h2>
+<div class="grid">
+<div class="card span-6">
+<h3>Setup checklist</h3>
+<ul class="checklist"><li>Local machine can run Python, Git, Docker, PostgreSQL, and VS Code or a similar IDE</li><li>You have GitHub and a clean folder structure for all learning repos</li><li>You know how to create and activate a virtual environment</li><li>You can open Jupyter/Colab and run notebooks</li><li>You can install packages, freeze dependencies, and explain what a requirements file does</li><li>You have a weekly time block reserved specifically for projects, not only tutorials</li></ul>
+</div>
+<div class="card span-6">
+<h3>How to make the plan work</h3>
+<ul>
+<li>Finish deliverables, not just lessons.</li>
+<li>Keep one main repo per meaningful milestone.</li>
+<li>Write README notes while learning, not after forgetting.</li>
+<li>Publish visible progress every week.</li>
+<li>Prefer 2 solid projects over 10 toy notebooks.</li>
+</ul>
+</div>
+<div class="card span-4">
+<h3>Weekly pace</h3>
+<ul><li>Recommended pace: 12–18 focused hours/week</li><li>Stretch pace: 18–22 hours/week</li><li>Do not rush all topics at once—finish each phase with a working deliverable</li></ul>
+</div>
+<div class="card span-4">
+<h3>Daily pattern</h3>
+<ul><li>45–60 min theory</li><li>60–120 min coding</li><li>15–20 min note-taking</li><li>10–15 min cleanup: commits, README, or backlog</li></ul>
+</div>
+<div class="card span-4">
+<h3>Weekly pattern</h3>
+<ul><li>Mon–Thu: learn + code</li><li>Fri: review and fix gaps</li><li>Sat: build project features</li><li>Sun: documentation, demo, portfolio, and next-week planning</li></ul>
+</div>
+</div>
+</section>
+<section class="panel" id="roadmap">
+<h2>The complete 36-week roadmap</h2>
+<div class="phase" style="margin-top:0;">
+<div>
+<h3>Phase 1 — Computing, Python, data workflow, and analytics habits (Weeks 1–8)</h3>
+<p class="muted">Goal: build the engineering and data foundation so later ML work does not sit on shaky ground.</p>
+</div>
+<span class="pill success">Month 1-2</span>
+</div>
+<div class="resource-guide">
+<p><strong>How to use the links:</strong> in each week, finish the <strong>Start here</strong> links first, then do the <strong>Hands-on</strong> links, and keep <strong>Reference</strong> links open while building. The goal is to reduce random resource-hopping.</p>
+<p><strong>Simple rule:</strong> do not open every link at once. Complete one resource, build something small, then move to the next link.</p>
+</div>
+
+<details class="week" open="">
+<summary>
+<span>Week 1 — Python syntax, terminal, Git, and workflow habits</span>
+<span class="pill">Foundation</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Variables, control flow, functions, lists, dicts, files, terminal basics, Git basics, GitHub repo setup, README habits, virtual environments.</p>
+<p><strong>Build:</strong> 6–8 small Python scripts plus one GitHub repo with clean setup instructions.</p>
+<p><strong>Exit criteria:</strong> You can run scripts from the terminal, create branches, commit cleanly, and explain Python basics without copying every line.</p>
+<p><strong>Deliverable:</strong> <em>Python Foundations Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.python.org/3/tutorial/index.html" rel="noopener noreferrer" target="_blank">Python Tutorial</a><div class="resource-note">Use this as your main Python track for syntax, data types, flow control, functions, and files.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments/" rel="noopener noreferrer" target="_blank">pip + venv guide</a><div class="resource-note">Follow this exactly to create project-specific environments instead of installing packages globally.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://missing.csail.mit.edu/2026/command-line-environment/" rel="noopener noreferrer" target="_blank">Missing Semester: command-line environment</a><div class="resource-note">Best practical intro to shell usage, environment variables, and CLI habits.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://git-scm.com/docs/gittutorial" rel="noopener noreferrer" target="_blank">Git tutorial</a><div class="resource-note">Learn the minimum useful Git workflow: init, add, commit, branch, merge, and history.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.github.com/en/get-started/git-basics/set-up-git" rel="noopener noreferrer" target="_blank">GitHub Docs: set up Git</a><div class="resource-note">Configure identity, authentication, and local Git settings cleanly.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 2 — Functions, modules, OOP basics, debugging, and tests</span>
+<span class="pill">Engineering</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Modules/packages, imports, classes, exceptions, file I/O, debugging in the IDE, basic logging, pytest basics, type-hint awareness.</p>
+<p><strong>Build:</strong> A small command-line utility or mini app with modules, tests, and a sensible project structure.</p>
+<p><strong>Exit criteria:</strong> You can split code into files, debug errors, and write a couple of simple tests.</p>
+<p><strong>Deliverable:</strong> <em>Python Engineering Basics Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.python.org/3/tutorial/modules.html" rel="noopener noreferrer" target="_blank">Python Modules</a><div class="resource-note">Learn how to split code into reusable files and packages.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.python.org/3/tutorial/classes.html" rel="noopener noreferrer" target="_blank">Python Classes</a><div class="resource-note">Read only enough to build simple classes; do not overdo OOP yet.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.python.org/3/tutorial/errors.html" rel="noopener noreferrer" target="_blank">Errors and Exceptions</a><div class="resource-note">Essential for writing resilient code and debugging calmly.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.pytest.org/en/stable/getting-started.html" rel="noopener noreferrer" target="_blank">pytest: getting started</a><div class="resource-note">Use this to add 3–5 tests to your mini project.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://mypy.readthedocs.io/en/stable/getting_started.html" rel="noopener noreferrer" target="_blank">mypy: getting started</a><div class="resource-note">Start using type hints early so larger projects stay manageable.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.python.org/3/howto/logging-cookbook.html" rel="noopener noreferrer" target="_blank">Python Logging Cookbook</a><div class="resource-note">Skim now, return later when you start adding app-level logs.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://missing.csail.mit.edu/2026/debugging-profiling/" rel="noopener noreferrer" target="_blank">Missing Semester: debugging and profiling</a><div class="resource-note">A practical guide to debugging, logging, and performance thinking.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 3 — NumPy, pandas, notebooks, and data cleaning</span>
+<span class="pill">Data</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Arrays, vectorization, DataFrames, joins, grouping, filtering, missing values, reading CSV/JSON, notebook workflow, basic charts.</p>
+<p><strong>Build:</strong> An exploratory notebook on a messy dataset with cleaning, summaries, and a written conclusion.</p>
+<p><strong>Exit criteria:</strong> You can clean real data instead of only reading perfect tutorial datasets.</p>
+<p><strong>Deliverable:</strong> <em>EDA Mini Project</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://numpy.org/doc/stable/user/quickstart.html" rel="noopener noreferrer" target="_blank">NumPy quickstart</a><div class="resource-note">Main path for ndarrays, vectorization, indexing, broadcasting, and basic numerical work.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://pandas.pydata.org/docs/getting_started/index.html" rel="noopener noreferrer" target="_blank">pandas: getting started</a><div class="resource-note">Use this as the structured path for DataFrame fundamentals.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://pandas.pydata.org/pandas-docs/stable/user_guide/10min.html" rel="noopener noreferrer" target="_blank">10 minutes to pandas</a><div class="resource-note">Fast orientation before you begin real notebook work.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://jupyterlab.readthedocs.io/en/stable/getting_started/overview.html" rel="noopener noreferrer" target="_blank">JupyterLab: get started</a><div class="resource-note">Set up notebooks and learn the interface you will use often.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://matplotlib.org/stable/users/explain/quick_start.html" rel="noopener noreferrer" target="_blank">Matplotlib quick start</a><div class="resource-note">Enough plotting to support EDA without getting lost in styling.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 4 — SQL, PostgreSQL, shell scripts, and analytics flow</span>
+<span class="pill">SQL</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> SELECT, WHERE, GROUP BY, JOIN, loading tables, simple schema design, window-function awareness, SQL from notebooks, shell workflow.</p>
+<p><strong>Build:</strong> A repo with SQL exercises and one notebook that combines SQL + pandas analysis.</p>
+<p><strong>Exit criteria:</strong> You can answer business questions from tabular data using SQL and continue the analysis in Python.</p>
+<p><strong>Deliverable:</strong> <em>SQL + Python Analytics Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://sqlbolt.com/" rel="noopener noreferrer" target="_blank">SQLBolt interactive SQL tutorial</a><div class="resource-note">The fastest way to build query confidence before using PostgreSQL docs.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://www.postgresql.org/docs/current/tutorial.html" rel="noopener noreferrer" target="_blank">PostgreSQL tutorial</a><div class="resource-note">Use for the official overview of SQL and relational concepts.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://www.postgresql.org/docs/current/tutorial-start.html" rel="noopener noreferrer" target="_blank">PostgreSQL getting started</a><div class="resource-note">Walk through database creation, tables, and basic commands.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://pgexercises.com/questions/basic/" rel="noopener noreferrer" target="_blank">PGExercises</a><div class="resource-note">Do these exercises until SELECT, GROUP BY, JOIN, and filtering feel natural.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://www.postgresql.org/docs/current/tutorial-window.html" rel="noopener noreferrer" target="_blank">PostgreSQL window functions</a><div class="resource-note">Start here when you reach ranking, rolling calculations, and partitions.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://www.gnu.org/software/bash/manual/" rel="noopener noreferrer" target="_blank">GNU Bash manual</a><div class="resource-note">Use only as a reference while you practice shell commands and small scripts.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 5 — Math for ML: linear algebra and calculus intuition</span>
+<span class="pill">Math</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Vectors, matrices, dot product, matrix multiplication intuition, gradients intuition, optimization basics, why these matter for ML.</p>
+<p><strong>Build:</strong> Short notes plus a notebook showing manual matrix operations and a simple gradient-based example.</p>
+<p><strong>Exit criteria:</strong> You can explain the intuition behind features, weights, loss, and optimization without getting lost in symbols.</p>
+<p><strong>Deliverable:</strong> <em>Math Intuition Notes</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://www.khanacademy.org/math/linear-algebra" rel="noopener noreferrer" target="_blank">Khan Academy: Linear Algebra</a><div class="resource-note">Prioritize vectors, matrices, dot products, basis, and projections.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://www.youtube.com/playlist?list=PLZHQObOWTQDPD3MizzM2xVFitgF8hE_ab" rel="noopener noreferrer" target="_blank">3Blue1Brown: Essence of Linear Algebra</a><div class="resource-note">Use this for intuition when formulas feel abstract.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://www.3blue1brown.com/lessons/essence-of-calculus" rel="noopener noreferrer" target="_blank">3Blue1Brown: Essence of Calculus</a><div class="resource-note">Learn gradients and change conceptually instead of memorizing rules.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://developers.google.com/machine-learning/crash-course" rel="noopener noreferrer" target="_blank">Google ML Crash Course</a><div class="resource-note">Skim the math-adjacent parts to understand why these ideas matter in ML.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 6 — Probability, statistics, sampling, and experiments</span>
+<span class="pill">Stats</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Probability basics, distributions, mean/variance, confidence intuition, hypothesis testing awareness, A/B testing mindset, correlation vs causation.</p>
+<p><strong>Build:</strong> A notebook that computes descriptive statistics and explains when a metric difference is meaningful or misleading.</p>
+<p><strong>Exit criteria:</strong> You can discuss uncertainty, not just point estimates.</p>
+<p><strong>Deliverable:</strong> <em>Statistics and Experimentation Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://www.khanacademy.org/math/statistics-probability" rel="noopener noreferrer" target="_blank">Khan Academy: Statistics and Probability</a><div class="resource-note">This is your primary path for distributions, sampling, correlation, and inference.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://www.khanacademy.org/math/statistics-probability/probability-library" rel="noopener noreferrer" target="_blank">Khan Academy: Probability library</a><div class="resource-note">Spend extra time here if probability feels weak.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://statquest.org/video_index.html" rel="noopener noreferrer" target="_blank">StatQuest video index</a><div class="resource-note">Best supplement when a statistical term sounds confusing or too academic.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://developers.google.com/machine-learning/crash-course" rel="noopener noreferrer" target="_blank">Google ML Crash Course</a><div class="resource-note">Use the course examples to connect statistics to real ML decisions.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 7 — EDA, visualization, leakage, imbalance, and data quality</span>
+<span class="pill">Data Thinking</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Feature types, target leakage, train/validation/test splits, class imbalance, outliers, missing-data strategy, plotting for decision-making.</p>
+<p><strong>Build:</strong> A data quality report and visual story for a real dataset.</p>
+<p><strong>Exit criteria:</strong> You can identify dataset problems before training a model.</p>
+<p><strong>Deliverable:</strong> <em>Data Quality and Visualization Report</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://matplotlib.org/stable/tutorials/index.html" rel="noopener noreferrer" target="_blank">Matplotlib tutorials</a><div class="resource-note">Learn enough plotting to diagnose distributions, leakage, and class imbalance.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://seaborn.pydata.org/tutorial.html" rel="noopener noreferrer" target="_blank">seaborn tutorial</a><div class="resource-note">Helpful for cleaner statistical plots during EDA.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/common_pitfalls.html" rel="noopener noreferrer" target="_blank">scikit-learn common pitfalls</a><div class="resource-note">Read the preprocessing leakage section carefully.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://imbalanced-learn.org/stable/user_guide.html" rel="noopener noreferrer" target="_blank">imbalanced-learn user guide</a><div class="resource-note">Use this once you see skewed targets or minority-class failure.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.greatexpectations.io/docs/core/introduction/" rel="noopener noreferrer" target="_blank">Great Expectations: intro to GX Core</a><div class="resource-note">Optional but strong choice if you want formal data-quality checks.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://scikit-learn.org/stable/modules/impute.html" rel="noopener noreferrer" target="_blank">scikit-learn imputation guide</a><div class="resource-note">Good reference for missing-value strategies.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week" open="">
+<summary>
+<span>Week 8 — Analytics capstone: communicate insights clearly</span>
+<span class="pill">Capstone</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Data storytelling, metric framing, notebook structure, report writing, presentation flow, business interpretation.</p>
+<p><strong>Build:</strong> A polished analytics repo with notebook, charts, SQL, summary write-up, and demo screenshots.</p>
+<p><strong>Exit criteria:</strong> Your work is understandable by another person who did not watch you build it.</p>
+<p><strong>Deliverable:</strong> <em>Project 1 — Analytics Portfolio Project</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/problem-framing/" rel="noopener noreferrer" target="_blank">Google Problem Framing</a><div class="resource-note">Use this before you define your capstone question and success metric.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.google.com/machine-learning/problem-framing/try-it/framing-exercise" rel="noopener noreferrer" target="_blank">Problem Framing exercise</a><div class="resource-note">Answer these prompts for your own project in writing.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://jupyterlab.readthedocs.io/en/stable/user/notebook.html" rel="noopener noreferrer" target="_blank">Jupyter notebooks guide</a><div class="resource-note">Use notebooks well: narrative, charts, conclusions, and clean cell flow.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.streamlit.io/get-started/tutorials/create-an-app" rel="noopener noreferrer" target="_blank">Streamlit: create an app</a><div class="resource-note">Great way to turn an analysis into a shareable mini product.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://plotly.com/python/plotly-fundamentals/" rel="noopener noreferrer" target="_blank">Plotly fundamentals</a><div class="resource-note">Useful if you want interactive visuals in your capstone.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<div class="phase" style="margin-top:24px;">
+<div>
+<h3>Phase 2 — Classical ML, evaluation, specialty breadth, and first serious ML project (Weeks 9–16)</h3>
+<p class="muted">Goal: learn correct ML workflows, not just algorithm names, and finish a resume-worthy tabular ML system.</p>
+</div>
+<span class="pill success">Month 3-4</span>
+</div>
+<details class="week">
+<summary>
+<span>Week 9 — Supervised ML with scikit-learn: baselines first</span>
+<span class="pill">ML</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Regression vs classification, preprocessing, fit/predict, baselines, metrics, data splitting, underfitting vs overfitting.</p>
+<p><strong>Build:</strong> Two notebooks: one regression task and one classification task using baseline models.</p>
+<p><strong>Exit criteria:</strong> You can train a first end-to-end model and explain what the baseline means.</p>
+<p><strong>Deliverable:</strong> <em>Classical ML Basics Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/getting_started.html" rel="noopener noreferrer" target="_blank">scikit-learn getting started</a><div class="resource-note">Primary path for your first supervised ML models.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/crash-course" rel="noopener noreferrer" target="_blank">Google ML Crash Course</a><div class="resource-note">Use the lessons on labels, loss, overfitting, and evaluation.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/auto_examples/index.html" rel="noopener noreferrer" target="_blank">scikit-learn examples gallery</a><div class="resource-note">Study a few classification and regression examples after you finish the basics.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 10 — Tree models, ensembles, and model comparison</span>
+<span class="pill">ML</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Decision trees, random forests, gradient boosting intuition, model comparison, calibration awareness, when simple models win.</p>
+<p><strong>Build:</strong> Benchmark at least three model families on one dataset and compare results carefully.</p>
+<p><strong>Exit criteria:</strong> You can justify why you selected a model instead of defaulting to the fanciest one.</p>
+<p><strong>Deliverable:</strong> <em>Model Comparison Notebook</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/modules/ensemble.html" rel="noopener noreferrer" target="_blank">scikit-learn ensemble methods</a><div class="resource-note">Main reference for random forests, boosting, bagging, voting, and stacking.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/decision-forests" rel="noopener noreferrer" target="_blank">Google Decision Forests course</a><div class="resource-note">Excellent conceptual track for trees and forests.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/auto_examples/ensemble/index.html" rel="noopener noreferrer" target="_blank">scikit-learn ensemble examples</a><div class="resource-note">Use examples to compare forest and boosting behavior.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://lightgbm.readthedocs.io/en/latest/Python-Intro.html" rel="noopener noreferrer" target="_blank">LightGBM Python intro</a><div class="resource-note">Optional industry add-on after you understand scikit-learn trees well.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 11 — Feature engineering, pipelines, cross-validation, and tuning</span>
+<span class="pill">Evaluation</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Scaling, encoding, interaction features, pipelines, cross-validation, regularization intuition, hyperparameter search, error analysis.</p>
+<p><strong>Build:</strong> Improve a previous model and publish before/after metrics with an explanation.</p>
+<p><strong>Exit criteria:</strong> You can improve a model methodically instead of randomly tweaking settings.</p>
+<p><strong>Deliverable:</strong> <em>Model Improvement Report</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/user_guide.html" rel="noopener noreferrer" target="_blank">scikit-learn preprocessing &amp; feature engineering</a><div class="resource-note">Focus on preprocessing, encoding, scaling, imputation, and custom transformers.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/modules/generated/sklearn.pipeline.Pipeline.html" rel="noopener noreferrer" target="_blank">scikit-learn Pipeline</a><div class="resource-note">Pipelines are mandatory if you want to avoid leakage.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/modules/cross_validation.html" rel="noopener noreferrer" target="_blank">Cross-validation guide</a><div class="resource-note">Learn train/validation/test discipline properly here.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/modules/grid_search.html" rel="noopener noreferrer" target="_blank">Grid search guide</a><div class="resource-note">Use after you have a good baseline model.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html" rel="noopener noreferrer" target="_blank">Time-related feature engineering example</a><div class="resource-note">Great example of feature engineering thinking on real-world style data.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 12 — Explainability, interpretability, and failure analysis</span>
+<span class="pill">Professionalism</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Confusion matrix reading, precision/recall trade-offs, feature importance, SHAP awareness, slice-based analysis, fairness and risk thinking.</p>
+<p><strong>Build:</strong> An evaluation notebook with error analysis and a limitations section.</p>
+<p><strong>Exit criteria:</strong> You can explain where your model fails, not only where it succeeds.</p>
+<p><strong>Deliverable:</strong> <em>Evaluation and Explainability Report</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/inspection.html" rel="noopener noreferrer" target="_blank">scikit-learn inspection guide</a><div class="resource-note">Main entry point for explainability and model inspection.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/modules/permutation_importance.html" rel="noopener noreferrer" target="_blank">Permutation importance</a><div class="resource-note">Best first explainability tool for many tabular models.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/auto_examples/model_selection/plot_precision_recall.html" rel="noopener noreferrer" target="_blank">Precision–Recall example</a><div class="resource-note">Use for imbalanced classification and threshold trade-offs.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://scikit-learn.org/stable/modules/generated/sklearn.metrics.roc_auc_score.html" rel="noopener noreferrer" target="_blank">ROC AUC reference</a><div class="resource-note">Good for binary ranking problems, but do not use blindly.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://scikit-learn.org/stable/common_pitfalls.html" rel="noopener noreferrer" target="_blank">scikit-learn common pitfalls</a><div class="resource-note">Return here for leakage and evaluation mistakes.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 13 — Unsupervised learning and representation basics</span>
+<span class="pill">Breadth</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Clustering, PCA, anomaly detection, embedding intuition, dimensionality reduction, business interpretation of unsupervised outputs.</p>
+<p><strong>Build:</strong> One unsupervised project with business interpretation rather than only charts.</p>
+<p><strong>Exit criteria:</strong> You understand that not every problem is a supervised classification task.</p>
+<p><strong>Deliverable:</strong> <em>Unsupervised Learning Notebook</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/clustering/" rel="noopener noreferrer" target="_blank">Google clustering course</a><div class="resource-note">Best conceptual path for clustering and similarity thinking.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/modules/clustering.html" rel="noopener noreferrer" target="_blank">scikit-learn clustering</a><div class="resource-note">Official implementation reference for KMeans, DBSCAN, hierarchical clustering, and more.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://scikit-learn.org/stable/modules/generated/sklearn.decomposition.PCA.html" rel="noopener noreferrer" target="_blank">PCA reference</a><div class="resource-note">Start with PCA before jumping into fancy embeddings.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://umap-learn.readthedocs.io/en/latest/basic_usage.html" rel="noopener noreferrer" target="_blank">UMAP basic usage</a><div class="resource-note">Optional but useful for visualization and non-linear embeddings.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://scikit-learn.org/stable/modules/generated/sklearn.manifold.TSNE.html" rel="noopener noreferrer" target="_blank">t-SNE reference</a><div class="resource-note">Use mostly for visualization, not as a default feature extractor.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 14 — Choose one specialty lane: time series, recommenders, NLP, or CV</span>
+<span class="pill">Lane</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> One domain lane in enough depth to be useful: forecasting basics, recommender intuition, text preprocessing, or computer vision workflows.</p>
+<p><strong>Build:</strong> A focused mini project in your chosen lane.</p>
+<p><strong>Exit criteria:</strong> You have one area of depth beyond generic tabular ML.</p>
+<p><strong>Deliverable:</strong> <em>Specialty Lane Mini Project</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://scikit-learn.org/stable/auto_examples/applications/plot_time_series_lagged_features.html" rel="noopener noreferrer" target="_blank">Time series lane: lagged features example</a><div class="resource-note">Pick this if forecasting and temporal features interest you.</div></div><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://scikit-learn.org/stable/auto_examples/applications/plot_cyclical_feature_engineering.html" rel="noopener noreferrer" target="_blank">Time series lane: cyclical feature engineering</a><div class="resource-note">A practical time-series feature-engineering example.</div></div><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://developers.google.com/machine-learning/recommendation/" rel="noopener noreferrer" target="_blank">Recommenders lane: Google Recommendation Systems</a><div class="resource-note">Pick this if you want product-ranking or personalization skills.</div></div><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://huggingface.co/docs/course/chapter1/1" rel="noopener noreferrer" target="_blank">NLP lane: Hugging Face course intro</a><div class="resource-note">Pick this if you want to work with language tasks and transformers.</div></div><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://huggingface.co/docs/transformers/tasks/sequence_classification" rel="noopener noreferrer" target="_blank">NLP lane: text classification task guide</a><div class="resource-note">Concrete path from text data to a trained classifier.</div></div><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" rel="noopener noreferrer" target="_blank">CV lane: PyTorch transfer learning tutorial</a><div class="resource-note">Pick this if you want image classification skills.</div></div><div class="resource-item"><span class="tag lane">Specialty lane</span><br/><a href="https://docs.opencv.org/master/d6/d00/tutorial_py_root.html" rel="noopener noreferrer" target="_blank">CV lane: OpenCV Python tutorials</a><div class="resource-note">Good companion if you want image preprocessing basics.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 15 — Production-style repository design for ML projects</span>
+<span class="pill">Engineering</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Project structure, config files, src layout, data folders, artifact handling, logging, CLI entry points, reproducibility habits.</p>
+<p><strong>Build:</strong> Refactor an existing repo into a cleaner production-style structure.</p>
+<p><strong>Exit criteria:</strong> Your repo looks like a project someone else could actually review and use.</p>
+<p><strong>Deliverable:</strong> <em>Production Repo Refactor</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.github.com/en/repositories/creating-and-managing-repositories/best-practices-for-repositories" rel="noopener noreferrer" target="_blank">GitHub repository best practices</a><div class="resource-note">Use this to structure your repo like a real engineering project.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-readmes" rel="noopener noreferrer" target="_blank">About READMEs</a><div class="resource-note">Make your README strong enough that someone else can run the project.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://packaging.python.org/en/latest/tutorials/packaging-projects/" rel="noopener noreferrer" target="_blank">Packaging Python Projects</a><div class="resource-note">Package your utilities instead of leaving everything as loose scripts.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://doc.dvc.org/user-guide/project-structure" rel="noopener noreferrer" target="_blank">DVC project structure</a><div class="resource-note">Helpful for organizing data, params, metrics, and pipelines.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://pre-commit.com/" rel="noopener noreferrer" target="_blank">pre-commit</a><div class="resource-note">Set this up once and keep your repo cleaner automatically.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://missing.csail.mit.edu/2020/metaprogramming/" rel="noopener noreferrer" target="_blank">Missing Semester: metaprogramming</a><div class="resource-note">Great overview of testing, dependency management, and CI thinking.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week" open="">
+<summary>
+<span>Week 16 — Classical ML capstone with API-ready design</span>
+<span class="pill">Capstone</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> End-to-end problem framing, dataset prep, training, evaluation, model persistence, design doc writing, success criteria definition.</p>
+<p><strong>Build:</strong> A polished tabular ML project ready to be exposed via an API later.</p>
+<p><strong>Exit criteria:</strong> You now have a serious ML project worth showing on a resume.</p>
+<p><strong>Deliverable:</strong> <em>Project 2 — Tabular ML System</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://scikit-learn.org/stable/auto_examples/index.html" rel="noopener noreferrer" target="_blank">scikit-learn examples gallery</a><div class="resource-note">Browse examples similar to your capstone use case.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://doc.dvc.org/start" rel="noopener noreferrer" target="_blank">DVC getting started</a><div class="resource-note">Good time to start reproducible data and model versioning.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.google.com/machine-learning/problem-framing/try-it/framing-exercise" rel="noopener noreferrer" target="_blank">Problem Framing exercise</a><div class="resource-note">Revisit this before finalizing the capstone objective.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app" rel="noopener noreferrer" target="_blank">Streamlit: deploy your app</a><div class="resource-note">Optional if you want a quick visual demo before formal APIs.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<div class="phase" style="margin-top:24px;">
+<div>
+<h3>Phase 3 — Deep learning, transformers, and first LLM applications (Weeks 17–24)</h3>
+<p class="muted">Goal: understand modern neural workflows and ship one useful LLM-enabled application.</p>
+</div>
+<span class="pill success">Month 5-6</span>
+</div>
+<details class="week">
+<summary>
+<span>Week 17 — PyTorch fundamentals and tensors</span>
+<span class="pill">Deep Learning</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Tensors, datasets, dataloaders, modules, loss functions, optimizers, autograd, training loops, checkpoints.</p>
+<p><strong>Build:</strong> Train a simple neural net from scratch on a beginner-friendly dataset.</p>
+<p><strong>Exit criteria:</strong> You can read and modify a simple training loop without panic.</p>
+<p><strong>Deliverable:</strong> <em>PyTorch Basics Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/basics/intro.html" rel="noopener noreferrer" target="_blank">PyTorch Learn the Basics</a><div class="resource-note">Primary path for tensors, modules, data, autograd, and training.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/basics/data_tutorial.html" rel="noopener noreferrer" target="_blank">Datasets &amp; DataLoaders</a><div class="resource-note">Get comfortable with how training data flows through the pipeline.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/blitz/autograd_tutorial.html" rel="noopener noreferrer" target="_blank">Autograd tutorial</a><div class="resource-note">Learn the gradient engine before training deeper models.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.pytorch.org/tutorials/index.html" rel="noopener noreferrer" target="_blank">PyTorch tutorials home</a><div class="resource-note">Keep this as your main hub for the rest of deep learning phase.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 18 — Neural network training discipline</span>
+<span class="pill">Deep Learning</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Batching, learning rates, regularization, dropout, normalization awareness, checkpointing, experiment tracking mindset.</p>
+<p><strong>Build:</strong> Improve a PyTorch model with validation tracking and checkpoint saving.</p>
+<p><strong>Exit criteria:</strong> You understand why model training can fail and how to debug it.</p>
+<p><strong>Deliverable:</strong> <em>Training Loop Upgrade</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/basics/optimization_tutorial.html" rel="noopener noreferrer" target="_blank">Optimizing model parameters</a><div class="resource-note">Focus on the train loop, loss, optimizer, and validation discipline.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/basics/saveloadrun_tutorial.html" rel="noopener noreferrer" target="_blank">Save and load models</a><div class="resource-note">You should know how to checkpoint and reload your work.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.pytorch.org/tutorials/recipes/recipes/tuning_guide.html" rel="noopener noreferrer" target="_blank">PyTorch performance tuning guide</a><div class="resource-note">Useful once your training loop works and you want it faster or more stable.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 19 — CNNs and transfer learning</span>
+<span class="pill">Applied DL</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Convolutions intuition, image datasets, augmentation awareness, transfer learning, pretrained backbones, evaluation for vision tasks.</p>
+<p><strong>Build:</strong> An image classifier or document-image classifier using a pretrained model.</p>
+<p><strong>Exit criteria:</strong> You understand why transfer learning is usually the smart default.</p>
+<p><strong>Deliverable:</strong> <em>Vision Transfer Learning Project</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/transfer_learning_tutorial.html" rel="noopener noreferrer" target="_blank">Transfer learning for computer vision</a><div class="resource-note">Best starter path for image models without huge compute.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/data_loading_tutorial.html" rel="noopener noreferrer" target="_blank">Custom datasets and transforms</a><div class="resource-note">Learn how to handle real image data, not just packaged datasets.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.opencv.org/master/d6/d00/tutorial_py_root.html" rel="noopener noreferrer" target="_blank">OpenCV Python tutorials</a><div class="resource-note">Helpful for image I/O, transforms, and preprocessing.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.opencv.org/master/d2/d96/tutorial_py_table_of_contents_imgproc.html" rel="noopener noreferrer" target="_blank">Image Processing in OpenCV</a><div class="resource-note">Reference when you need actual image operations.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 20 — Sequences, embeddings, and text classification</span>
+<span class="pill">Applied DL</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Sequence intuition, embeddings, tokenization basics, text classification pipelines, modern preference for pretrained text models.</p>
+<p><strong>Build:</strong> A text classification project with proper train/validation/test handling.</p>
+<p><strong>Exit criteria:</strong> You can connect classical text features with neural representations.</p>
+<p><strong>Deliverable:</strong> <em>Project 3 — Deep Learning Application</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.pytorch.org/tutorials/beginner/nlp/sequence_models_tutorial.html" rel="noopener noreferrer" target="_blank">Sequence models and LSTMs</a><div class="resource-note">Use this to understand sequential data before transformers.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://huggingface.co/docs/course/chapter1/1" rel="noopener noreferrer" target="_blank">Hugging Face course intro</a><div class="resource-note">This starts your modern NLP stack.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://huggingface.co/docs/transformers/tasks/sequence_classification" rel="noopener noreferrer" target="_blank">Text classification task guide</a><div class="resource-note">Concrete path to build a sequence classifier with pretrained models.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 21 — Transformers, attention intuition, and Hugging Face</span>
+<span class="pill">Transformers</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Tokenizers, embeddings, attention intuition, pretrained checkpoints, model cards, inference pipelines, dataset formatting.</p>
+<p><strong>Build:</strong> Run and compare a few pretrained transformer models on a real task.</p>
+<p><strong>Exit criteria:</strong> You can explain why transformers became dominant in modern NLP and GenAI.</p>
+<p><strong>Deliverable:</strong> <em>Transformer Workflow Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://huggingface.co/docs/transformers/index" rel="noopener noreferrer" target="_blank">Transformers documentation</a><div class="resource-note">Main technical reference for models, tokenizers, trainers, and tasks.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://huggingface.co/learn/llm-course/en/chapter1/4" rel="noopener noreferrer" target="_blank">How do Transformers work?</a><div class="resource-note">Use this for attention intuition.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://huggingface.co/learn/llm-course/chapter1/1" rel="noopener noreferrer" target="_blank">Hugging Face course introduction</a><div class="resource-note">Use the course for the broader progression around transformers and LLMs.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 22 — Fine-tuning awareness and evaluation for LLM-era tasks</span>
+<span class="pill">Transformers</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Zero-shot vs few-shot vs fine-tuning, prompt templates, evaluation strategy, context window awareness, cost/latency basics.</p>
+<p><strong>Build:</strong> A notebook or app showing multiple prompting/evaluation approaches on one task.</p>
+<p><strong>Exit criteria:</strong> You can choose between prompt-only, retrieval, and fine-tuning at a basic architectural level.</p>
+<p><strong>Deliverable:</strong> <em>LLM Decision Framework Notes</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://huggingface.co/docs/transformers/training" rel="noopener noreferrer" target="_blank">Hugging Face fine-tuning docs</a><div class="resource-note">Primary guide for fine-tuning workflow, Trainer, and evaluation.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://huggingface.co/docs/course/chapter11/1" rel="noopener noreferrer" target="_blank">Hugging Face supervised fine-tuning chapter</a><div class="resource-note">Strong conceptual intro to SFT and adaptation workflows.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener noreferrer" target="_blank">OpenAI evals guide</a><div class="resource-note">Even if you are not using OpenAI, learn the eval-first mindset.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://developers.openai.com/api/docs/guides/model-optimization" rel="noopener noreferrer" target="_blank">OpenAI model optimization guide</a><div class="resource-note">Helpful for deciding when prompting, evals, or fine-tuning are appropriate.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 23 — Prompting, structured output, and tool-use concepts</span>
+<span class="pill">GenAI</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Prompt design, JSON/structured outputs, parsing, retries, tool/function-calling concepts, prompt injection awareness, basic guardrails.</p>
+<p><strong>Build:</strong> A small utility that turns model responses into structured output reliably.</p>
+<p><strong>Exit criteria:</strong> You can build LLM features that are more robust than plain chat prompts.</p>
+<p><strong>Deliverable:</strong> <em>Structured LLM Utility</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.openai.com/api/docs/guides/prompting" rel="noopener noreferrer" target="_blank">OpenAI prompting guide</a><div class="resource-note">Start here for clear instructions, delimiters, and prompting patterns.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.openai.com/api/docs/guides/prompt-engineering" rel="noopener noreferrer" target="_blank">Prompt engineering guide</a><div class="resource-note">Use this when prompts feel inconsistent.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.openai.com/api/docs/guides/structured-outputs" rel="noopener noreferrer" target="_blank">Structured outputs</a><div class="resource-note">Essential for predictable JSON-like app outputs.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.langchain.com/oss/python/langchain/overview" rel="noopener noreferrer" target="_blank">LangChain overview</a><div class="resource-note">Useful for tool calling and LLM app architecture ideas.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week" open="">
+<summary>
+<span>Week 24 — LLM application mini capstone</span>
+<span class="pill">Capstone</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Application framing, UX for AI features, failure modes, evaluation rubrics, logging prompts and outputs responsibly.</p>
+<p><strong>Build:</strong> A practical LLM app such as summarization, classification, extraction, or search assistance.</p>
+<p><strong>Exit criteria:</strong> You have a usable GenAI app, not just a demo notebook.</p>
+<p><strong>Deliverable:</strong> <em>Project 4 — Transformer / LLM App</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.langchain.com/oss/python/langchain/quickstart" rel="noopener noreferrer" target="_blank">LangChain quickstart</a><div class="resource-note">Build your first real LLM app loop here.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://developers.openai.com/api/docs" rel="noopener noreferrer" target="_blank">OpenAI API docs home</a><div class="resource-note">Use as a central API reference if you build with OpenAI.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.streamlit.io/get-started/tutorials/create-an-app" rel="noopener noreferrer" target="_blank">Streamlit create an app</a><div class="resource-note">Good for packaging your mini LLM app into something shareable.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/deploy-your-app" rel="noopener noreferrer" target="_blank">Streamlit deploy</a><div class="resource-note">Optional quick deployment path for demos.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<div class="phase" style="margin-top:24px;">
+<div>
+<h3>Phase 4 — RAG, backend engineering, Docker, CI/CD, MLOps, deployment, and career packaging (Weeks 25–36)</h3>
+<p class="muted">Goal: move from notebooks to production-style systems with deployment, monitoring, and a complete portfolio story.</p>
+</div>
+<span class="pill success">Month 7-9</span>
+</div>
+<details class="week">
+<summary>
+<span>Week 25 — Embeddings, vector search, and retrieval foundations</span>
+<span class="pill">RAG</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Chunking, embeddings, cosine similarity intuition, vector databases, pgvector or FAISS, indexing trade-offs.</p>
+<p><strong>Build:</strong> A retrieval prototype over a small document collection.</p>
+<p><strong>Exit criteria:</strong> You can explain retrieval without hand-wavy buzzwords.</p>
+<p><strong>Deliverable:</strong> <em>Retrieval Prototype Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.openai.com/api/docs/guides/embeddings" rel="noopener noreferrer" target="_blank">Embeddings guide</a><div class="resource-note">Primary intro to turning text into vectors.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.openai.com/api/docs/guides/retrieval" rel="noopener noreferrer" target="_blank">Retrieval guide</a><div class="resource-note">Connects embeddings to semantic search and knowledge retrieval.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://github.com/pgvector/pgvector" rel="noopener noreferrer" target="_blank">pgvector repository</a><div class="resource-note">Use this if you want Postgres-backed vector search.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.openai.com/api/docs/tutorials/web-qa-embeddings" rel="noopener noreferrer" target="_blank">Web QA with embeddings</a><div class="resource-note">Concrete tutorial that turns embeddings into a simple application.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 26 — RAG architecture, citations, and evals</span>
+<span class="pill">RAG</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Retrieval + generation flow, context assembly, citations, eval criteria, hallucination control, chunk-size trade-offs, offline eval awareness.</p>
+<p><strong>Build:</strong> Upgrade your retrieval system into a citation-friendly RAG pipeline.</p>
+<p><strong>Exit criteria:</strong> You can defend why retrieval helps and where it still breaks.</p>
+<p><strong>Deliverable:</strong> <em>RAG System Upgrade</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.langchain.com/oss/python/langchain/rag" rel="noopener noreferrer" target="_blank">LangChain RAG tutorial</a><div class="resource-note">Best guided path to build a simple retrieval-augmented app.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.langchain.com/oss/python/langchain/retrieval" rel="noopener noreferrer" target="_blank">LangChain retrieval guide</a><div class="resource-note">Learn the lower-level retrieval building blocks.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.ragas.io/en/stable/tutorials/rag/" rel="noopener noreferrer" target="_blank">Ragas: evaluate a simple RAG system</a><div class="resource-note">Use this to make your RAG work measurable instead of subjective.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://developers.openai.com/api/docs/guides/retrieval" rel="noopener noreferrer" target="_blank">OpenAI Retrieval guide</a><div class="resource-note">Helpful if you want a managed semantic search workflow.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 27 — Agents basics, workflows, memory, and guardrails</span>
+<span class="pill">GenAI Systems</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Difference between workflows and agents, tool orchestration, memory awareness, guardrails, access control, human-in-the-loop thinking.</p>
+<p><strong>Build:</strong> A small workflow-driven assistant with one or two tools, plus a limitations write-up.</p>
+<p><strong>Exit criteria:</strong> You understand when an agent is unnecessary and when a workflow is enough.</p>
+<p><strong>Deliverable:</strong> <em>Workflow Assistant Prototype</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.langchain.com/oss/python/langchain/overview" rel="noopener noreferrer" target="_blank">LangChain overview</a><div class="resource-note">High-level mental model for chains, tools, and agents.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.langchain.com/oss/python/langchain/quickstart" rel="noopener noreferrer" target="_blank">LangChain quickstart</a><div class="resource-note">Implement a small tool-using flow.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.langchain.com/oss/python/deepagents/overview" rel="noopener noreferrer" target="_blank">Deep Agents overview</a><div class="resource-note">Optional if you want to see more agent-like orchestration.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener noreferrer" target="_blank">OWASP Top 10 for LLM Apps</a><div class="resource-note">Read this before you build anything agentic for others.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener noreferrer" target="_blank">NIST AI RMF</a><div class="resource-note">Helpful for guardrails and responsible-AI thinking.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 28 — RAG / GenAI capstone</span>
+<span class="pill">Capstone</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Productizing a GenAI assistant, prompt libraries, eval tracking, logging, failure analysis, user-centric design.</p>
+<p><strong>Build:</strong> A polished RAG or knowledge assistant with README, screenshots, and demo.</p>
+<p><strong>Exit criteria:</strong> You now have a serious GenAI project worth discussing in interviews.</p>
+<p><strong>Deliverable:</strong> <em>Project 5 — RAG / GenAI Assistant</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.langchain.com/oss/python/langgraph/agentic-rag" rel="noopener noreferrer" target="_blank">LangGraph custom RAG agent</a><div class="resource-note">Good capstone if you want a stronger agentic RAG design.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.openai.com/api/docs/guides/evals" rel="noopener noreferrer" target="_blank">OpenAI evals guide</a><div class="resource-note">Use evals to compare versions instead of relying on vibes.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app" rel="noopener noreferrer" target="_blank">Share your Streamlit app</a><div class="resource-note">Use for public/private demo sharing.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://huggingface.co/docs/huggingface_hub/guides/upload" rel="noopener noreferrer" target="_blank">Upload files to the Hugging Face Hub</a><div class="resource-note">Useful if your capstone includes a model, dataset, or demo card.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 29 — REST basics, FastAPI, validation, and logging</span>
+<span class="pill">Serving</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> HTTP basics, request/response models, FastAPI routing, pydantic validation, error handling, logging, configuration patterns.</p>
+<p><strong>Build:</strong> Expose one ML or GenAI project behind a clean FastAPI endpoint.</p>
+<p><strong>Exit criteria:</strong> Someone else can call your API and understand the contract.</p>
+<p><strong>Deliverable:</strong> <em>Inference API Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://fastapi.tiangolo.com/tutorial/" rel="noopener noreferrer" target="_blank">FastAPI tutorial</a><div class="resource-note">Primary path for building model-serving APIs.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://fastapi.tiangolo.com/tutorial/first-steps/" rel="noopener noreferrer" target="_blank">FastAPI first steps</a><div class="resource-note">Get one endpoint working first, then expand.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.pydantic.dev/latest/" rel="noopener noreferrer" target="_blank">Pydantic docs</a><div class="resource-note">Use Pydantic models for request and response validation.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://fastapi.tiangolo.com/tutorial/response-model/" rel="noopener noreferrer" target="_blank">FastAPI response models</a><div class="resource-note">Crucial for cleaner API contracts.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.python.org/3/howto/logging-cookbook.html" rel="noopener noreferrer" target="_blank">Python Logging Cookbook</a><div class="resource-note">Use when adding structured logs to your API.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week" open="">
+<summary>
+<span>Week 30 — Docker, Compose, environment variables, and reproducible runs</span>
+<span class="pill">Docker</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Images, containers, Dockerfiles, Docker Compose, ports, volumes, env vars, secrets awareness, local deployment workflows.</p>
+<p><strong>Build:</strong> Containerize your inference API and document how to run it in one command.</p>
+<p><strong>Exit criteria:</strong> Your app works the same way on another machine.</p>
+<p><strong>Deliverable:</strong> <em>Dockerized AI Service</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.docker.com/get-started/" rel="noopener noreferrer" target="_blank">Docker: get started</a><div class="resource-note">Best entry point for images, containers, volumes, and registries.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.docker.com/compose/gettingstarted/" rel="noopener noreferrer" target="_blank">Docker Compose quickstart</a><div class="resource-note">Use this to run your API plus database locally.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.docker.com/compose/" rel="noopener noreferrer" target="_blank">Docker Compose docs</a><div class="resource-note">Keep as the official reference while you build compose files.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://fastapi.tiangolo.com/deployment/docker/" rel="noopener noreferrer" target="_blank">FastAPI in Docker</a><div class="resource-note">Containerize your ML API here.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.oracle.com/en-us/iaas/Content/data-science/using/mod-dep-byoc.htm" rel="noopener noreferrer" target="_blank">OCI BYOC for model deployments</a><div class="resource-note">Useful once you are ready to deploy your own container on OCI.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 31 — Testing, linting, type hints, and CI/CD</span>
+<span class="pill">CI/CD</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Unit tests, smoke tests, API tests, linting, formatting, pre-commit, type hints, pull-request hygiene, GitHub Actions.</p>
+<p><strong>Build:</strong> A GitHub Actions workflow that runs tests and checks on push and pull request.</p>
+<p><strong>Exit criteria:</strong> Your repo fails fast when code quality breaks.</p>
+<p><strong>Deliverable:</strong> <em>CI-Enabled AI Repo</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.pytest.org/en/stable/getting-started.html" rel="noopener noreferrer" target="_blank">pytest getting started</a><div class="resource-note">Add unit tests first, then API and smoke tests.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.astral.sh/ruff/tutorial/" rel="noopener noreferrer" target="_blank">Ruff tutorial</a><div class="resource-note">Fast linting and formatting with one tool.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://mypy.readthedocs.io/en/stable/getting_started.html" rel="noopener noreferrer" target="_blank">mypy getting started</a><div class="resource-note">Use type hints to catch errors early.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.github.com/en/actions/get-started/quickstart" rel="noopener noreferrer" target="_blank">GitHub Actions quickstart</a><div class="resource-note">Primary intro to CI/CD workflows.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.github.com/en/actions/tutorials/build-and-test-code/python" rel="noopener noreferrer" target="_blank">Build and test Python with GitHub Actions</a><div class="resource-note">Use this to automate lint, tests, and packaging.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://pre-commit.com/" rel="noopener noreferrer" target="_blank">pre-commit</a><div class="resource-note">Pair this with CI so failures happen earlier.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 32 — MLflow, versioning, and reproducibility</span>
+<span class="pill">MLOps</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Experiment tracking, parameters, metrics, artifact logging, model versioning concepts, data/version discipline, batch vs online inference.</p>
+<p><strong>Build:</strong> Add MLflow tracking to one classical ML repo and one GenAI or DL repo.</p>
+<p><strong>Exit criteria:</strong> You can compare runs and reproduce what you shipped.</p>
+<p><strong>Deliverable:</strong> <em>Experiment Tracking Upgrade</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://mlflow.org/docs/latest/ml/getting-started/" rel="noopener noreferrer" target="_blank">MLflow getting started</a><div class="resource-note">Primary guided path for MLflow in classic ML workflows.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://mlflow.org/docs/latest/ml/tracking/quickstart" rel="noopener noreferrer" target="_blank">MLflow tracking quickstart</a><div class="resource-note">Learn to log params, metrics, models, and artifacts.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://mlflow.org/docs/latest/ml/tracking/" rel="noopener noreferrer" target="_blank">MLflow tracking docs</a><div class="resource-note">Keep this open while instrumenting experiments.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://mlflow.org/docs/latest/ml/model-registry" rel="noopener noreferrer" target="_blank">MLflow model registry</a><div class="resource-note">Use registry concepts for versioning and promotion.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://doc.dvc.org/start/experiments/experiment-tracking" rel="noopener noreferrer" target="_blank">DVC experiment tracking</a><div class="resource-note">Optional if you want Git-native experiment management too.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 33 — Cloud deployment and platform basics</span>
+<span class="pill">Cloud</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Cloud compute basics, storage, containers in the cloud, deployment targets, secrets/config, authentication awareness, rollback mindset.</p>
+<p><strong>Build:</strong> Deploy one project to a cloud or managed environment and document the steps.</p>
+<p><strong>Exit criteria:</strong> Your portfolio includes at least one running public or controlled demo.</p>
+<p><strong>Deliverable:</strong> <em>Deployed AI Application</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.oracle.com/en-us/iaas/Content/GSG/Reference/getting-started-as-data-scientist.htm" rel="noopener noreferrer" target="_blank">A Data Scientist’s Guide to OCI</a><div class="resource-note">Good Oracle-aligned path for the ML lifecycle in cloud.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.oracle.com/en-us/iaas/data-science/using/home.htm" rel="noopener noreferrer" target="_blank">OCI Data Science overview</a><div class="resource-note">Use as the central Oracle docs hub.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.oracle.com/en-us/iaas/data-science/using/model-dep-about.htm" rel="noopener noreferrer" target="_blank">OCI model deployments</a><div class="resource-note">Use this for real model-serving endpoints on OCI.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.oracle.com/en-us/iaas/data-science/using/pipelines-about.htm" rel="noopener noreferrer" target="_blank">OCI pipelines</a><div class="resource-note">Helpful once you want repeatable training or deployment flows.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.oracle.com/en-us/iaas/Content/data-science/using/jobs-byoc.htm" rel="noopener noreferrer" target="_blank">OCI BYOC jobs</a><div class="resource-note">Useful if you want your own training container.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 34 — Monitoring, drift, latency, cost, and observability</span>
+<span class="pill">Ops</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Request logging, latency, error rates, usage patterns, prompt/model monitoring awareness, drift thinking, dashboards, alerting basics.</p>
+<p><strong>Build:</strong> Add metrics, logs, and a simple monitoring dashboard or report for your deployed service.</p>
+<p><strong>Exit criteria:</strong> You can discuss what happens after deployment—not only before it.</p>
+<p><strong>Deliverable:</strong> <em>Monitoring and Reliability Upgrade</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/monitoring" rel="noopener noreferrer" target="_blank">Google: monitoring pipelines</a><div class="resource-note">Read this for the production mindset around monitoring.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.evidentlyai.com/quickstart_ml" rel="noopener noreferrer" target="_blank">Evidently data + ML checks quickstart</a><div class="resource-note">Start here for drift and basic monitoring reports.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.evidentlyai.com/metrics/preset_data_drift" rel="noopener noreferrer" target="_blank">Evidently data drift preset</a><div class="resource-note">Use when you want deeper drift customization.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://prometheus.io/docs/prometheus/latest/getting_started/" rel="noopener noreferrer" target="_blank">Prometheus getting started</a><div class="resource-note">Essential metrics foundation if you monitor services yourself.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://grafana.com/docs/grafana/latest/fundamentals/getting-started/first-dashboards/get-started-grafana-prometheus/" rel="noopener noreferrer" target="_blank">Grafana + Prometheus getting started</a><div class="resource-note">Turn raw metrics into dashboards.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://docs.oracle.com/en-us/iaas/data-science/using/metrics-model-deploy.htm" rel="noopener noreferrer" target="_blank">OCI model deployment metrics</a><div class="resource-note">Use if you deploy on OCI.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week">
+<summary>
+<span>Week 35 — System design, security, privacy, and scaling trade-offs</span>
+<span class="pill">System Design</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Architecture diagrams, queues vs sync calls, caching, batch jobs, scaling bottlenecks, PII/privacy awareness, auth basics, secrets handling.</p>
+<p><strong>Build:</strong> A one-page architecture design for scaling one of your AI apps responsibly.</p>
+<p><strong>Exit criteria:</strong> You can reason about production trade-offs like an engineer, not only a model user.</p>
+<p><strong>Deliverable:</strong> <em>AI System Design Document</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/guides/rules-of-ml/" rel="noopener noreferrer" target="_blank">Rules of ML</a><div class="resource-note">One of the best practical readings on ML engineering trade-offs.</div></div><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems" rel="noopener noreferrer" target="_blank">Production ML systems</a><div class="resource-note">Core concepts for real deployment and serving trade-offs.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://developers.google.com/machine-learning/crash-course/production-ml-systems/deployment-testing" rel="noopener noreferrer" target="_blank">Deployment testing</a><div class="resource-note">Learn what to test beyond simple unit tests.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://www.nist.gov/itl/ai-risk-management-framework" rel="noopener noreferrer" target="_blank">NIST AI RMF</a><div class="resource-note">Responsible AI and risk framing.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://owasp.org/www-project-top-10-for-large-language-model-applications/" rel="noopener noreferrer" target="_blank">OWASP Top 10 for LLM Applications</a><div class="resource-note">Security baseline for GenAI systems.</div></div><div class="resource-item"><span class="tag reference">Reference</span><br/><a href="https://developers.google.com/machine-learning/managing-ml-projects/pipelines" rel="noopener noreferrer" target="_blank">Google: ML pipelines</a><div class="resource-note">Helpful for thinking beyond one-off training scripts.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+<details class="week" open="">
+<summary>
+<span>Week 36 — Portfolio, resume, interview prep, and final polish</span>
+<span class="pill">Launch</span>
+</summary>
+<div class="body">
+<p><strong>Learn:</strong> Resume bullets, portfolio story, demo videos, project decks, interview prep, SQL/ML question review, behavioral stories, networking habits.</p>
+<p><strong>Build:</strong> A portfolio landing page plus final polished READMEs and one short demo per main project.</p>
+<p><strong>Exit criteria:</strong> Your GitHub, resume, and LinkedIn tell one consistent story: you build AI/ML systems end-to-end.</p>
+<p><strong>Deliverable:</strong> <em>Final Portfolio Package</em>.</p>
+<div class="resources"><h4>Suggested resources for this week</h4><div class="resource-grid"><div class="resource-item"><span class="tag start">Start here</span><br/><a href="https://docs.github.com/en/account-and-profile/how-tos/profile-customization/managing-your-profile-readme" rel="noopener noreferrer" target="_blank">GitHub profile README</a><div class="resource-note">Use this to make your GitHub profile tell a coherent story.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.github.com/en/get-started/start-your-journey/setting-up-your-profile" rel="noopener noreferrer" target="_blank">GitHub: setting up your profile</a><div class="resource-note">Add bio, pinned repos, profile README, and cleaner presentation.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://docs.github.com/en/get-started/writing-on-github/getting-started-with-writing-and-formatting-on-github/quickstart-for-writing-on-github" rel="noopener noreferrer" target="_blank">Quickstart for writing on GitHub</a><div class="resource-note">Improve READMEs, project pages, and repo polish.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://huggingface.co/docs/hub/en/index" rel="noopener noreferrer" target="_blank">Hugging Face Hub docs</a><div class="resource-note">Use if you want to publish models, datasets, or Spaces.</div></div><div class="resource-item"><span class="tag hands">Hands-on</span><br/><a href="https://huggingface.co/docs/huggingface_hub/guides/upload" rel="noopener noreferrer" target="_blank">Upload files to the Hub</a><div class="resource-note">Helpful for sharing a finished model or dataset.</div></div><div class="resource-item"><span class="tag optional">Optional</span><br/><a href="https://docs.streamlit.io/deploy/streamlit-community-cloud/share-your-app" rel="noopener noreferrer" target="_blank">Share your Streamlit app</a><div class="resource-note">Fast portfolio delivery for demo apps.</div></div></div><p class="resource-hint">Tip: if a week feels too dense, finish only the Start here resources and one Hands-on resource before moving on.</p></div></div>
+</details>
+</section>
+<section class="panel" id="projects">
+<h2>The portfolio projects you should actually finish</h2>
+<div class="project">
+<h3>Project 1 — Analytics and SQL portfolio project</h3>
+<p class="muted small">Use a real business-style dataset. Show SQL, cleaning, visualization, and decision-ready communication.</p>
+<ul><li>At least one SQL notebook or script</li><li>Data quality checks and visual story</li><li>README with findings and caveats</li><li>Short write-up or dashboard screenshots</li></ul>
+</div>
+<div class="project">
+<h3>Project 2 — Business-focused tabular ML system</h3>
+<p class="muted small">Examples: churn prediction, ticket triage, lead scoring, fraud risk, attrition risk, support SLA prediction.</p>
+<ul><li>pandas + scikit-learn</li><li>Clear evaluation and error analysis</li><li>Clean repo structure and saved model artifact</li><li>Limitations and next steps section</li></ul>
+</div>
+<div class="project">
+<h3>Project 3 — Deep learning application</h3>
+<p class="muted small">Choose one: image classification, defect detection, document classification, text classification, log anomaly detection.</p>
+<ul><li>Use PyTorch and transfer learning if possible</li><li>Validation metrics and checkpoints</li><li>Dataset limitations and failure cases</li><li>Inference notebook or small script</li></ul>
+</div>
+<div class="project">
+<h3>Project 4 — Transformer / LLM application</h3>
+<p class="muted small">Choose one: structured extraction, summarization, semantic search helper, classification assistant, content triage.</p>
+<ul><li>Prompting and evaluation strategy</li><li>Structured output or parsing</li><li>Failure-mode notes</li><li>Clear explanation of why an LLM is useful here</li></ul>
+</div>
+<div class="project">
+<h3>Project 5 — RAG / knowledge assistant</h3>
+<p class="muted small">Examples: documentation assistant, policy assistant, knowledge-base Q&amp;A, meeting-note assistant, support knowledge search.</p>
+<ul><li>Embeddings + retrieval + answer generation</li><li>Citation or source-trace awareness</li><li>Prompt and retrieval trade-offs explained</li><li>Evaluation or test queries documented</li></ul>
+</div>
+<div class="project">
+<h3>Project 6 — Production polish and deployment capstone</h3>
+<p class="muted small">This can be an upgrade of Project 2, 4, or 5 into a production-style demo.</p>
+<ul><li>FastAPI endpoint</li><li>Dockerized app</li><li>GitHub Actions CI</li><li>MLflow or tracked experiments</li><li>Deployment + monitoring + demo video</li></ul>
+</div>
+<div class="hr"></div>
+<h3>What every serious project repo must contain</h3>
+<div class="grid">
+<div class="card span-4"><ul class="checklist"><li>Problem statement</li><li>Dataset/source information</li><li>Setup instructions</li><li>How to run locally</li></ul></div>
+<div class="card span-4"><ul class="checklist"><li>Architecture diagram or flow</li><li>Evaluation results</li><li>Known limitations</li><li>Future improvements</li></ul></div>
+<div class="card span-4"><ul class="checklist"><li>Tests or validation checks</li><li>Meaningful commit history</li><li>Screenshots or demo link</li><li>Clear README and repo structure</li></ul></div>
+</div>
+</section>
+<section class="panel" id="career">
+<h2>Career growth alongside learning</h2>
+<div class="grid">
+<div class="card span-6">
+<h3>Every week</h3>
+<ul><li>Push code several times each week</li><li>Write one short note: what you learned, built, broke, and fixed</li><li>Refactor one piece of messy code</li><li>Practice a few SQL, Python, or ML interview questions</li><li>Explain one concept in simple language without slides</li></ul>
+</div>
+<div class="card span-6">
+<h3>Every month</h3>
+<ul><li>Publish one serious project update</li><li>Record one short demo video</li><li>Improve resume bullets using project impact and trade-offs</li><li>Ask for feedback on code structure or presentation</li><li>Review what you can explain without notes</li></ul>
+</div>
+<div class="card span-12">
+<h3>Interview topics you should be able to discuss by the end</h3>
+<div class="two-col">
+<ul><li>Bias vs variance</li><li>Data leakage</li><li>Train/validation/test split</li><li>Cross-validation</li><li>Precision/Recall/F1/ROC-AUC</li><li>Feature engineering choices</li><li>Tree models vs neural nets</li><li>Transfer learning</li><li>Embeddings and vector search</li><li>RAG architecture and limitations</li><li>Prompt design and structured outputs</li><li>Experiment tracking</li></ul>
+<ul><li>Model versioning and reproducibility</li><li>Batch vs online inference</li><li>Containerization and reproducibility</li><li>CI/CD for ML/AI repos</li><li>Monitoring and drift awareness</li><li>Latency and cost trade-offs</li><li>Security and secrets handling</li><li>Responsible AI and evaluation</li><li>How to productionize a notebook</li><li>How to explain business impact</li><li>System design for AI services</li><li>How to debug failed model behavior</li></ul>
+</div>
+</div>
+</div>
+</section>
+<section class="panel">
+<h2>Responsible AI and professional maturity</h2>
+<div class="grid">
+<div class="card span-7">
+<h3>Do not skip this</h3>
+<p>
+            Real AI/ML work is not only about model accuracy. It is also about privacy, documentation, failure analysis,
+            evaluation discipline, guardrails, monitoring, user trust, and knowing where your system should <em>not</em> be used.
+          </p>
+</div>
+<div class="card span-5">
+<h3>What good looks like</h3>
+<ul><li>Every project has a limitations and risk section</li><li>You test error cases, not only happy paths</li><li>You document assumptions, data issues, and evaluation scope</li><li>You think about privacy, access control, and misuse paths</li><li>For GenAI, you care about grounding, prompt injection, and hallucination control</li></ul>
+</div>
+</div>
+</section>
+<section class="panel" id="checklist">
+<h2>Final readiness checklist</h2>
+<div class="kpi-grid">
+<div class="card">
+<div class="metric">6</div>
+<p>Portfolio-grade projects</p>
+</div>
+<div class="card">
+<div class="metric">36</div>
+<p>Weeks of visible progress</p>
+</div>
+<div class="card">
+<div class="metric">1+</div>
+<p>Deployed AI app/API</p>
+</div>
+<div class="card">
+<div class="metric">100+</div>
+<p>Meaningful GitHub commits</p>
+</div>
+</div>
+<div class="grid" style="margin-top:16px;">
+<div class="card span-6">
+<h3>You are on track if you can say “yes” to these</h3>
+<ul class="checklist"><li>I can write Python without copying every line from tutorials</li><li>I can clean data, analyze it, and ask better questions</li><li>I can write SQL for real analytical tasks</li><li>I can train and evaluate a classical ML model correctly</li><li>I can explain feature engineering, leakage, and metric choices</li><li>I can build a simple PyTorch model and understand the training loop</li><li>I can work with transformers and explain where RAG fits</li><li>I can expose an inference API with FastAPI</li><li>I can containerize and run my app with Docker</li><li>I can set up CI checks and basic tests</li><li>I can track experiments and discuss reproducibility</li><li>I have public proof of all this in my portfolio</li></ul>
+</div>
+<div class="card span-6">
+<h3>Things that will slow you down</h3>
+<ul class="avoid"><li>Watching courses for hours without shipping code</li><li>Switching between too many languages, clouds, or frameworks</li><li>Building only notebooks and no usable apps or services</li><li>Ignoring Git, Docker, testing, and CI/CD</li><li>Skipping math, metrics, or evaluation because the library handles it</li><li>Jumping into giant LLM agent projects too early</li><li>Publishing repos with weak READMEs and no story</li><li>Trying to learn every tool instead of mastering one coherent stack</li></ul>
+</div>
+</div>
+</section>
+<section class="panel" id="next">
+<h2>Optional specialization after this roadmap</h2>
+<div class="grid">
+<div class="card span-3"><h3>MLOps / platform depth</h3><p class="muted">Go deeper into orchestration, observability, feature stores, model monitoring, and infra automation.</p></div>
+<div class="card span-3"><h3>GenAI / LLM systems</h3><p class="muted">Go deeper into evals, prompt management, agents, safety, long-context design, and fine-tuning workflows.</p></div>
+<div class="card span-3"><h3>Data engineering for ML</h3><p class="muted">Add pipelines, orchestration, data contracts, and possibly Spark once the core stack is solid.</p></div>
+<div class="card span-3"><h3>Domain specialization</h3><p class="muted">Pick one lane such as developer tooling, security, finance, healthcare, enterprise search, or supply chain AI.</p></div>
+</div>
+</section>
+<section class="panel refs">
+<h2>Useful documentation starting points</h2>
+<p class="muted">These are good places to anchor the learning path when you need official docs.</p>
+<ol>
+<li><a href="https://docs.python.org/3/tutorial/index.html">Python Tutorial</a></li>
+<li><a href="https://numpy.org/doc/stable/user/">NumPy User Guide</a></li>
+<li><a href="https://pandas.pydata.org/docs/getting_started/index.html">pandas Getting Started</a></li>
+<li><a href="https://www.postgresql.org/docs/current/tutorial.html">PostgreSQL Tutorial</a></li>
+<li><a href="https://scikit-learn.org/stable/getting_started.html">scikit-learn Getting Started</a></li>
+<li><a href="https://docs.pytorch.org/tutorials/index.html">PyTorch Tutorials</a></li>
+<li><a href="https://huggingface.co/docs/transformers/index">Hugging Face Transformers Docs</a></li>
+<li><a href="https://fastapi.tiangolo.com/tutorial/">FastAPI Tutorial</a></li>
+<li><a href="https://docs.docker.com/get-started/">Docker Get Started</a></li>
+<li><a href="https://docs.github.com/en/actions/get-started">GitHub Actions Get Started</a></li>
+<li><a href="https://mlflow.org/docs/latest/">MLflow Documentation</a></li>
+</ol>
+<div class="hr"></div>
+<p class="footer-note">
+        Use this document as your operating system for the next few months. Do not try to master every optional tool immediately.
+        Build depth in one stack, finish the deliverables, publish your work, and let your portfolio prove the story.
+      </p>
+</section>
+</main>
+</body>
+</html>

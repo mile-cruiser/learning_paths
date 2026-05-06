@@ -1,0 +1,3381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Java Selenium QE Architect Book</title>
+  <style>
+    :root {
+      --ink: #17202a;
+      --muted: #5f6b76;
+      --line: #d9e0e7;
+      --soft: #f4f7fa;
+      --panel: #ffffff;
+      --accent: #0b66c3;
+      --accent2: #8b2f4f;
+      --warn: #fff7df;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--soft);
+      color: var(--ink);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.58;
+    }
+    .cover {
+      min-height: 92vh;
+      display: flex;
+      align-items: center;
+      background: #17202a;
+      color: #fff;
+      padding: 48px 28px;
+      border-bottom: 8px solid #d9a441;
+    }
+    .wrap, main { max-width: 1120px; margin: 0 auto; }
+    h1 { font-size: 42px; margin: 0 0 16px; letter-spacing: 0; }
+    h2 { font-size: 28px; margin: 0 0 14px; }
+    h3 { font-size: 21px; margin: 18px 0 8px; }
+    h4 { font-size: 16px; margin: 14px 0 6px; }
+    p { margin: 0 0 12px; }
+    main { padding: 24px; }
+    section, article {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+    article { page-break-before: always; }
+    .subtitle { max-width: 840px; color: #dfe7ef; font-size: 18px; }
+    .print { margin-top: 24px; }
+    button {
+      padding: 10px 14px;
+      border: 1px solid #fff;
+      border-radius: 6px;
+      background: #fff;
+      color: #17202a;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    a { color: var(--accent); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 16px;
+      background: #fff;
+    }
+    .note {
+      background: var(--warn);
+      border: 1px solid #ecd089;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0;
+    }
+    .tag {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+    .diagram {
+      border: 1px solid var(--line);
+      background: #fbfcfe;
+      border-radius: 8px;
+      padding: 14px;
+      margin: 12px 0 16px;
+      page-break-inside: avoid;
+    }
+    .flow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .node {
+      border: 1px solid #98abc0;
+      background: #fff;
+      border-radius: 6px;
+      padding: 9px 10px;
+      min-width: 130px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .arrow { color: var(--muted); font-weight: 700; }
+    .stack {
+      display: grid;
+      gap: 8px;
+      max-width: 760px;
+    }
+    .layer {
+      border: 1px solid #98abc0;
+      background: #fff;
+      border-radius: 6px;
+      padding: 10px;
+      text-align: center;
+      font-weight: 700;
+    }
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .checklist { list-style: none; padding-left: 0; }
+    .checklist li { margin: 6px 0; }
+    .box { font-family: "Courier New", monospace; font-weight: 700; margin-right: 6px; }
+    pre {
+      background: #111827;
+      color: #f8fafc;
+      padding: 14px;
+      border-radius: 8px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      page-break-inside: avoid;
+    }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px; }
+    th, td { border: 1px solid var(--line); padding: 9px; vertical-align: top; text-align: left; }
+    th { background: #eef3f7; }
+    .score { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+    .score div { border: 1px solid var(--line); border-radius: 8px; padding: 10px; background: #fff; }
+    .toc ol { columns: 2; }
+    .small { color: var(--muted); font-size: 14px; }
+    @media (max-width: 860px) {
+      .grid, .grid-3, .split, .score { grid-template-columns: 1fr; }
+      .toc ol { columns: 1; }
+      h1 { font-size: 32px; }
+    }
+    @media print {
+      body { background: #fff; }
+      .cover { min-height: 100vh; }
+      section, article { border: 0; border-radius: 0; margin: 0 0 14px; }
+      button { display: none; }
+      a { color: #000; text-decoration: none; }
+      .diagram, pre, table, .card { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header class="cover">
+    <div class="wrap">
+      <span class="tag">Personal Book</span>
+      <h1>Java + Selenium + TestNG QE Architect Book</h1>
+      <p class="subtitle">A printable offline study book for learning Core Java, Selenium automation, TestNG execution, reporting, and framework architecture from beginner level to QE architect thinking.</p>
+      <p class="subtitle">Write in it, print it, mark progress, and use it as a long-term reference while building your automation portfolio.</p>
+      <div class="print"><button onclick="window.print()">Print or Save as PDF</button></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="toc">
+      <h2>Table of Contents</h2>
+      <ol>
+        <li><a href="#how">How to Use This Book</a></li>
+        <li><a href="#map">QE Architect Learning Map</a></li>
+        <li><a href="#java-runtime-basics">Java Runtime Basics</a></li>
+        <li><a href="#java-language-basics">Java Language Basics</a></li>
+        <li><a href="#java-oop">Java OOP for QE</a></li>
+        <li><a href="#java-collections-exceptions">Collections, Generics, Exceptions</a></li>
+        <li><a href="#java-maven-qe">Maven and QE Project Structure</a></li>
+        <li><a href="#selenium-webdriver-basics">Selenium WebDriver Basics</a></li>
+        <li><a href="#selenium-locators">Selenium Locator Strategy</a></li>
+        <li><a href="#selenium-waits">Selenium Wait Strategy</a></li>
+        <li><a href="#selenium-browser-interactions">Browser Interactions</a></li>
+        <li><a href="#selenium-page-objects">Page Objects and Workflows</a></li>
+        <li><a href="#selenium-framework-design">Selenium Framework Design</a></li>
+        <li><a href="#selenium-framework-styles">Selenium Framework Styles</a></li>
+        <li><a href="#selenium-grid">Selenium Grid and Remote Execution</a></li>
+        <li><a href="#java-selenium-readiness">Java + Selenium Readiness</a></li>
+        <li><a href="#java-custom-exceptions">Custom Java Exceptions</a></li>
+        <li><a href="#testng-deep-dive">TestNG Deep Dive</a></li>
+        <li><a href="#testng-listeners">TestNG Listeners</a></li>
+        <li><a href="#testng-custom-annotations">Custom TestNG Annotations</a></li>
+        <li><a href="#testng-retry-rerun">Retry and Auto Rerun</a></li>
+        <li><a href="#reporting-architecture">Reporting Architecture</a></li>
+        <li><a href="#extent-reports">Extent Reports</a></li>
+        <li><a href="#azure-devops-reporting">Azure DevOps Reporting</a></li>
+        <li><a href="#jenkins-cicd">Jenkins CI/CD</a></li>
+        <li><a href="#reporting-alternatives">Reporting Alternatives</a></li>
+        <li><a href="#driver-management">Driver Management</a></li>
+        <li><a href="#selenium-manager-webdrivermanager">Selenium Manager vs WebDriverManager</a></li>
+        <li><a href="#advanced-browser-interactions">Advanced Browser Interactions</a></li>
+        <li><a href="#shadow-dom-devtools">Shadow DOM and DevTools/CDP</a></li>
+        <li><a href="#api-assisted-ui-tests">API-Assisted UI Tests</a></li>
+        <li><a href="#test-data-architecture">Test Data Architecture</a></li>
+        <li><a href="#logging-architecture">Logging Architecture</a></li>
+        <li><a href="#cloud-browser-platforms">Cloud Browser Platforms</a></li>
+        <li><a href="#qe-governance">QE Governance</a></li>
+        <li><a href="#non-functional-awareness">Non-Functional Testing Awareness</a></li>
+        <li><a href="#testng">Quick TestNG and Selenium Reporting Recap</a></li>
+        <li><a href="#deep-java">Earlier Concept Notes</a></li>
+        <li><a href="#architecture">Framework Architecture Blueprints</a></li>
+        <li><a href="#principles">QE Architect Thinking</a></li>
+        <li><a href="#capstone">Capstone Portfolio Project</a></li>
+        <li><a href="#glossary">Glossary</a></li>
+      </ol>
+    </section>
+
+    <section id="how">
+      <h2>How to Use This Book</h2>
+      <p>This book is written for a learner who already knows basic programming ideas such as variables, loops, and functions. The goal is much bigger than writing scripts. The goal is to think like a QE architect: build automation that is readable, stable, diagnosable, and useful to a team.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Your Weekly Rhythm</h3>
+          <ul class="checklist">
+            <li><span class="box">[ ]</span>Read one chapter section slowly.</li>
+            <li><span class="box">[ ]</span>Type the example by hand.</li>
+            <li><span class="box">[ ]</span>Change the example and observe what breaks.</li>
+            <li><span class="box">[ ]</span>Complete the exercise and acceptance criteria.</li>
+            <li><span class="box">[ ]</span>Write a short architecture note: what decision did I make and why?</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Mastery Score</h3>
+          <div class="score">
+            <div><strong>Beginner</strong><br>You can explain the topic and run a small example.</div>
+            <div><strong>Practitioner</strong><br>You can use it in a project and debug common failures.</div>
+            <div><strong>Architect Ready</strong><br>You can design standards, explain tradeoffs, and review another person's implementation.</div>
+          </div>
+        </div>
+      </div>
+      <div class="note"><strong>Internet note:</strong> Public-site UI automation exercises require internet. All explanations, examples, diagrams, and architecture guidance in this book are usable offline.</div>
+    </section>
+
+    <article id="map">
+      <h2>1. QE Architect Learning Map</h2>
+      <p>A QE architect does not only ask, "Can I click this button?" A QE architect asks, "Can the team trust this test, understand its failures, scale it in CI, and maintain it for years?"</p>
+      <div class="diagram">
+        <h3>Diagram: QE Architect Learning Map</h3>
+        <div class="flow">
+          <div class="node">Core Java</div><div class="arrow">-&gt;</div>
+          <div class="node">Selenium</div><div class="arrow">-&gt;</div>
+          <div class="node">TestNG</div><div class="arrow">-&gt;</div>
+          <div class="node">Reporting</div><div class="arrow">-&gt;</div>
+          <div class="node">CI</div><div class="arrow">-&gt;</div>
+          <div class="node">Architecture</div>
+        </div>
+      </div>
+      <h3>Architect Questions</h3>
+      <ul>
+        <li>What belongs in the test, page object, workflow, utility, and reporting layer?</li>
+        <li>How do we know whether a failure is an application bug, data issue, environment issue, or automation bug?</li>
+        <li>Can tests run in parallel without sharing browser or test data state?</li>
+        <li>Can a new QE join the team and understand the framework in one day?</li>
+      </ul>
+      <h3>Completion Checklist</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>I can explain the difference between test scripts and a test framework.</li>
+        <li><span class="box">[ ]</span>I can describe why reporting is part of architecture, not decoration.</li>
+        <li><span class="box">[ ]</span>I can name the main layers of a Selenium framework.</li>
+      </ul>
+    </article>
+
+    <article id="java-runtime-basics">
+      <h2>2. Java Runtime Basics</h2>
+      <p><strong>School-kid explanation:</strong> Java is a language for writing instructions. You write those instructions in a <code>.java</code> file. Java tools check the file, convert it into bytecode, and the JVM runs that bytecode. Think of it like writing a recipe, translating it into kitchen-machine instructions, and then letting the machine cook.</p>
+      <p><strong>Why QE engineers care:</strong> A Selenium framework is a Java application. If you understand how Java projects run, you can debug build errors, dependency errors, classpath problems, test execution problems, and CI failures without panic.</p>
+      <div class="diagram">
+        <h3>Diagram: Java Program Execution</h3>
+        <div class="flow">
+          <div class="node">Source Code .java</div><div class="arrow">-&gt;</div>
+          <div class="node">javac Compiler</div><div class="arrow">-&gt;</div>
+          <div class="node">Bytecode .class</div><div class="arrow">-&gt;</div>
+          <div class="node">JVM</div><div class="arrow">-&gt;</div>
+          <div class="node">Program Runs</div>
+        </div>
+      </div>
+      <h3>JDK, JRE, and JVM</h3>
+      <table>
+        <tr><th>Term</th><th>Simple Meaning</th><th>QE Use</th></tr>
+        <tr><td>JDK</td><td>Java Development Kit. Tools to write, compile, and run Java.</td><td>Needed to build Selenium projects.</td></tr>
+        <tr><td>JRE</td><td>Java Runtime Environment. Tools to run Java programs.</td><td>Usually included with modern JDK installations.</td></tr>
+        <tr><td>JVM</td><td>Java Virtual Machine. Runs Java bytecode.</td><td>Where your tests actually execute.</td></tr>
+      </table>
+      <h3>Project Structure</h3>
+      <p>A production Java Selenium project should be organized like a school notebook with clear subjects. Do not put math, history, and science into one messy pile.</p>
+      <pre><code>src
+  test
+    java
+      tests        // TestNG test classes
+      pages        // Page objects and components
+      workflows    // Business journeys
+      core         // Driver factory, waits, config
+      model        // TestUser, TaskData, Environment
+      utils        // File readers, date helpers
+      reporting    // Later: listeners and attachments
+    resources
+      testng-smoke.xml
+      testng-regression.xml
+      config.properties</code></pre>
+      <h3>Naming Rules</h3>
+      <ul>
+        <li>Classes use nouns and PascalCase: <code>LoginPage</code>, <code>DriverFactory</code>.</li>
+        <li>Methods use verbs and camelCase: <code>loginAs</code>, <code>createTask</code>.</li>
+        <li>Packages use lowercase: <code>pages</code>, <code>workflows</code>, <code>core</code>.</li>
+        <li>Test names should describe behavior: <code>adminCanCreateTask</code>.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Not knowing which JDK version the project uses.</li>
+        <li>Mixing production-like framework code and test scenario code in one package.</li>
+        <li>Creating names like <code>CommonUtils</code> and placing unrelated things inside it.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write the expected folder structure for a Selenium framework on paper.</li>
+        <li><span class="box">[ ]</span>Explain JDK, JRE, and JVM without looking at the table.</li>
+        <li><span class="box">[ ]</span>Create five good class names and five good method names for a task application.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain how a Java file becomes a running program.</li>
+        <li>You can identify where pages, workflows, data models, and driver code should live.</li>
+        <li>You can spot vague names that will hurt framework readability.</li>
+      </ul>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can explain JDK, JVM, and packages.</div>
+        <div><strong>Practitioner</strong><br>I can create a clean QE project structure.</div>
+        <div><strong>Architect Ready</strong><br>I can defend package boundaries and naming standards.</div>
+      </div>
+    </article>
+
+    <article id="java-language-basics">
+      <h2>3. Java Language Basics for QE</h2>
+      <p><strong>School-kid explanation:</strong> Java basics are the alphabet of automation. Variables store values, conditions make choices, loops repeat work, and methods give names to reusable actions.</p>
+      <p><strong>Why QE engineers care:</strong> Every page object, data builder, wait helper, and assertion helper is built from these basics. If the basics are weak, the framework becomes confusing.</p>
+      <h3>Variables and Data Types</h3>
+      <p>A variable is a named box. A data type tells Java what kind of thing is inside the box.</p>
+      <pre><code>String username = "admin";
+int timeoutSeconds = 10;
+boolean shouldRunHeadless = true;
+double responseTime = 1.25;</code></pre>
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>QE Example</th></tr>
+        <tr><td>String</td><td>Text</td><td>username, password, URL, locator text</td></tr>
+        <tr><td>int</td><td>Whole number</td><td>timeout seconds, retry count</td></tr>
+        <tr><td>boolean</td><td>true or false</td><td>headless mode, smoke test flag</td></tr>
+        <tr><td>double</td><td>Decimal number</td><td>response time, performance threshold</td></tr>
+      </table>
+      <h3>Strings</h3>
+      <p>Strings are text. Test automation uses Strings everywhere: URLs, test names, page titles, field values, and error messages.</p>
+      <pre><code>String baseUrl = "https://example.com";
+String loginUrl = baseUrl + "/login";
+String message = "Expected dashboard for user: " + username;</code></pre>
+      <p><strong>Architect note:</strong> Do not scatter URLs and credentials across tests. Put environment values in config so they can change without editing many files.</p>
+      <h3>Conditionals</h3>
+      <p>A conditional lets the program choose a path.</p>
+      <pre><code>if (browserName.equals("chrome")) {
+    // create Chrome driver
+} else if (browserName.equals("firefox")) {
+    // create Firefox driver
+} else {
+    throw new IllegalArgumentException("Unsupported browser: " + browserName);
+}</code></pre>
+      <h3>Loops</h3>
+      <p>A loop repeats work. In QE, loops can process data rows, report failures, or check a list of expected values.</p>
+      <pre><code>List&lt;String&gt; expectedStatuses = List.of("Open", "In Progress", "Done");
+for (String status : expectedStatuses) {
+    System.out.println("Checking status: " + status);
+}</code></pre>
+      <p><strong>Warning:</strong> Avoid loops that repeatedly search the page without a clear timeout. That creates hidden wait problems.</p>
+      <h3>Methods</h3>
+      <p>A method is a named action. Good method names make tests read like a story.</p>
+      <pre><code>public void createTask(String title) {
+    clickNewTask();
+    enterTaskTitle(title);
+    saveTask();
+}</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using unclear variable names like <code>a</code>, <code>b</code>, <code>data1</code>.</li>
+        <li>Putting too many actions in one method.</li>
+        <li>Using conditionals everywhere instead of designing clear classes.</li>
+        <li>Using loops to hide poor locator or wait strategy.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create variables for base URL, browser name, timeout seconds, and headless mode.</li>
+        <li><span class="box">[ ]</span>Write an <code>if</code> statement that validates the browser name.</li>
+        <li><span class="box">[ ]</span>Write a method named <code>buildLoginUrl</code> that returns <code>baseUrl + "/login"</code>.</li>
+        <li><span class="box">[ ]</span>Write a loop that prints all test groups: smoke, regression, critical.</li>
+      </ul>
+      <h3>Self-Review Questions</h3>
+      <ul>
+        <li>Why is <code>timeoutSeconds</code> better than <code>t</code>?</li>
+        <li>When should a repeated set of steps become a method?</li>
+        <li>Why should environment URLs not be hard-coded in many tests?</li>
+      </ul>
+    </article>
+
+    <article id="java-oop">
+      <h2>4. Java OOP for QE</h2>
+      <p><strong>School-kid explanation:</strong> Object-oriented programming is a way to organize code around things. In automation, those things are users, pages, browsers, tasks, reports, and workflows.</p>
+      <div class="diagram">
+        <h3>Diagram: OOP Object Model</h3>
+        <div class="flow">
+          <div class="node">Class Blueprint</div><div class="arrow">-&gt;</div>
+          <div class="node">Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Method Calls</div><div class="arrow">-&gt;</div>
+          <div class="node">Behavior</div>
+        </div>
+      </div>
+      <h3>Classes and Objects</h3>
+      <p>A class is a blueprint. An object is a real thing made from that blueprint.</p>
+      <pre><code>public class TaskData {
+    private final String title;
+    private final String priority;
+
+    public TaskData(String title, String priority) {
+        this.title = title;
+        this.priority = priority;
+    }
+
+    public String title() { return title; }
+    public String priority() { return priority; }
+}
+
+TaskData task = new TaskData("Review report", "High");</code></pre>
+      <h3>Constructors</h3>
+      <p>A constructor builds an object. It should receive the required information and protect the object from invalid state.</p>
+      <pre><code>public TaskData(String title, String priority) {
+    if (title == null || title.isBlank()) {
+        throw new IllegalArgumentException("Task title is required");
+    }
+    this.title = title;
+    this.priority = priority;
+}</code></pre>
+      <h3>Access Modifiers</h3>
+      <table>
+        <tr><th>Modifier</th><th>Meaning</th><th>QE Rule</th></tr>
+        <tr><td>private</td><td>Only this class can access it.</td><td>Use for locators and internal fields.</td></tr>
+        <tr><td>public</td><td>Everyone can access it.</td><td>Use for actions the outside world needs.</td></tr>
+        <tr><td>protected</td><td>Class and child classes.</td><td>Use carefully; can create inheritance coupling.</td></tr>
+      </table>
+      <h3>Encapsulation</h3>
+      <p>Encapsulation means hiding the messy inside and exposing safe actions. A page object should expose <code>loginAs(user)</code>, not public locator fields.</p>
+      <h3>Inheritance vs Composition</h3>
+      <p>Inheritance means "is a." Composition means "has a." Automation frameworks often overuse inheritance with giant BasePage and BaseTest classes. Composition is usually easier to maintain.</p>
+      <table>
+        <tr><th>Choice</th><th>Example</th><th>Architect Advice</th></tr>
+        <tr><td>Inheritance</td><td>LoginPage extends BasePage</td><td>Acceptable for small shared page behavior.</td></tr>
+        <tr><td>Composition</td><td>LoginPage has WaitHelper</td><td>Often better; behavior is easier to replace.</td></tr>
+      </table>
+      <h3>Interfaces and Abstract Classes</h3>
+      <p>An interface is a promise. An abstract class is a partial blueprint. Use interfaces for replaceable contracts and abstract classes only when shared state or partial behavior is truly needed.</p>
+      <pre><code>public interface BrowserProvider {
+    WebDriver createDriver();
+}</code></pre>
+      <h3>Enums, POJOs, and Records</h3>
+      <p>An enum is a fixed set of choices. A POJO is a plain Java object. A record is a compact immutable data carrier in newer Java.</p>
+      <pre><code>public enum BrowserType {
+    CHROME, FIREFOX, EDGE
+}</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Making every page inherit from a huge BasePage with unrelated methods.</li>
+        <li>Making locators public and letting tests use them directly.</li>
+        <li>Creating interfaces before there is a real need.</li>
+        <li>Allowing invalid objects such as a task with no title.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create <code>TaskData</code> with title, priority, and status.</li>
+        <li><span class="box">[ ]</span>Reject blank task titles in the constructor.</li>
+        <li><span class="box">[ ]</span>Create <code>BrowserType</code> enum with CHROME, FIREFOX, EDGE.</li>
+        <li><span class="box">[ ]</span>Write one sentence explaining why page locators should be private.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain class, object, constructor, and encapsulation.</li>
+        <li>You can identify when composition is better than inheritance.</li>
+        <li>You can design simple data models for automation without mutable public fields.</li>
+      </ul>
+    </article>
+
+    <article id="java-collections-exceptions">
+      <h2>5. Collections, Generics, Exceptions, and Files</h2>
+      <p><strong>School-kid explanation:</strong> Collections are containers. Generics label what type of items a container should hold. Exceptions are alarm bells. Files hold config and test data outside the code.</p>
+      <h3>Collections</h3>
+      <table>
+        <tr><th>Collection</th><th>Use It When</th><th>QE Example</th></tr>
+        <tr><td>List</td><td>Order matters.</td><td>Expected task statuses in display order.</td></tr>
+        <tr><td>Set</td><td>Duplicates are not allowed.</td><td>Unique test groups.</td></tr>
+        <tr><td>Map</td><td>You need lookup by key.</td><td>Environment name to URL.</td></tr>
+      </table>
+      <pre><code>List&lt;String&gt; groups = List.of("smoke", "regression", "critical");
+Set&lt;String&gt; browsers = Set.of("chrome", "firefox");
+Map&lt;String, String&gt; urls = Map.of("qa", "https://qa.example.com");</code></pre>
+      <h3>Generics</h3>
+      <p>Generics make containers safer. <code>List&lt;String&gt;</code> means a list of Strings. Java will warn you if you try to put the wrong thing into it.</p>
+      <h3>Optional</h3>
+      <p><code>Optional</code> represents a value that may or may not exist. Use it when absence is normal and expected. Do not use it to hide errors that should fail fast.</p>
+      <pre><code>Optional&lt;String&gt; maybeToken = readTokenFromEnvironment();
+String token = maybeToken.orElseThrow(() -&gt; new IllegalStateException("Token missing"));</code></pre>
+      <h3>Streams</h3>
+      <p>Streams can filter and transform collections. Keep stream code readable.</p>
+      <pre><code>List&lt;String&gt; smokeTests = allTests.stream()
+    .filter(name -&gt; name.contains("Smoke"))
+    .toList();</code></pre>
+      <h3>Exceptions</h3>
+      <p>Good automation failures explain what happened. Do not catch exceptions and print "failed" without context.</p>
+      <pre><code>try {
+    config.load(inputStream);
+} catch (IOException error) {
+    throw new RuntimeException("Unable to load config.properties", error);
+}</code></pre>
+      <h3>File and Config Reading</h3>
+      <p>Configuration values such as browser, base URL, and timeout should live outside tests. This allows the same test code to run against QA, staging, or local environments.</p>
+      <pre><code>browser=chrome
+baseUrl=https://example.com
+timeoutSeconds=10</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using a List when uniqueness is required.</li>
+        <li>Using a Map with unclear keys.</li>
+        <li>Writing clever streams that nobody can read.</li>
+        <li>Swallowing exceptions and losing the original cause.</li>
+        <li>Hard-coding environment values inside tests.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a Map for environment URLs.</li>
+        <li><span class="box">[ ]</span>Create a List of expected task statuses.</li>
+        <li><span class="box">[ ]</span>Write a config reader that fails clearly if baseUrl is missing.</li>
+        <li><span class="box">[ ]</span>Write an exception message that includes config file name and key name.</li>
+      </ul>
+    </article>
+
+    <article id="java-maven-qe">
+      <h2>6. Maven and QE Project Structure</h2>
+      <p><strong>School-kid explanation:</strong> Maven is like a school librarian and project manager. It knows which books your project needs, where files belong, and which commands run compile and tests.</p>
+      <h3>pom.xml</h3>
+      <p>The <code>pom.xml</code> file describes your project and dependencies. Selenium, TestNG, and assertion libraries are dependencies.</p>
+      <pre><code>&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.seleniumhq.selenium&lt;/groupId&gt;
+    &lt;artifactId&gt;selenium-java&lt;/artifactId&gt;
+    &lt;version&gt;4.x.x&lt;/version&gt;
+  &lt;/dependency&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;org.testng&lt;/groupId&gt;
+    &lt;artifactId&gt;testng&lt;/artifactId&gt;
+    &lt;version&gt;7.x.x&lt;/version&gt;
+    &lt;scope&gt;test&lt;/scope&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre>
+      <h3>Maven Lifecycle</h3>
+      <table>
+        <tr><th>Command</th><th>Meaning</th><th>QE Use</th></tr>
+        <tr><td>mvn clean</td><td>Remove old build output.</td><td>Start fresh.</td></tr>
+        <tr><td>mvn test</td><td>Run tests.</td><td>Local and CI execution.</td></tr>
+        <tr><td>mvn package</td><td>Build package after tests.</td><td>Less common for pure test projects.</td></tr>
+      </table>
+      <h3>Architect-Level Build Standards</h3>
+      <ul>
+        <li>One documented command for smoke tests.</li>
+        <li>One documented command for regression tests.</li>
+        <li>Dependencies pinned to known versions.</li>
+        <li>Generated reports and screenshots not committed to source control.</li>
+        <li>README explains prerequisites, browser support, and troubleshooting.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write a sample dependency list for Selenium and TestNG.</li>
+        <li><span class="box">[ ]</span>Define expected Maven commands for smoke and regression.</li>
+        <li><span class="box">[ ]</span>Write a README section titled "How to Run Tests".</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why dependencies belong in <code>pom.xml</code>.</li>
+        <li>You can explain what <code>mvn test</code> does.</li>
+        <li>You can design a basic Java Selenium project structure for a team.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-webdriver-basics">
+      <h2>7. Selenium WebDriver Basics</h2>
+      <p><strong>School-kid explanation:</strong> Selenium WebDriver is a robot hand for the browser. Your Java code gives instructions. WebDriver sends those instructions to a browser driver. The browser driver controls Chrome, Firefox, or Edge.</p>
+      <p><strong>Why QE engineers care:</strong> If you understand the command path, you can debug failures better. A click can fail because the Java code is wrong, WebDriver cannot find the element, the browser is not ready, or the application changed.</p>
+      <div class="diagram">
+        <h3>Diagram: Selenium Command Flow</h3>
+        <div class="flow">
+          <div class="node">Java Test</div><div class="arrow">-&gt;</div>
+          <div class="node">WebDriver API</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser</div><div class="arrow">-&gt;</div>
+          <div class="node">DOM</div>
+        </div>
+      </div>
+      <h3>Selenium 3 vs Selenium 4</h3>
+      <p>If you know Selenium 3, you already understand the main WebDriver idea. Selenium 4 improves the ecosystem: better Grid, Selenium Manager support, modern browser integration, and W3C WebDriver alignment. The biggest mindset shift is not only tooling; it is writing cleaner, more stable automation.</p>
+      <table>
+        <tr><th>Area</th><th>Selenium 3 Mindset</th><th>Selenium 4 Mindset</th></tr>
+        <tr><td>Driver binaries</td><td>Often managed manually.</td><td>Selenium Manager can reduce setup pain.</td></tr>
+        <tr><td>Grid</td><td>Hub/node setup was common.</td><td>Modern Grid is more capable and observable.</td></tr>
+        <tr><td>Protocol</td><td>Mixed legacy behavior existed.</td><td>W3C WebDriver standard is central.</td></tr>
+        <tr><td>Framework quality</td><td>Many teams relied on sleeps and brittle XPath.</td><td>Stable locators, explicit waits, and evidence matter more.</td></tr>
+      </table>
+      <h3>Basic Browser Lifecycle</h3>
+      <pre><code>WebDriver driver = new ChromeDriver();
+driver.get("https://example.com");
+String title = driver.getTitle();
+driver.quit();</code></pre>
+      <p><strong>Important:</strong> <code>quit()</code> closes the browser session. Always close the browser, even when tests fail. Later, TestNG setup and teardown will handle this reliably.</p>
+      <h3>Navigation and Reading</h3>
+      <pre><code>driver.get(baseUrl + "/login");
+String currentUrl = driver.getCurrentUrl();
+String pageTitle = driver.getTitle();</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Creating WebDriver directly in every test instead of using a factory.</li>
+        <li>Forgetting to quit the driver.</li>
+        <li>Assuming page load means every dynamic element is ready.</li>
+        <li>Mixing browser setup, page actions, and assertions in one long method.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write pseudocode to open a browser, visit a page, read title, and quit.</li>
+        <li><span class="box">[ ]</span>Draw the Selenium command flow from memory.</li>
+        <li><span class="box">[ ]</span>List three reasons a click can fail.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-locators">
+      <h2>8. Selenium Locator Strategy</h2>
+      <p><strong>School-kid explanation:</strong> A locator is an address for a page element. If the address is stable, Selenium finds the right element. If the address is fragile, the test fails when the page layout changes.</p>
+      <div class="diagram">
+        <h3>Diagram: Locator Decision Tree</h3>
+        <div class="flow">
+          <div class="node">Has data-testid?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use CSS</div><div class="arrow">-&gt;</div>
+          <div class="node">Has stable id/name?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use id/name</div><div class="arrow">-&gt;</div>
+          <div class="node">Need relationship?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use short XPath</div>
+        </div>
+      </div>
+      <h3>Locator Types</h3>
+      <table>
+        <tr><th>Type</th><th>Example</th><th>Advice</th></tr>
+        <tr><td>id</td><td>By.id("username")</td><td>Excellent if unique and stable.</td></tr>
+        <tr><td>name</td><td>By.name("password")</td><td>Good for form fields.</td></tr>
+        <tr><td>CSS</td><td>By.cssSelector("[data-testid='login']")</td><td>Preferred for stable attributes.</td></tr>
+        <tr><td>XPath</td><td>By.xpath("//button[text()='Login']")</td><td>Useful for relationships; keep it short.</td></tr>
+        <tr><td>linkText</td><td>By.linkText("Logout")</td><td>Good for exact link text if stable.</td></tr>
+      </table>
+      <h3>Stable Locator Contracts</h3>
+      <p>A locator is a contract between application code and automation code. If developers add stable <code>data-testid</code> attributes, automation becomes easier to maintain. A QE architect should discuss locator strategy with developers, not suffer silently.</p>
+      <h3>Good vs Bad</h3>
+      <pre><code>// Good: stable test attribute
+By loginButton = By.cssSelector("[data-testid='login-button']");
+
+// Risky: depends on exact page structure
+By loginButton = By.xpath("/html/body/div[2]/div[1]/form/button[1]");</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Copying long absolute XPath from browser dev tools.</li>
+        <li>Using visible text that changes by language or content updates.</li>
+        <li>Putting locators directly in test methods.</li>
+        <li>Using the same locator name for different elements.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write three locator choices for a username input.</li>
+        <li><span class="box">[ ]</span>Rewrite one bad absolute XPath into a better CSS or short XPath.</li>
+        <li><span class="box">[ ]</span>Write a one-paragraph locator standard for your future team.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why stable attributes are valuable.</li>
+        <li>You can choose between id, CSS, XPath, and link text.</li>
+        <li>You can recognize brittle locators during code review.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-waits">
+      <h2>9. Selenium Wait Strategy</h2>
+      <p><strong>School-kid explanation:</strong> A wait is like waiting for the green signal before crossing the road. Selenium should act when the page is ready, not simply when the test feels impatient.</p>
+      <div class="diagram">
+        <h3>Diagram: Wait Decision Tree</h3>
+        <div class="flow">
+          <div class="node">Need to Act?</div><div class="arrow">-&gt;</div>
+          <div class="node">Pick Condition</div><div class="arrow">-&gt;</div>
+          <div class="node">Wait Explicitly</div><div class="arrow">-&gt;</div>
+          <div class="node">Act or Assert</div><div class="arrow">-&gt;</div>
+          <div class="node">Fail Clearly</div>
+        </div>
+      </div>
+      <h3>Wait Types</h3>
+      <table>
+        <tr><th>Wait</th><th>Meaning</th><th>Architect Advice</th></tr>
+        <tr><td>Hard sleep</td><td>Pause fixed time.</td><td>Avoid except for rare debugging.</td></tr>
+        <tr><td>Implicit wait</td><td>Global wait while finding elements.</td><td>Use carefully; can make timing hard to reason about.</td></tr>
+        <tr><td>Explicit wait</td><td>Wait for a specific condition.</td><td>Preferred for page readiness and actions.</td></tr>
+        <tr><td>Fluent wait</td><td>Explicit wait with custom polling/ignored errors.</td><td>Use for special cases, not everywhere.</td></tr>
+      </table>
+      <h3>Expected Conditions</h3>
+      <pre><code>WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+WebElement save = wait.until(ExpectedConditions.elementToBeClickable(saveButton));
+save.click();</code></pre>
+      <p>Common conditions include visibility, clickability, presence, URL contains, title contains, and invisibility of a loading spinner.</p>
+      <h3>Custom Wait Thinking</h3>
+      <p>Sometimes the page has a custom rule: wait until a table has at least one row, wait until a toast disappears, or wait until a background save completes. A custom wait should describe the business condition clearly.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using <code>Thread.sleep</code> to hide synchronization problems.</li>
+        <li>Waiting for presence when you need visibility or clickability.</li>
+        <li>Putting wait logic randomly in every page method.</li>
+        <li>Using long timeouts that make failures painfully slow.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write waits for visible username field, clickable login button, and dashboard URL.</li>
+        <li><span class="box">[ ]</span>Write a failure message for a missing success toast.</li>
+        <li><span class="box">[ ]</span>Explain why waiting for presence is not the same as waiting for clickability.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-browser-interactions">
+      <h2>10. Browser Interactions</h2>
+      <p><strong>School-kid explanation:</strong> Browser interactions are the actions a user performs: click, type, select, switch tabs, handle popups, and take screenshots. Selenium lets Java perform these actions.</p>
+      <h3>Basic Interactions</h3>
+      <pre><code>driver.findElement(By.id("username")).sendKeys("admin");
+driver.findElement(By.id("password")).sendKeys("Secret123!");
+driver.findElement(By.cssSelector("button[type='submit']")).click();
+String message = driver.findElement(By.id("message")).getText();</code></pre>
+      <h3>Dropdowns</h3>
+      <p>HTML select dropdowns can be handled with Selenium's <code>Select</code> class. Custom dropdowns behave like normal web elements and need normal click/locator strategy.</p>
+      <pre><code>Select role = new Select(driver.findElement(By.id("role")));
+role.selectByVisibleText("Admin");</code></pre>
+      <h3>Frames</h3>
+      <p>A frame is like a page inside a page. Selenium cannot see inside the frame until you switch into it.</p>
+      <pre><code>driver.switchTo().frame("payment-frame");
+driver.findElement(By.id("cardNumber")).sendKeys("4111111111111111");
+driver.switchTo().defaultContent();</code></pre>
+      <h3>Windows and Tabs</h3>
+      <p>When a new tab opens, Selenium must switch to the new window handle. Always switch back when needed.</p>
+      <h3>Alerts</h3>
+      <pre><code>Alert alert = driver.switchTo().alert();
+String text = alert.getText();
+alert.accept();</code></pre>
+      <h3>JavaScript Execution</h3>
+      <p>JavaScript execution is powerful but should be used carefully. If normal user actions work, prefer them. Use JavaScript for special cases such as scrolling or reading browser state.</p>
+      <h3>Screenshots</h3>
+      <pre><code>File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);</code></pre>
+      <p>Later, reporting will attach screenshots automatically when tests fail.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Trying to find elements inside frames without switching frames.</li>
+        <li>Not switching back to the main page after a frame.</li>
+        <li>Using JavaScript clicks to hide bad locator or wait strategy.</li>
+        <li>Taking screenshots but not attaching them to any report.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write pseudocode for filling a form and reading a success message.</li>
+        <li><span class="box">[ ]</span>Write steps for switching into a frame and back out.</li>
+        <li><span class="box">[ ]</span>Explain when JavaScript execution is acceptable.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-page-objects">
+      <h2>11. Page Objects and Workflows</h2>
+      <p><strong>School-kid explanation:</strong> A page object is like a remote control for one page. The remote has buttons that make sense: login, search, save. The test should not know the wires inside the remote.</p>
+      <div class="diagram">
+        <h3>Diagram: Page Object vs Workflow Ownership</h3>
+        <div class="flow">
+          <div class="node">Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflow</div><div class="arrow">-&gt;</div>
+          <div class="node">Page Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Component</div><div class="arrow">-&gt;</div>
+          <div class="node">Locator</div>
+        </div>
+      </div>
+      <h3>Page Object Responsibilities</h3>
+      <ul>
+        <li>Own locators for one page or component.</li>
+        <li>Expose meaningful actions: <code>loginAs</code>, <code>searchForTask</code>.</li>
+        <li>Expose observations: <code>isErrorVisible</code>, <code>taskTitle</code>.</li>
+        <li>Use waits before actions or observations.</li>
+      </ul>
+      <h3>Workflow Responsibilities</h3>
+      <p>A workflow can cross pages. For example, "create a task as admin" may use LoginPage, HomePage, TaskPage, and Confirmation component.</p>
+      <pre><code>public class TaskWorkflow {
+    private final LoginPage loginPage;
+    private final TaskPage taskPage;
+
+    public void createTaskAs(TestUser user, TaskData task) {
+        loginPage.loginAs(user);
+        taskPage.openNewTaskForm();
+        taskPage.createTask(task);
+    }
+}</code></pre>
+      <h3>Action Helpers and Assertion Helpers</h3>
+      <p>Action helpers should remove real duplication, not hide Selenium. Assertion helpers should create readable failures.</p>
+      <pre><code>assertThat(taskPage.taskTitle()).as("Created task title").isEqualTo(task.title());</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Putting every application action in one giant page object.</li>
+        <li>Returning raw WebElement to tests.</li>
+        <li>Putting browser driver creation inside a page object.</li>
+        <li>Mixing page actions and reporting logic.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design LoginPage with private locators and public login action.</li>
+        <li><span class="box">[ ]</span>Design TaskPage with create task and task title observation.</li>
+        <li><span class="box">[ ]</span>Design TaskWorkflow that uses both pages.</li>
+        <li><span class="box">[ ]</span>Write one bad page object smell and how to fix it.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-framework-design">
+      <h2>12. Selenium Framework Design</h2>
+      <p><strong>School-kid explanation:</strong> A script is like a single homework answer. A framework is like a study system: folders, rules, helpers, examples, and ways to check quality. It helps many people write good tests consistently.</p>
+      <div class="diagram">
+        <h3>Diagram: Script-to-Framework Evolution</h3>
+        <div class="flow">
+          <div class="node">One Script</div><div class="arrow">-&gt;</div>
+          <div class="node">Repeated Steps</div><div class="arrow">-&gt;</div>
+          <div class="node">Page Objects</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflows</div><div class="arrow">-&gt;</div>
+          <div class="node">Framework Standards</div>
+        </div>
+      </div>
+      <h3>Core Framework Layers</h3>
+      <table>
+        <tr><th>Layer</th><th>Job</th><th>Should Not Do</th></tr>
+        <tr><td>Tests</td><td>Describe scenario and assertions.</td><td>Own locators or driver setup.</td></tr>
+        <tr><td>Workflows</td><td>Coordinate business journeys.</td><td>Know reporting internals.</td></tr>
+        <tr><td>Pages</td><td>Own page actions and observations.</td><td>Create drivers or test data.</td></tr>
+        <tr><td>Core</td><td>Driver, waits, config, common browser support.</td><td>Know business scenarios.</td></tr>
+        <tr><td>Data</td><td>Builders, models, config values.</td><td>Click UI elements.</td></tr>
+      </table>
+      <h3>Test Data Builders</h3>
+      <p>A data builder creates valid test data in a readable way.</p>
+      <pre><code>TaskData task = TaskDataBuilder.aTask()
+    .withTitle("Review report")
+    .withPriority("High")
+    .build();</code></pre>
+      <h3>Config Management</h3>
+      <p>Configuration should answer: where do tests run, which browser, which timeout, which credentials source, which suite. Do not bury these values in test code.</p>
+      <h3>Flaky Failure Diagnosis</h3>
+      <div class="diagram">
+        <h3>Diagram: Flaky Failure Diagnosis Tree</h3>
+        <div class="flow">
+          <div class="node">Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Locator Changed?</div><div class="arrow">-&gt;</div>
+          <div class="node">Timing?</div><div class="arrow">-&gt;</div>
+          <div class="node">Data Conflict?</div><div class="arrow">-&gt;</div>
+          <div class="node">Environment?</div><div class="arrow">-&gt;</div>
+          <div class="node">Real Bug?</div>
+        </div>
+      </div>
+      <h3>Design Review Checklist</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Can a new test be written without copying browser setup?</li>
+        <li><span class="box">[ ]</span>Can locator changes be fixed in one place?</li>
+        <li><span class="box">[ ]</span>Can tests run against a different environment through config?</li>
+        <li><span class="box">[ ]</span>Can failures explain action, page, data, browser, and environment?</li>
+        <li><span class="box">[ ]</span>Can parallel tests avoid shared mutable state?</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Draw your framework layers from tests down to config.</li>
+        <li><span class="box">[ ]</span>Write package names for each layer.</li>
+        <li><span class="box">[ ]</span>Write one ADR title for driver management.</li>
+        <li><span class="box">[ ]</span>Write one ADR title for locator standards.</li>
+      </ul>
+    </article>
+
+    <article id="selenium-framework-styles">
+      <h2>13. Selenium Framework Styles: POM, Data-Driven, Keyword-Driven, Hybrid, and BDD</h2>
+      <p><strong>School-kid explanation:</strong> A Selenium framework style is the way a team organizes tests. Imagine five students building a science notebook. One student sorts by chapters, one sorts by experiments, one uses a checklist, one mixes all three, and one writes stories. The information can be similar, but the organization changes how easy it is to read, update, and trust.</p>
+      <p><strong>Why QE engineers care:</strong> Framework style decides who can write tests, how quickly tests can be changed, where bugs hide, and how easy failures are to debug. A good QE architect does not choose a style because it sounds fashionable. The architect chooses the style that fits the team, product, skills, maintenance cost, and reporting needs.</p>
+      <p><strong>Architect-level idea:</strong> Most strong enterprise Selenium frameworks are not purely one style. They usually use Page Object Model as the UI foundation, data-driven tests for multiple input combinations, small reusable workflow/action helpers, reporting, CI, and sometimes BDD when business collaboration is truly needed.</p>
+
+      <div class="diagram">
+        <h3>Diagram: Framework Style Map</h3>
+        <div class="flow">
+          <div class="node">Selenium Framework</div><div class="arrow">-&gt;</div>
+          <div class="node">POM</div><div class="arrow">|</div>
+          <div class="node">Data-Driven</div><div class="arrow">|</div>
+          <div class="node">Keyword-Driven</div><div class="arrow">|</div>
+          <div class="node">BDD</div><div class="arrow">-&gt;</div>
+          <div class="node">Hybrid</div>
+        </div>
+      </div>
+
+      <h3>Page Object Model (POM)</h3>
+      <p><strong>Simple meaning:</strong> Page Object Model means each important page, screen, or page component gets its own Java class. That class owns the locators and exposes useful actions. The test should say <code>loginPage.loginAs(user)</code>, not <code>driver.findElement(By.id("username")).sendKeys(...)</code>.</p>
+      <p><strong>Decision rule:</strong> POM is the default base pattern for Selenium UI automation. It is excellent for hiding locators and page behavior, but POM alone is not a full enterprise framework. You still need driver management, waits, configuration, data, reporting, CI, and governance.</p>
+      <div class="diagram">
+        <h3>Diagram: POM Responsibility Flow</h3>
+        <div class="flow">
+          <div class="node">Test Method</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflow</div><div class="arrow">-&gt;</div>
+          <div class="node">Page Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Private Locators</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser</div>
+        </div>
+      </div>
+      <h4>POM Test Calling Page Object Methods</h4>
+      <pre><code>@Test
+public void validUserCanLogin() {
+    TestUser user = TestUsers.standardUser();
+
+    LoginPage loginPage = new LoginPage(DriverManager.getDriver());
+    HomePage homePage = loginPage.open()
+                                 .loginAs(user);
+
+    assertTrue(homePage.isWelcomeMessageVisible(),
+        "Welcome message should be visible after login");
+}</code></pre>
+      <h4>Common POM Mistakes</h4>
+      <ul>
+        <li>Putting assertions, test data creation, driver creation, and reporting code inside page objects.</li>
+        <li>Creating one giant page object for the whole application.</li>
+        <li>Returning <code>void</code> after navigation instead of returning the next page object.</li>
+      </ul>
+
+      <h3>Data-Driven Framework</h3>
+      <p><strong>Simple meaning:</strong> A data-driven test keeps the test logic mostly the same but runs it with many data rows. If a login test must check valid user, locked user, expired password user, and empty password user, the steps are similar but the data changes.</p>
+      <p><strong>Important difference:</strong> Data-driven testing is about running the same behavior with different inputs. Test data architecture is bigger: it includes builders, factories, seeded data, generated data, cleanup, uniqueness, masking, and environment rules.</p>
+      <div class="diagram">
+        <h3>Diagram: Data-Driven Execution Flow</h3>
+        <div class="flow">
+          <div class="node">Data Source</div><div class="arrow">-&gt;</div>
+          <div class="node">DataProvider</div><div class="arrow">-&gt;</div>
+          <div class="node">Same Test Logic</div><div class="arrow">-&gt;</div>
+          <div class="node">Multiple Results</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Per Row</div>
+        </div>
+      </div>
+      <h4>TestNG DataProvider Example</h4>
+      <pre><code>@DataProvider(name = "loginCases")
+public Object[][] loginCases() {
+    return new Object[][] {
+        { "standard_user", "secret", true },
+        { "locked_user", "secret", false },
+        { "standard_user", "", false }
+    };
+}
+
+@Test(dataProvider = "loginCases")
+public void loginScenarios(String username, String password, boolean shouldLogin) {
+    LoginPage loginPage = new LoginPage(DriverManager.getDriver()).open();
+
+    LoginResult result = loginPage.login(username, password);
+
+    assertEquals(result.isSuccessful(), shouldLogin);
+}</code></pre>
+      <h4>CSV/JSON Data-Driven Pseudocode</h4>
+      <pre><code>// CSV row example: username,password,expectedResult
+// standard_user,secret,success
+// locked_user,secret,error
+
+List&lt;LoginCase&gt; cases = LoginCaseReader.fromCsv("test-data/login-cases.csv");
+for (LoginCase loginCase : cases) {
+    runLoginTest(loginCase);
+}
+
+// JSON is better when one row has nested data:
+// { "user": { "role": "manager" }, "expectedMenu": ["Dashboard", "Reports"] }</code></pre>
+      <h4>When External Data Becomes Risky</h4>
+      <ul>
+        <li>Huge Excel files become a second codebase that no one reviews carefully.</li>
+        <li>Bad data files cause confusing UI failures unless validation happens before the test starts.</li>
+        <li>Shared rows can collide during parallel execution if unique values are not generated.</li>
+      </ul>
+
+      <h3>Keyword-Driven Framework</h3>
+      <p><strong>Simple meaning:</strong> A keyword-driven framework uses action words such as <code>OPEN_BROWSER</code>, <code>LOGIN</code>, <code>CLICK</code>, and <code>VERIFY_TEXT</code>. A test can be described in a table, and the framework has an executor that reads each keyword and performs the matching Java action.</p>
+      <p><strong>Why teams use it:</strong> Keyword-driven frameworks can help manual testers or business users describe simple tests without writing Java. They also make repeated actions look consistent. The danger is that the keyword table can become hard to debug because the real code is hidden behind many layers.</p>
+      <div class="diagram">
+        <h3>Diagram: Keyword-Driven Execution Flow</h3>
+        <div class="flow">
+          <div class="node">Keyword Table</div><div class="arrow">-&gt;</div>
+          <div class="node">Keyword Executor</div><div class="arrow">-&gt;</div>
+          <div class="node">Action Library</div><div class="arrow">-&gt;</div>
+          <div class="node">Page Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser</div>
+        </div>
+      </div>
+      <h4>Keyword Table Example</h4>
+      <table>
+        <tr><th>Step</th><th>Keyword</th><th>Target</th><th>Value</th></tr>
+        <tr><td>1</td><td>OPEN_URL</td><td>loginPage</td><td>${baseUrl}</td></tr>
+        <tr><td>2</td><td>TYPE</td><td>username</td><td>standard_user</td></tr>
+        <tr><td>3</td><td>TYPE</td><td>password</td><td>secret</td></tr>
+        <tr><td>4</td><td>CLICK</td><td>loginButton</td><td></td></tr>
+        <tr><td>5</td><td>VERIFY_TEXT</td><td>welcomeMessage</td><td>Welcome</td></tr>
+      </table>
+      <h4>Keyword Executor Pseudocode</h4>
+      <pre><code>public class KeywordExecutor {
+    private final ActionLibrary actions;
+
+    public void execute(KeywordStep step) {
+        switch (step.keyword()) {
+            case "OPEN_URL" -&gt; actions.openUrl(step.value());
+            case "TYPE" -&gt; actions.type(step.target(), step.value());
+            case "CLICK" -&gt; actions.click(step.target());
+            case "VERIFY_TEXT" -&gt; actions.verifyText(step.target(), step.value());
+            default -&gt; throw new FrameworkException("Unknown keyword: " + step.keyword());
+        }
+    }
+}</code></pre>
+      <h4>Keyword-Driven Common Mistakes</h4>
+      <ul>
+        <li>Inventing hundreds of keywords until no one knows which one to use.</li>
+        <li>Letting keyword tables contain programming logic with loops, waits, and secret rules.</li>
+        <li>Skipping page objects and making keywords talk directly to raw locators everywhere.</li>
+      </ul>
+
+      <h3>BDD / Cucumber</h3>
+      <p><strong>Simple meaning:</strong> BDD means Behavior-Driven Development. In automation, teams often use Cucumber and Gherkin to write examples in business language. Gherkin uses words such as <code>Feature</code>, <code>Scenario</code>, <code>Given</code>, <code>When</code>, and <code>Then</code>.</p>
+      <p><strong>Architect rule:</strong> BDD is valuable when product owners, business analysts, developers, and QE engineers collaborate on examples. BDD is not valuable if only automation engineers write Gherkin after the test is already decided. Cucumber should not be used to hide messy Selenium code.</p>
+      <div class="diagram">
+        <h3>Diagram: BDD Feature-to-Step-to-Page-Object Flow</h3>
+        <div class="flow">
+          <div class="node">Feature File</div><div class="arrow">-&gt;</div>
+          <div class="node">Scenario</div><div class="arrow">-&gt;</div>
+          <div class="node">Step Definition</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflow/Page Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser</div>
+        </div>
+      </div>
+      <h4>Cucumber Feature File Example</h4>
+      <pre><code>Feature: Login
+  A valid user should be able to access the application dashboard.
+
+  Scenario: Valid user logs in successfully
+    Given the login page is open
+    When the user logs in with username "standard_user" and password "secret"
+    Then the dashboard should be visible</code></pre>
+      <h4>Cucumber Java Step Definition Example</h4>
+      <pre><code>public class LoginSteps {
+    private LoginPage loginPage;
+    private HomePage homePage;
+
+    @Given("the login page is open")
+    public void theLoginPageIsOpen() {
+        loginPage = new LoginPage(DriverManager.getDriver()).open();
+    }
+
+    @When("the user logs in with username {string} and password {string}")
+    public void userLogsIn(String username, String password) {
+        homePage = loginPage.loginAs(username, password);
+    }
+
+    @Then("the dashboard should be visible")
+    public void dashboardShouldBeVisible() {
+        assertTrue(homePage.isDashboardVisible());
+    }
+}</code></pre>
+      <h4>BDD Common Mistakes</h4>
+      <ul>
+        <li>Writing step text that describes UI mechanics instead of business behavior.</li>
+        <li>Creating duplicate step definitions with slightly different wording.</li>
+        <li>Putting Selenium locators directly inside step definitions instead of using page objects or workflows.</li>
+      </ul>
+
+      <h3>Hybrid Framework</h3>
+      <p><strong>Simple meaning:</strong> A hybrid framework combines useful parts of multiple styles. In real enterprise teams, this is common. A framework may use POM for pages, TestNG DataProvider for data-driven cases, small keyword-like action helpers for repeated low-level actions, Cucumber for selected business-readable journeys, Extent Reports for evidence, and Jenkins or Azure DevOps for CI.</p>
+      <div class="diagram">
+        <h3>Diagram: Hybrid Framework Architecture</h3>
+        <div class="layers">
+          <div class="layer">Tests: TestNG tests or Cucumber scenarios</div>
+          <div class="layer">Business workflows: login, create order, approve request</div>
+          <div class="layer">Page objects and page components</div>
+          <div class="layer">Core: DriverFactory, waits, config, actions, assertions</div>
+          <div class="layer">Data: builders, providers, JSON/CSV readers, API setup</div>
+          <div class="layer">Evidence: logs, screenshots, Extent, CI artifacts</div>
+        </div>
+      </div>
+      <h4>Hybrid Framework Folder Structure Example</h4>
+      <pre><code>src/test/java
+  tests/                 // TestNG tests
+  bdd/steps/             // Cucumber step definitions, if BDD is used
+  pages/                 // Page objects and components
+  workflows/             // Business journeys across pages
+  core/driver/           // DriverFactory, DriverManager
+  core/waits/            // Wait helpers
+  core/actions/          // Reusable browser actions
+  data/builders/         // Test data builders
+  data/providers/        // DataProvider and file readers
+  reporting/             // Report manager and evidence attachment
+src/test/resources
+  features/              // Gherkin feature files
+  test-data/             // JSON, CSV, or small approved data files
+  suites/                // TestNG XML suites</code></pre>
+      <p><strong>Architect warning:</strong> "Hybrid" should mean carefully integrated layers, not a messy mix where every test chooses a different style. The framework standards must explain which style is used for which kind of test.</p>
+
+      <h3>Framework Style Decision Guide</h3>
+      <div class="diagram">
+        <h3>Diagram: Framework Style Decision Tree</h3>
+        <div class="flow">
+          <div class="node">Need UI stability?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use POM</div><div class="arrow">|</div>
+          <div class="node">Same test, many inputs?</div><div class="arrow">-&gt;</div>
+          <div class="node">Add Data-Driven</div><div class="arrow">|</div>
+          <div class="node">Business-readable examples?</div><div class="arrow">-&gt;</div>
+          <div class="node">Consider BDD</div>
+        </div>
+      </div>
+      <table>
+        <tr><th>Style</th><th>Best Audience</th><th>Best Use Case</th><th>Risk</th><th>When Not To Use</th></tr>
+        <tr><td>POM</td><td>Automation engineers</td><td>Maintainable UI automation</td><td>Bloated page objects</td><td>Never skip it for serious Selenium UI work.</td></tr>
+        <tr><td>Data-driven</td><td>QE engineers</td><td>Many input combinations</td><td>Unreviewed data files</td><td>When each row needs completely different behavior.</td></tr>
+        <tr><td>Keyword-driven</td><td>Mixed manual/automation teams</td><td>Simple repeatable actions</td><td>Hard debugging and keyword explosion</td><td>When the team can comfortably write clean Java tests.</td></tr>
+        <tr><td>BDD/Cucumber</td><td>Business + delivery team</td><td>Shared behavior examples</td><td>Fake collaboration and duplicate steps</td><td>When only automation engineers read the feature files.</td></tr>
+        <tr><td>Hybrid framework</td><td>Enterprise QE team</td><td>Production automation platform</td><td>Too many patterns without rules</td><td>When the team has no standards or review discipline.</td></tr>
+      </table>
+
+      <h3>Common Mistakes Across Framework Styles</h3>
+      <ul>
+        <li>Choosing BDD because it looks professional, not because business collaboration exists.</li>
+        <li>Calling every framework "hybrid" without defining boundaries and ownership.</li>
+        <li>Putting data, locators, waits, assertions, and reports in the same class.</li>
+        <li>Letting non-programmer-friendly layers become harder to maintain than Java code.</li>
+      </ul>
+
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Take one login scenario and write it in plain POM TestNG style.</li>
+        <li><span class="box">[ ]</span>Convert the same scenario into a data-driven TestNG example with at least three rows.</li>
+        <li><span class="box">[ ]</span>Write a five-step keyword table for the same scenario.</li>
+        <li><span class="box">[ ]</span>Write one Gherkin scenario and step definition outline.</li>
+        <li><span class="box">[ ]</span>Write an ADR: which framework style should your capstone use and why?</li>
+      </ul>
+
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain Page Object Model, data-driven, keyword-driven, hybrid framework, and BDD in simple language.</li>
+        <li>You can identify the audience and maintenance tradeoff for each style.</li>
+        <li>You can design a Selenium framework that uses POM as the base and adds data-driven or BDD only when useful.</li>
+        <li>You can explain why keyword-driven frameworks help some teams but can slow down skilled Java automation teams.</li>
+        <li>You can review a proposed framework style and ask architect-level questions before approving it.</li>
+      </ul>
+
+      <h3>Self-Review Questions</h3>
+      <ol>
+        <li>Why is POM a foundation but not a complete enterprise framework?</li>
+        <li>When should a test become data-driven instead of becoming three separate test methods?</li>
+        <li>What problem does keyword-driven testing solve, and what new problem can it create?</li>
+        <li>When does BDD improve collaboration, and when does it become extra ceremony?</li>
+        <li>What rules would you write so a hybrid framework does not become messy?</li>
+      </ol>
+
+      <h3>Mastery Checklist</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can define each framework style and identify examples.</div>
+        <div><strong>Practitioner</strong><br>I can implement POM, data-driven tests, and basic BDD step definitions.</div>
+        <div><strong>Architect Ready</strong><br>I can choose, combine, document, and review framework styles based on team and product needs.</div>
+      </div>
+    </article>
+
+    <article id="selenium-grid">
+      <h2>14. Selenium Grid and Remote Execution</h2>
+      <p><strong>School-kid explanation:</strong> Running Selenium locally is like using the computer in front of you. Running Selenium Grid is like sending your test to a browser lab. Your test says, "I need Chrome," and the Grid finds a machine or container that can provide Chrome.</p>
+      <p><strong>Why QE engineers care:</strong> One laptop cannot reliably run every browser, every version, and every parallel test. Selenium Grid helps teams scale browser execution, run tests in CI, share browser infrastructure, and test across environments without changing test code.</p>
+      <p><strong>Architect-level idea:</strong> Grid is not just "run somewhere else." Grid is an execution architecture. Tests should not know whether the browser is local or remote. The DriverFactory should hide that decision behind configuration.</p>
+
+      <div class="diagram">
+        <h3>Diagram: Local vs Remote Execution</h3>
+        <div class="split">
+          <div class="card"><strong>Local Execution</strong><br>Test creates ChromeDriver on the same machine. Good for learning, debugging, and quick local checks.</div>
+          <div class="card"><strong>Remote Execution</strong><br>Test creates RemoteWebDriver and asks Selenium Grid for a browser session. Good for CI, scaling, and cross-browser execution.</div>
+        </div>
+      </div>
+
+      <h3>Core Concepts</h3>
+      <table>
+        <tr><th>Concept</th><th>Beginner Meaning</th><th>Architect Meaning</th></tr>
+        <tr><td>Grid URL</td><td>The address of the browser lab.</td><td>A configurable endpoint, never hard-coded inside tests.</td></tr>
+        <tr><td>RemoteWebDriver</td><td>A WebDriver that talks to a remote browser.</td><td>The abstraction used when executionMode is remote/grid.</td></tr>
+        <tr><td>Options/capabilities</td><td>A request for browser type and settings.</td><td>The contract between framework and Grid for session creation.</td></tr>
+        <tr><td>Session</td><td>One browser run assigned to one test.</td><td>A resource that must be isolated and cleaned up.</td></tr>
+        <tr><td>Node</td><td>A machine/container that owns browsers.</td><td>Execution capacity that can be scaled horizontally.</td></tr>
+      </table>
+
+      <h3>Selenium 3 Hub/Node Idea</h3>
+      <p>In Selenium 3, people often described Grid using <strong>hub</strong> and <strong>node</strong>. The hub received test requests. Nodes registered browsers with the hub. The hub decided which node should run the test.</p>
+      <div class="diagram">
+        <h3>Diagram: Selenium 3 Hub/Node Mental Model</h3>
+        <div class="flow">
+          <div class="node">Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Hub</div><div class="arrow">-&gt;</div>
+          <div class="node">Node: Chrome</div><div class="arrow">|</div>
+          <div class="node">Node: Firefox</div><div class="arrow">|</div>
+          <div class="node">Node: Edge</div>
+        </div>
+      </div>
+
+      <h3>Selenium 4 Grid Overview</h3>
+      <p>Selenium 4 Grid has more internal parts. You do not need to memorize them on day one, but an architect should understand their jobs.</p>
+      <div class="diagram">
+        <h3>Diagram: Selenium Grid Request Flow</h3>
+        <div class="flow">
+          <div class="node">Test Requests Browser</div><div class="arrow">-&gt;</div>
+          <div class="node">Grid Receives Request</div><div class="arrow">-&gt;</div>
+          <div class="node">Find Matching Node</div><div class="arrow">-&gt;</div>
+          <div class="node">Create Session</div><div class="arrow">-&gt;</div>
+          <div class="node">Return Session ID</div>
+        </div>
+      </div>
+      <table>
+        <tr><th>Component</th><th>Simple Explanation</th></tr>
+        <tr><td>Router</td><td>The front door. Test requests enter Grid here.</td></tr>
+        <tr><td>Distributor</td><td>The planner. It decides which node can handle a new session.</td></tr>
+        <tr><td>Session Map</td><td>The notebook. It remembers where each session lives.</td></tr>
+        <tr><td>Node</td><td>The worker. It owns browser slots and runs sessions.</td></tr>
+        <tr><td>Event Bus</td><td>The message system. Grid components communicate through it.</td></tr>
+      </table>
+      <div class="diagram">
+        <h3>Diagram: Selenium 4 Grid Component View</h3>
+        <div class="flow">
+          <div class="node">Router</div><div class="arrow">-&gt;</div>
+          <div class="node">Distributor</div><div class="arrow">-&gt;</div>
+          <div class="node">Node</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser Slot</div>
+          <div class="arrow">|</div>
+          <div class="node">Session Map</div>
+          <div class="arrow">|</div>
+          <div class="node">Event Bus</div>
+        </div>
+      </div>
+
+      <h3>Local ChromeDriver Example</h3>
+      <pre><code>ChromeOptions options = new ChromeOptions();
+options.addArguments("--start-maximized");
+
+WebDriver driver = new ChromeDriver(options);
+driver.get("https://example.com");
+driver.quit();</code></pre>
+
+      <h3>RemoteWebDriver with ChromeOptions</h3>
+      <pre><code>ChromeOptions options = new ChromeOptions();
+options.addArguments("--headless=new");
+
+WebDriver driver = new RemoteWebDriver(
+    new URL("http://localhost:4444/wd/hub"),
+    options
+);
+
+driver.get("https://example.com");
+driver.quit();</code></pre>
+
+      <h3>RemoteWebDriver with FirefoxOptions</h3>
+      <pre><code>FirefoxOptions options = new FirefoxOptions();
+options.addArguments("-headless");
+
+WebDriver driver = new RemoteWebDriver(
+    new URL("http://localhost:4444/wd/hub"),
+    options
+);</code></pre>
+
+      <h3>Config-Driven DriverFactory</h3>
+      <p>The test should not say "use local Chrome" or "use Grid Chrome." That decision belongs to configuration and DriverFactory.</p>
+      <div class="diagram">
+        <h3>Diagram: DriverFactory Local/Remote Decision</h3>
+        <div class="flow">
+          <div class="node">Read Config</div><div class="arrow">-&gt;</div>
+          <div class="node">executionMode?</div><div class="arrow">-&gt;</div>
+          <div class="node">local: ChromeDriver</div><div class="arrow">|</div>
+          <div class="node">grid: RemoteWebDriver</div><div class="arrow">-&gt;</div>
+          <div class="node">Return WebDriver</div>
+        </div>
+      </div>
+      <pre><code>public WebDriver createDriver(TestConfig config) {
+    if (config.executionMode().equalsIgnoreCase("local")) {
+        return createLocalDriver(config);
+    }
+
+    if (config.executionMode().equalsIgnoreCase("grid")) {
+        return createRemoteDriver(config);
+    }
+
+    throw new ConfigException("Unsupported executionMode: " + config.executionMode());
+}</code></pre>
+
+      <h3>Recommended Config Keys</h3>
+      <table>
+        <tr><th>Key</th><th>Example</th><th>Purpose</th></tr>
+        <tr><td>executionMode</td><td>local or grid</td><td>Controls local vs RemoteWebDriver.</td></tr>
+        <tr><td>gridUrl</td><td>http://localhost:4444/wd/hub</td><td>Grid endpoint for remote sessions.</td></tr>
+        <tr><td>browser</td><td>chrome</td><td>Requested browser.</td></tr>
+        <tr><td>browserVersion</td><td>latest or 124</td><td>Optional version request.</td></tr>
+        <tr><td>platform</td><td>linux or windows</td><td>Optional platform request.</td></tr>
+        <tr><td>headless</td><td>true</td><td>Run without visible browser UI.</td></tr>
+        <tr><td>timeoutSeconds</td><td>10</td><td>Framework wait timeout.</td></tr>
+      </table>
+      <h3>Example Local Config</h3>
+      <pre><code>executionMode=local
+browser=chrome
+headless=false
+timeoutSeconds=10</code></pre>
+      <h3>Example Grid Config</h3>
+      <pre><code>executionMode=grid
+gridUrl=http://localhost:4444/wd/hub
+browser=chrome
+browserVersion=latest
+platform=linux
+headless=true
+timeoutSeconds=10</code></pre>
+      <h3>Maven Command for Grid Execution</h3>
+      <pre><code>mvn test -Dsuite=smoke -DexecutionMode=grid -DgridUrl=http://localhost:4444/wd/hub -Dbrowser=chrome -Dheadless=true</code></pre>
+
+      <h3>Parallel Grid Execution</h3>
+      <p>Grid helps run many browser sessions at once. But Grid does not magically make tests safe. Your framework still needs isolated WebDriver instances, isolated test data, and clean reporting.</p>
+      <div class="diagram">
+        <h3>Diagram: Parallel Grid Execution</h3>
+        <div class="flow">
+          <div class="node">Test 1</div><div class="arrow">-&gt;</div>
+          <div class="node">Grid</div><div class="arrow">-&gt;</div>
+          <div class="node">Chrome Node</div>
+          <div class="arrow">|</div>
+          <div class="node">Test 2</div><div class="arrow">-&gt;</div>
+          <div class="node">Grid</div><div class="arrow">-&gt;</div>
+          <div class="node">Firefox Node</div>
+        </div>
+      </div>
+
+      <h3>Docker-Based Grid Concept</h3>
+      <p>Docker lets teams run browsers in containers. A container is a lightweight packaged environment. Instead of installing browsers manually on many machines, teams can start browser containers for Chrome, Firefox, and Edge. This is common in CI because containers are repeatable.</p>
+      <p><strong>Architect warning:</strong> Docker Grid still needs capacity planning. If Grid has two browser slots and CI asks for ten parallel tests, some sessions will wait or fail.</p>
+
+      <h3>Grid in CI/CD</h3>
+      <div class="diagram">
+        <h3>Diagram: Grid in CI Pipeline</h3>
+        <div class="flow">
+          <div class="node">CI Job</div><div class="arrow">-&gt;</div>
+          <div class="node">Start/Use Grid</div><div class="arrow">-&gt;</div>
+          <div class="node">Run Maven Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Remote Browsers</div><div class="arrow">-&gt;</div>
+          <div class="node">Collect Reports</div>
+        </div>
+      </div>
+
+      <h3>Failure Diagnosis</h3>
+      <table>
+        <tr><th>Failure</th><th>Likely Meaning</th><th>Evidence to Collect</th></tr>
+        <tr><td>Grid unavailable</td><td>Grid URL is down or unreachable.</td><td>Grid URL, network check, CI logs.</td></tr>
+        <tr><td>session not created</td><td>Grid cannot create requested browser session.</td><td>Capabilities, browser/version, node logs.</td></tr>
+        <tr><td>Browser version mismatch</td><td>Requested version is not available.</td><td>Requested capabilities and node browser list.</td></tr>
+        <tr><td>Node capacity full</td><td>All browser slots are busy.</td><td>Parallel count, node capacity, queue time.</td></tr>
+        <tr><td>Wrong Grid URL</td><td>Tests point to bad endpoint.</td><td>Config value, connection error.</td></tr>
+        <tr><td>Network/firewall issue</td><td>CI cannot reach Grid or app.</td><td>Ping/curl result, firewall notes, CI network logs.</td></tr>
+        <tr><td>Passes locally, fails remotely</td><td>Timing, resolution, browser version, data, or environment difference.</td><td>Screenshots, browser logs, Grid node details, app environment.</td></tr>
+      </table>
+
+      <h3>Screenshot, Video, and Log Expectations</h3>
+      <p>When tests run remotely, evidence becomes more important. A remote failure is harder to see with your eyes. At minimum, capture screenshot, browser name, browser version if available, platform, Grid URL, current URL, test data summary, and failure stack trace. If the Grid provider supports video or node logs, publish them as CI artifacts.</p>
+
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Hard-coding Grid URL inside test classes.</li>
+        <li>Letting tests know whether execution is local or grid.</li>
+        <li>Running many parallel tests without enough Grid capacity.</li>
+        <li>Assuming a local pass guarantees a remote pass.</li>
+        <li>Not collecting remote evidence, making CI failures impossible to diagnose.</li>
+      </ul>
+
+      <h3>Mini-Labs</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Draw the Grid request flow from Java test to browser node.</li>
+        <li><span class="box">[ ]</span>Convert a local-only DriverFactory design to support <code>executionMode=grid</code>.</li>
+        <li><span class="box">[ ]</span>Design config keys for local and Grid execution.</li>
+        <li><span class="box">[ ]</span>Write a troubleshooting checklist for <code>session not created</code>.</li>
+      </ul>
+
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain when to use Selenium Grid and when local execution is enough.</li>
+        <li>You can explain local WebDriver vs RemoteWebDriver.</li>
+        <li>You can design a DriverFactory that hides Grid from tests.</li>
+        <li>You can identify common Grid failures and the evidence needed to debug them.</li>
+        <li>You can explain how Grid supports parallel execution and CI scaling.</li>
+      </ul>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can explain Grid as a remote browser lab.</div>
+        <div><strong>Practitioner</strong><br>I can configure local vs grid execution through DriverFactory.</div>
+        <div><strong>Architect Ready</strong><br>I can design Grid execution for CI with capacity, evidence, and failure diagnosis.</div>
+      </div>
+    </article>
+
+    <article id="java-selenium-readiness">
+      <h2>15. Java + Selenium Readiness Checklist</h2>
+      <p>This checkpoint comes before the TestNG and reporting chapter. The goal is to confirm you understand Java and Selenium deeply enough to benefit from execution and reporting topics later.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Java Readiness</h3>
+          <ul class="checklist">
+            <li><span class="box">[ ]</span>I can explain JDK, JVM, packages, and Maven.</li>
+            <li><span class="box">[ ]</span>I can write variables, methods, conditionals, loops, and meaningful error messages.</li>
+            <li><span class="box">[ ]</span>I can design classes with constructors and private fields.</li>
+            <li><span class="box">[ ]</span>I can explain inheritance vs composition.</li>
+            <li><span class="box">[ ]</span>I can use List, Set, Map, generics, Optional, streams, and exceptions appropriately.</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h3>Selenium Readiness</h3>
+          <ul class="checklist">
+            <li><span class="box">[ ]</span>I can explain WebDriver command flow.</li>
+            <li><span class="box">[ ]</span>I can choose stable locators and reject brittle ones.</li>
+            <li><span class="box">[ ]</span>I can use explicit wait instead of hard sleeps.</li>
+            <li><span class="box">[ ]</span>I can handle forms, dropdowns, frames, alerts, tabs, and screenshots conceptually.</li>
+            <li><span class="box">[ ]</span>I can separate tests, workflows, pages, core helpers, and data builders.</li>
+          </ul>
+        </div>
+      </div>
+      <h3>Architect Readiness Questions</h3>
+      <ul>
+        <li>If a locator changes, how many files should be edited?</li>
+        <li>If a test fails only in CI, what evidence do you need?</li>
+        <li>If two tests fail only when run together, what shared state might exist?</li>
+        <li>If a page object has 80 methods, what design problem might be hiding?</li>
+      </ul>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I can explain the words and write small examples.</div>
+        <div><strong>Practitioner</strong><br>I can build stable Selenium flows with page objects and waits.</div>
+        <div><strong>Architect Ready</strong><br>I can design package boundaries, standards, and debugging strategy.</div>
+      </div>
+    </article>
+
+    <article id="java-custom-exceptions">
+      <h2>16. Custom Java Exceptions for QE Frameworks</h2>
+      <p><strong>School-kid explanation:</strong> An exception is an alarm bell. A custom exception is a labeled alarm bell. Instead of hearing only "something broke," the framework can say "configuration broke," "browser startup broke," or "test data broke."</p>
+      <p><strong>Why QE engineers care:</strong> Selenium framework failures are often confusing. A custom exception helps separate product defects from framework defects, environment defects, and data defects.</p>
+      <div class="diagram">
+        <h3>Diagram: Custom Exception Hierarchy</h3>
+        <div class="flow">
+          <div class="node">RuntimeException</div><div class="arrow">-&gt;</div>
+          <div class="node">FrameworkException</div><div class="arrow">-&gt;</div>
+          <div class="node">ConfigException</div><div class="arrow">|</div>
+          <div class="node">BrowserInitializationException</div><div class="arrow">|</div>
+          <div class="node">TestDataException</div><div class="arrow">|</div>
+          <div class="node">ReportingException</div>
+        </div>
+      </div>
+      <h3>Checked vs Unchecked</h3>
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>QE Guidance</th></tr>
+        <tr><td>Checked exception</td><td>Java forces callers to handle or declare it.</td><td>Useful for recoverable API boundaries, but can make test framework code noisy.</td></tr>
+        <tr><td>Unchecked exception</td><td>Extends RuntimeException. Java does not force handling.</td><td>Common for framework failures that should stop the test clearly.</td></tr>
+      </table>
+      <h3>Base Framework Exception</h3>
+      <pre><code>public class FrameworkException extends RuntimeException {
+    public FrameworkException(String message) {
+        super(message);
+    }
+
+    public FrameworkException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}</code></pre>
+      <h3>Framework-Specific Exceptions</h3>
+      <pre><code>public class ConfigException extends FrameworkException {
+    public ConfigException(String message) { super(message); }
+    public ConfigException(String message, Throwable cause) { super(message, cause); }
+}
+
+public class BrowserInitializationException extends FrameworkException {
+    public BrowserInitializationException(String message, Throwable cause) {
+        super(message, cause);
+    }
+}
+
+public class TestDataException extends FrameworkException {
+    public TestDataException(String message) { super(message); }
+}
+
+public class PageActionException extends FrameworkException {
+    public PageActionException(String message, Throwable cause) { super(message, cause); }
+}
+
+public class WaitTimeoutException extends FrameworkException {
+    public WaitTimeoutException(String message, Throwable cause) { super(message, cause); }
+}
+
+public class ReportingException extends FrameworkException {
+    public ReportingException(String message, Throwable cause) { super(message, cause); }
+}</code></pre>
+      <h3>Examples</h3>
+      <pre><code>if (baseUrl == null || baseUrl.isBlank()) {
+    throw new ConfigException("Missing required config key: baseUrl");
+}</code></pre>
+      <pre><code>try {
+    return new ChromeDriver(options);
+} catch (Exception error) {
+    throw new BrowserInitializationException(
+        "Unable to start Chrome. executionMode=local, browser=chrome",
+        error
+    );
+}</code></pre>
+      <pre><code>try {
+    wait.until(ExpectedConditions.elementToBeClickable(saveButton)).click();
+} catch (TimeoutException error) {
+    throw new PageActionException("Save button was not clickable on TaskPage", error);
+}</code></pre>
+      <h3>When Custom Exceptions Help</h3>
+      <ul>
+        <li>They make failure type obvious in reports.</li>
+        <li>They preserve the original cause and stack trace.</li>
+        <li>They help triage: framework, data, environment, or product.</li>
+        <li>They make listener/reporting code classify failures more clearly.</li>
+      </ul>
+      <h3>When They Become Noise</h3>
+      <ul>
+        <li>Creating one exception per tiny method.</li>
+        <li>Wrapping an exception but losing the original cause.</li>
+        <li>Using custom exception names that add no meaning.</li>
+        <li>Catching everything and throwing vague <code>FrameworkException("failed")</code>.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create <code>FrameworkException</code> and three child exceptions.</li>
+        <li><span class="box">[ ]</span>Write a config failure using <code>ConfigException</code>.</li>
+        <li><span class="box">[ ]</span>Wrap browser startup failure while preserving the cause.</li>
+        <li><span class="box">[ ]</span>Write a report-friendly message for a missing test data row.</li>
+      </ul>
+    </article>
+
+    <article id="testng-deep-dive">
+      <h2>17. TestNG Deep Dive</h2>
+      <p><strong>School-kid explanation:</strong> TestNG is the timetable and rulebook for Java tests. It decides what runs, when setup happens, which group runs, and what data is passed into a test.</p>
+      <p><strong>Why QE engineers care:</strong> A Selenium framework needs predictable execution. TestNG gives suites, groups, parameters, data providers, lifecycle annotations, and parallel execution.</p>
+      <div class="diagram">
+        <h3>Diagram: TestNG Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Suite XML</div><div class="arrow">-&gt;</div>
+          <div class="node">@BeforeSuite</div><div class="arrow">-&gt;</div>
+          <div class="node">@BeforeClass</div><div class="arrow">-&gt;</div>
+          <div class="node">@BeforeMethod</div><div class="arrow">-&gt;</div>
+          <div class="node">@Test</div><div class="arrow">-&gt;</div>
+          <div class="node">@AfterMethod</div><div class="arrow">-&gt;</div>
+          <div class="node">@AfterSuite</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Annotation Execution Order</h3>
+        <div class="stack">
+          <div class="layer">@BeforeSuite: load suite-level configuration</div>
+          <div class="layer">@BeforeTest: read XML test parameters</div>
+          <div class="layer">@BeforeClass: class-level setup</div>
+          <div class="layer">@BeforeMethod: create driver and test data</div>
+          <div class="layer">@Test: run scenario</div>
+          <div class="layer">@AfterMethod: collect result and quit driver</div>
+        </div>
+      </div>
+      <h3>Sample testng.xml</h3>
+      <pre><code>&lt;suite name="Smoke Suite" parallel="methods" thread-count="3"&gt;
+  &lt;parameter name="browser" value="chrome"/&gt;
+  &lt;parameter name="environment" value="qa"/&gt;
+  &lt;test name="Smoke Tests"&gt;
+    &lt;groups&gt;
+      &lt;run&gt;
+        &lt;include name="smoke"/&gt;
+      &lt;/run&gt;
+    &lt;/groups&gt;
+    &lt;classes&gt;
+      &lt;class name="tests.LoginTests"/&gt;
+      &lt;class name="tests.TaskTests"/&gt;
+    &lt;/classes&gt;
+  &lt;/test&gt;
+&lt;/suite&gt;</code></pre>
+      <div class="diagram">
+        <h3>Diagram: XML Suite to Test Method Flow</h3>
+        <div class="flow">
+          <div class="node">testng.xml</div><div class="arrow">-&gt;</div>
+          <div class="node">Suite Parameters</div><div class="arrow">-&gt;</div>
+          <div class="node">Groups</div><div class="arrow">-&gt;</div>
+          <div class="node">Classes</div><div class="arrow">-&gt;</div>
+          <div class="node">@Test Methods</div>
+        </div>
+      </div>
+      <h3>Groups and Parameters</h3>
+      <pre><code>@Test(groups = {"smoke", "login"})
+@Parameters({"browser", "environment"})
+public void validUserCanLogin(String browser, String environment) {
+    // TestNG injects browser and environment from XML.
+}</code></pre>
+      <h3>Data Provider</h3>
+      <pre><code>@DataProvider(name = "taskData")
+public Object[][] taskData() {
+    return new Object[][] {
+        {"Review report", "High"},
+        {"Update checklist", "Medium"}
+    };
+}
+
+@Test(dataProvider = "taskData", groups = "regression")
+public void userCanCreateTask(String title, String priority) {
+    // Create a task with title and priority.
+}</code></pre>
+      <h3>Parallel Execution</h3>
+      <p>Parallel execution is useful but dangerous if drivers, test data, screenshots, or report objects are shared incorrectly. Each parallel test must own its own browser and evidence context.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Putting too much hidden logic into <code>@BeforeMethod</code>.</li>
+        <li>Using groups without a clear naming standard.</li>
+        <li>Running parallel tests with shared static WebDriver.</li>
+        <li>Using dependencies between tests instead of independent setup.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a smoke suite XML with browser and environment parameters.</li>
+        <li><span class="box">[ ]</span>Create a data provider for two task records.</li>
+        <li><span class="box">[ ]</span>Explain why parallel tests need isolated WebDriver instances.</li>
+      </ul>
+    </article>
+
+    <article id="testng-listeners">
+      <h2>18. TestNG Listeners</h2>
+      <p><strong>School-kid explanation:</strong> A listener is like a classroom monitor. It watches test events and reacts when something happens: test started, test passed, test failed, suite started, method invoked.</p>
+      <p><strong>Architect rule:</strong> listeners collect evidence and enrich reports. They should not hide failures, change business behavior, or make tests pass magically.</p>
+      <div class="diagram">
+        <h3>Diagram: Listener Event Flow</h3>
+        <div class="flow">
+          <div class="node">Test Event</div><div class="arrow">-&gt;</div>
+          <div class="node">Listener</div><div class="arrow">-&gt;</div>
+          <div class="node">Collect Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Attach to Report</div><div class="arrow">-&gt;</div>
+          <div class="node">Do Not Swallow Failure</div>
+        </div>
+      </div>
+      <h3>Main Listener Types</h3>
+      <table>
+        <tr><th>Listener</th><th>When It Helps</th></tr>
+        <tr><td>ITestListener</td><td>React to test start, success, failure, skip.</td></tr>
+        <tr><td>ISuiteListener</td><td>React to suite start and finish.</td></tr>
+        <tr><td>IInvokedMethodListener</td><td>Run logic before and after every invoked method.</td></tr>
+        <tr><td>IAnnotationTransformer</td><td>Change TestNG annotation behavior at runtime, such as attaching retry analyzer.</td></tr>
+      </table>
+      <h3>ITestListener Skeleton</h3>
+      <pre><code>public class TestResultListener implements ITestListener {
+    @Override
+    public void onTestStart(ITestResult result) {
+        // Start report node and record start time.
+    }
+
+    @Override
+    public void onTestSuccess(ITestResult result) {
+        // Mark pass and attach useful metadata.
+    }
+
+    @Override
+    public void onTestFailure(ITestResult result) {
+        // Capture screenshot, URL, browser, data, logs, and stack trace.
+    }
+
+    @Override
+    public void onTestSkipped(ITestResult result) {
+        // Mark skip with reason.
+    }
+}</code></pre>
+      <h3>ISuiteListener</h3>
+      <pre><code>public class SuiteListener implements ISuiteListener {
+    @Override
+    public void onStart(ISuite suite) {
+        // Initialize report folder and suite-level metadata.
+    }
+
+    @Override
+    public void onFinish(ISuite suite) {
+        // Flush reports and summarize suite results.
+    }
+}</code></pre>
+      <h3>IInvokedMethodListener</h3>
+      <pre><code>public class MethodListener implements IInvokedMethodListener {
+    @Override
+    public void beforeInvocation(IInvokedMethod method, ITestResult result) {
+        // Record method start time or test metadata.
+    }
+
+    @Override
+    public void afterInvocation(IInvokedMethod method, ITestResult result) {
+        // Record method duration.
+    }
+}</code></pre>
+      <h3>Screenshot-on-Failure Example</h3>
+      <pre><code>public void onTestFailure(ITestResult result) {
+    WebDriver driver = DriverManager.getDriver();
+    String screenshotPath = ScreenshotUtil.capture(driver, result.getName());
+    String currentUrl = driver.getCurrentUrl();
+    Throwable error = result.getThrowable();
+
+    ReportManager.fail(result.getName(), error)
+        .attachScreenshot(screenshotPath)
+        .info("Current URL: " + currentUrl)
+        .info("Browser: " + DriverManager.browserName())
+        .info("Environment: " + Config.environment());
+}</code></pre>
+      <h3>Evidence to Capture</h3>
+      <ul>
+        <li>Screenshot and current URL.</li>
+        <li>Browser, version if available, platform, local/grid mode.</li>
+        <li>Environment and suite name.</li>
+        <li>Test data summary without passwords or secrets.</li>
+        <li>Stack trace and custom exception type.</li>
+        <li>Retry attempt count.</li>
+        <li>Start time, end time, duration.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write an <code>ITestListener</code> with start, pass, fail, skip methods.</li>
+        <li><span class="box">[ ]</span>List five evidence items your failure listener should collect.</li>
+        <li><span class="box">[ ]</span>Explain why listeners should not catch and ignore failures.</li>
+      </ul>
+    </article>
+
+    <article id="testng-custom-annotations">
+      <h2>19. Custom TestNG Annotations</h2>
+      <p><strong>School-kid explanation:</strong> An annotation is a label attached to code. A custom annotation is your own label. For tests, labels like owner, severity, feature, and test case ID make reports easier to understand.</p>
+      <div class="diagram">
+        <h3>Diagram: Custom Annotation Metadata Flow</h3>
+        <div class="flow">
+          <div class="node">@Owner on Test</div><div class="arrow">-&gt;</div>
+          <div class="node">ITestResult</div><div class="arrow">-&gt;</div>
+          <div class="node">Listener Reads Metadata</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Shows Owner</div>
+        </div>
+      </div>
+      <h3>Annotation Definitions</h3>
+      <pre><code>@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Owner {
+    String value();
+}
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface TestCaseId {
+    String value();
+}
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Severity {
+    String value(); // critical, high, medium, low
+}
+
+@Retention(RetentionPolicy.RUNTIME)
+@Target(ElementType.METHOD)
+public @interface Feature {
+    String value();
+}</code></pre>
+      <h3>Using Custom Annotations</h3>
+      <pre><code>@Test(groups = {"smoke", "login"})
+@Owner("vijay")
+@TestCaseId("LOGIN-001")
+@Severity("critical")
+@Feature("Authentication")
+public void validUserCanLogin() {
+    // test steps
+}</code></pre>
+      <h3>Reading Metadata in a Listener</h3>
+      <pre><code>Method method = result.getMethod().getConstructorOrMethod().getMethod();
+
+Owner owner = method.getAnnotation(Owner.class);
+Severity severity = method.getAnnotation(Severity.class);
+TestCaseId testCaseId = method.getAnnotation(TestCaseId.class);
+
+if (owner != null) {
+    ReportManager.info("Owner: " + owner.value());
+}
+if (severity != null) {
+    ReportManager.info("Severity: " + severity.value());
+}
+if (testCaseId != null) {
+    ReportManager.info("Test Case: " + testCaseId.value());
+}</code></pre>
+      <h3>Why Metadata Matters</h3>
+      <ul>
+        <li>Owners help triage failures quickly.</li>
+        <li>Severity helps decide release risk.</li>
+        <li>Feature labels help group failures by product area.</li>
+        <li>Test case IDs connect automation to test management systems.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Creating many annotations that nobody uses.</li>
+        <li>Forgetting <code>RetentionPolicy.RUNTIME</code>, so listeners cannot read metadata.</li>
+        <li>Using inconsistent severity names.</li>
+      </ul>
+    </article>
+
+    <article id="testng-retry-rerun">
+      <h2>20. Automatic Rerun of Failed Tests</h2>
+      <p><strong>School-kid explanation:</strong> A retry is a second chance. But in testing, second chances are dangerous if they hide real bugs. Retry is for suspected temporary problems, not for covering up bad automation.</p>
+      <div class="diagram">
+        <h3>Diagram: Retry Analyzer Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Test Failed</div><div class="arrow">-&gt;</div>
+          <div class="node">Retry Count Left?</div><div class="arrow">-&gt;</div>
+          <div class="node">Retry Once</div><div class="arrow">-&gt;</div>
+          <div class="node">Mark Attempt</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Final Result</div>
+        </div>
+      </div>
+      <h3>IRetryAnalyzer Example</h3>
+      <pre><code>public class RetryAnalyzer implements IRetryAnalyzer {
+    private int attempt = 0;
+    private static final int MAX_RETRY = 1;
+
+    @Override
+    public boolean retry(ITestResult result) {
+        if (attempt &lt; MAX_RETRY) {
+            attempt++;
+            result.setAttribute("retryAttempt", attempt);
+            return true;
+        }
+        return false;
+    }
+}</code></pre>
+      <h3>Attaching Retry with IAnnotationTransformer</h3>
+      <pre><code>public class RetryTransformer implements IAnnotationTransformer {
+    @Override
+    public void transform(
+        ITestAnnotation annotation,
+        Class testClass,
+        Constructor testConstructor,
+        Method testMethod
+    ) {
+        annotation.setRetryAnalyzer(RetryAnalyzer.class);
+    }
+}</code></pre>
+      <h3>Rerun Failed Suite Concept</h3>
+      <p>TestNG can generate failed-test XML output in the test output folder. Some teams rerun only failed tests as a separate CI step. This must be visible. The final report should show original failure, rerun attempt, and final result.</p>
+      <h3>Retry Policy</h3>
+      <ul>
+        <li>Maximum retry count should usually be one.</li>
+        <li>Retries must be visible in reports.</li>
+        <li>Repeated retry passes should trigger flakiness investigation.</li>
+        <li>Do not retry known product defects.</li>
+        <li>Do not use retries to avoid fixing waits, locators, or test data.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Retrying every failed test three or more times by default.</li>
+        <li>Reporting only final pass and hiding the first failure.</li>
+        <li>Using retry to mask unstable framework design.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create an <code>IRetryAnalyzer</code> with max one retry.</li>
+        <li><span class="box">[ ]</span>Add retry attempt information to report metadata.</li>
+        <li><span class="box">[ ]</span>Write a team retry policy in five bullet points.</li>
+      </ul>
+    </article>
+
+    <article id="reporting-architecture">
+      <h2>21. Detailed Reporting Architecture</h2>
+      <p><strong>School-kid explanation:</strong> A report is not just a mark sheet. A good report is a detective file. It explains what happened, where it happened, who owns it, why it failed, and what evidence proves the story.</p>
+      <p><strong>Why QE engineers care:</strong> A failure without evidence wastes time. A failure with screenshot, URL, browser, data, exception type, retry count, and logs helps the team act quickly.</p>
+      <div class="diagram">
+        <h3>Diagram: Reporting Architecture</h3>
+        <div class="flow">
+          <div class="node">Test Event</div><div class="arrow">-&gt;</div>
+          <div class="node">Evidence Collector</div><div class="arrow">-&gt;</div>
+          <div class="node">Attachment Store</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Adapter</div><div class="arrow">-&gt;</div>
+          <div class="node">HTML/XML</div><div class="arrow">-&gt;</div>
+          <div class="node">CI Publisher</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Evidence Collection Pipeline</h3>
+        <div class="flow">
+          <div class="node">Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Screenshot</div><div class="arrow">+</div>
+          <div class="node">URL</div><div class="arrow">+</div>
+          <div class="node">Logs</div><div class="arrow">+</div>
+          <div class="node">Metadata</div><div class="arrow">-&gt;</div>
+          <div class="node">Report</div>
+        </div>
+      </div>
+      <h3>Report Users</h3>
+      <table>
+        <tr><th>User</th><th>What They Need</th></tr>
+        <tr><td>QE</td><td>Failure details, screenshots, data, retry status, logs.</td></tr>
+        <tr><td>Developer</td><td>Repro path, stack trace, browser, URL, console/API clues.</td></tr>
+        <tr><td>Lead</td><td>Trend, flaky tests, release blockers, ownership.</td></tr>
+        <tr><td>Manager</td><td>Pass/fail summary, risk, scope, environment.</td></tr>
+        <tr><td>Architect</td><td>Failure categories, evidence quality, reliability signals.</td></tr>
+      </table>
+      <h3>Minimum Evidence Standard</h3>
+      <ul>
+        <li>Suite, test name, owner, severity, feature, test case ID.</li>
+        <li>Browser, environment, executionMode, gridUrl when applicable.</li>
+        <li>Data row or test data summary without secrets.</li>
+        <li>Screenshot, current URL, exception type, stack trace.</li>
+        <li>Retry count, timestamps, duration, logs.</li>
+      </ul>
+      <h3>Good vs Bad Report</h3>
+      <table>
+        <tr><th>Bad</th><th>Good</th></tr>
+        <tr><td>TaskTest failed.</td><td>TaskTest failed on QA Chrome Grid. Owner=vijay, Severity=critical. Save button not clickable after 10s. Screenshot, URL, data row, and stack trace attached.</td></tr>
+        <tr><td>Screenshot attached with random filename.</td><td>Screenshot named by suite, test, browser, timestamp, and retry attempt.</td></tr>
+        <tr><td>Retry hidden.</td><td>Report shows first failure, retry attempt, and final result.</td></tr>
+      </table>
+      <h3>Failure Triage Workflow</h3>
+      <ol>
+        <li>Check whether the environment was available.</li>
+        <li>Check screenshot and current URL.</li>
+        <li>Check custom exception type and stack trace.</li>
+        <li>Check data row and browser/Grid metadata.</li>
+        <li>Classify as product defect, test data issue, environment issue, framework issue, or flaky candidate.</li>
+      </ol>
+    </article>
+
+    <article id="extent-reports">
+      <h2>22. Extent Reports</h2>
+      <p><strong>School-kid explanation:</strong> Extent Reports turns test events into a readable HTML story. It can show tests, steps, screenshots, pass/fail/skip status, and details that help people debug.</p>
+      <h3>Extent Report Generation Flow</h3>
+      <div class="diagram">
+        <h3>Diagram: Extent Report Generation Flow</h3>
+        <div class="flow">
+          <div class="node">Suite Starts</div><div class="arrow">-&gt;</div>
+          <div class="node">Create ExtentReports</div><div class="arrow">-&gt;</div>
+          <div class="node">Create Test Node</div><div class="arrow">-&gt;</div>
+          <div class="node">Log Steps</div><div class="arrow">-&gt;</div>
+          <div class="node">Attach Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Flush HTML</div>
+        </div>
+      </div>
+      <h3>Basic Setup</h3>
+      <pre><code>ExtentSparkReporter spark = new ExtentSparkReporter("reports/extent-report.html");
+ExtentReports extent = new ExtentReports();
+extent.attachReporter(spark);
+extent.setSystemInfo("Environment", "qa");
+extent.setSystemInfo("Browser", "chrome");</code></pre>
+      <h3>Thread-Safe Manager Concept</h3>
+      <p>Parallel tests need separate report nodes. <code>ThreadLocal</code> keeps each thread's current test node separate.</p>
+      <div class="diagram">
+        <h3>Diagram: Parallel Reporting with ThreadLocal</h3>
+        <div class="split">
+          <div class="card">Thread 1<br>ExtentTest: LoginTest<br>Screenshot A</div>
+          <div class="card">Thread 2<br>ExtentTest: TaskTest<br>Screenshot B</div>
+        </div>
+      </div>
+      <pre><code>public class ExtentManager {
+    private static ExtentReports extent;
+    private static final ThreadLocal&lt;ExtentTest&gt; testNode = new ThreadLocal&lt;&gt;();
+
+    public static synchronized ExtentReports report() {
+        if (extent == null) {
+            ExtentSparkReporter spark = new ExtentSparkReporter("reports/extent.html");
+            extent = new ExtentReports();
+            extent.attachReporter(spark);
+        }
+        return extent;
+    }
+
+    public static void createTest(String name) {
+        testNode.set(report().createTest(name));
+    }
+
+    public static ExtentTest test() {
+        return testNode.get();
+    }
+}</code></pre>
+      <h3>Screenshot Attachment</h3>
+      <pre><code>ExtentManager.test().fail(result.getThrowable());
+ExtentManager.test().addScreenCaptureFromPath(screenshotPath);
+ExtentManager.test().info("Current URL: " + currentUrl);
+ExtentManager.test().info("Retry Attempt: " + retryAttempt);</code></pre>
+      <h3>Suggested Report Folder Structure</h3>
+      <pre><code>reports
+  2026-05-06_qa_chrome_smoke
+    extent-report.html
+    screenshots
+      LoginTests_validUserCanLogin_attempt0.png
+    logs
+      browser-console.log
+    testng-results.xml</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using one shared ExtentTest for parallel tests.</li>
+        <li>Attaching screenshots without URL, browser, or data context.</li>
+        <li>Forgetting to call <code>flush()</code> after suite completion.</li>
+        <li>Writing reports to random folders that CI cannot archive.</li>
+      </ul>
+    </article>
+
+    <article id="azure-devops-reporting">
+      <h2>23. Azure DevOps Reporting</h2>
+      <p><strong>School-kid explanation:</strong> Azure DevOps is like the school notice board for automated runs. It can show test results and store report files after a pipeline finishes.</p>
+      <p>Azure DevOps can publish TestNG/JUnit-style XML results and pipeline artifacts such as HTML reports, screenshots, and logs.</p>
+      <div class="diagram">
+        <h3>Diagram: Azure DevOps Publish Flow</h3>
+        <div class="flow">
+          <div class="node">Run Maven Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Generate XML + HTML</div><div class="arrow">-&gt;</div>
+          <div class="node">PublishTestResults</div><div class="arrow">-&gt;</div>
+          <div class="node">Publish Artifacts</div><div class="arrow">-&gt;</div>
+          <div class="node">Pipeline Summary</div>
+        </div>
+      </div>
+      <h3>Azure Pipeline YAML Example</h3>
+      <pre><code>trigger:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: Maven@4
+    inputs:
+      mavenPomFile: 'pom.xml'
+      goals: 'test'
+      options: '-Dsuite=smoke -Dbrowser=chrome -Denvironment=qa'
+
+  - task: PublishTestResults@2
+    inputs:
+      testResultsFormat: 'JUnit'
+      testResultsFiles: '**/surefire-reports/*.xml'
+      testRunTitle: 'UI Smoke Tests - QA - Chrome'
+
+  - task: PublishPipelineArtifact@1
+    inputs:
+      targetPath: 'reports'
+      artifact: 'ui-smoke-qa-chrome-reports'</code></pre>
+      <h3>Artifact Naming Standard</h3>
+      <p>Name artifacts so a person can understand them later: build number, suite, environment, browser, and execution mode.</p>
+      <pre><code>ui-smoke_qa_chrome_grid_build-1024</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Publishing only XML but not screenshots or HTML reports.</li>
+        <li>Using artifact names like <code>drop</code> that explain nothing.</li>
+        <li>Not publishing reports when tests fail.</li>
+      </ul>
+    </article>
+
+    <article id="jenkins-cicd">
+      <h2>24. Jenkins CI/CD</h2>
+      <p><strong>School-kid explanation:</strong> Jenkins is a robot that runs commands for the team. Instead of a person running tests manually, Jenkins can run smoke tests every morning, regression tests at night, or tests after every code change.</p>
+      <h3>Freestyle vs Pipeline</h3>
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>Advice</th></tr>
+        <tr><td>Freestyle</td><td>Click-based Jenkins job setup.</td><td>Easy to start, harder to version.</td></tr>
+        <tr><td>Pipeline</td><td>Job defined as code in Jenkinsfile.</td><td>Preferred for production because changes are reviewable.</td></tr>
+      </table>
+      <div class="diagram">
+        <h3>Diagram: Jenkins Pipeline Flow</h3>
+        <div class="flow">
+          <div class="node">Checkout</div><div class="arrow">-&gt;</div>
+          <div class="node">Set Parameters</div><div class="arrow">-&gt;</div>
+          <div class="node">Run Maven</div><div class="arrow">-&gt;</div>
+          <div class="node">Archive Artifacts</div><div class="arrow">-&gt;</div>
+          <div class="node">Publish Reports</div>
+        </div>
+      </div>
+      <h3>Jenkinsfile Example</h3>
+      <pre><code>pipeline {
+  agent any
+
+  parameters {
+    choice(name: 'BROWSER', choices: ['chrome', 'firefox'], description: 'Browser')
+    choice(name: 'ENVIRONMENT', choices: ['qa', 'staging'], description: 'Environment')
+    choice(name: 'SUITE', choices: ['smoke', 'regression'], description: 'Suite')
+    choice(name: 'EXECUTION_MODE', choices: ['local', 'grid'], description: 'Execution mode')
+    string(name: 'GRID_URL', defaultValue: 'http://localhost:4444/wd/hub')
+    booleanParam(name: 'HEADLESS', defaultValue: true)
+  }
+
+  stages {
+    stage('Run Tests') {
+      steps {
+        bat "mvn test -Dsuite=%SUITE% -Dbrowser=%BROWSER% -Denvironment=%ENVIRONMENT% -DexecutionMode=%EXECUTION_MODE% -DgridUrl=%GRID_URL% -Dheadless=%HEADLESS%"
+      }
+    }
+  }
+
+  post {
+    always {
+      junit 'target/surefire-reports/*.xml'
+      archiveArtifacts artifacts: 'reports/**', allowEmptyArchive: true
+      publishHTML(target: [
+        reportDir: 'reports',
+        reportFiles: 'extent-report.html',
+        reportName: 'Extent Report'
+      ])
+    }
+  }
+}</code></pre>
+      <h3>Maven CI Commands</h3>
+      <pre><code>mvn test -Dsuite=smoke -Dbrowser=chrome -Denvironment=qa
+mvn test -Dsuite=regression -Dbrowser=firefox -Denvironment=staging
+mvn test -Dsuite=smoke -DexecutionMode=grid -DgridUrl=http://grid:4444/wd/hub</code></pre>
+      <div class="diagram">
+        <h3>Diagram: CI/CD Quality Gate Flow</h3>
+        <div class="flow">
+          <div class="node">Run Smoke</div><div class="arrow">-&gt;</div>
+          <div class="node">Check Critical Failures</div><div class="arrow">-&gt;</div>
+          <div class="node">Check Report Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Pass Gate?</div><div class="arrow">-&gt;</div>
+          <div class="node">Promote or Block</div>
+        </div>
+      </div>
+      <h3>CI Failure Triage</h3>
+      <ol>
+        <li>Open Jenkins build summary.</li>
+        <li>Check TestNG/JUnit result trend.</li>
+        <li>Open Extent report artifact.</li>
+        <li>Inspect screenshot, URL, environment, Grid mode, and exception type.</li>
+        <li>Classify failure and assign owner.</li>
+      </ol>
+    </article>
+
+    <article id="reporting-alternatives">
+      <h2>25. Reporting Alternatives</h2>
+      <p><strong>School-kid explanation:</strong> Different reports are different styles of notebooks. Some are simple, some are beautiful, some are great for managers, and some are great for deep debugging.</p>
+      <table>
+        <tr><th>Tool</th><th>Best For</th><th>Tradeoff</th></tr>
+        <tr><td>ExtentReports</td><td>Rich standalone HTML reports with screenshots and steps.</td><td>You design much of the integration yourself.</td></tr>
+        <tr><td>Allure</td><td>Structured reports with steps, attachments, categories, history.</td><td>Requires setup and conventions.</td></tr>
+        <tr><td>ReportPortal</td><td>Centralized analytics, launches, dashboards, defect analysis.</td><td>Heavier platform, needs server setup.</td></tr>
+        <tr><td>Azure DevOps Test Results</td><td>Pipeline-level visibility and test result trends.</td><td>Less rich than custom HTML evidence unless artifacts are attached.</td></tr>
+        <tr><td>Jenkins HTML Reports</td><td>Publishing generated reports in Jenkins builds.</td><td>Depends on plugins and artifact management.</td></tr>
+      </table>
+      <h3>Choosing a Reporting Strategy</h3>
+      <ul>
+        <li>Use ExtentReports when you need portable HTML with screenshots and steps.</li>
+        <li>Use Azure/Jenkins test result publishing for CI visibility and trends.</li>
+        <li>Use Allure when step structure and attachments are central to your workflow.</li>
+        <li>Use ReportPortal when the organization needs centralized launch analytics and defect classification.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Choose a primary report tool and write why.</li>
+        <li><span class="box">[ ]</span>Choose a CI publisher and write what it publishes.</li>
+        <li><span class="box">[ ]</span>Define your minimum evidence standard for every UI failure.</li>
+      </ul>
+    </article>
+
+    <article id="driver-management">
+      <h2>26. Driver Management</h2>
+      <p><strong>School-kid explanation:</strong> A WebDriver is like one student's browser desk. If many students share one desk at the same time, notebooks get mixed. In parallel Selenium, each test thread needs its own browser desk.</p>
+      <p><strong>Architect idea:</strong> driver ownership must be explicit. Tests should not create random drivers. Page objects should not create drivers. A central DriverFactory creates drivers, and a DriverManager stores the driver for the current thread.</p>
+      <div class="diagram">
+        <h3>Diagram: Driver Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Read Config</div><div class="arrow">-&gt;</div>
+          <div class="node">Create Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Store in DriverManager</div><div class="arrow">-&gt;</div>
+          <div class="node">Run Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Quit Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Remove ThreadLocal</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: ThreadLocal Driver Isolation</h3>
+        <div class="split">
+          <div class="card">Thread 1<br><code>ThreadLocal&lt;WebDriver&gt;</code><br>Chrome Session A</div>
+          <div class="card">Thread 2<br><code>ThreadLocal&lt;WebDriver&gt;</code><br>Firefox Session B</div>
+        </div>
+      </div>
+      <h3>DriverManager with ThreadLocal&lt;WebDriver&gt;</h3>
+      <pre><code>public final class DriverManager {
+    private static final ThreadLocal&lt;WebDriver&gt; DRIVER = new ThreadLocal&lt;&gt;();
+
+    private DriverManager() {}
+
+    public static void setDriver(WebDriver driver) {
+        DRIVER.set(driver);
+    }
+
+    public static WebDriver getDriver() {
+        WebDriver driver = DRIVER.get();
+        if (driver == null) {
+            throw new FrameworkException("WebDriver is not initialized for this thread");
+        }
+        return driver;
+    }
+
+    public static void quitDriver() {
+        WebDriver driver = DRIVER.get();
+        if (driver != null) {
+            driver.quit();
+            DRIVER.remove();
+        }
+    }
+}</code></pre>
+      <h3>Setup and Teardown Lifecycle</h3>
+      <pre><code>@BeforeMethod
+public void setUp() {
+    WebDriver driver = DriverFactory.createDriver(Config.current());
+    DriverManager.setDriver(driver);
+}
+
+@AfterMethod(alwaysRun = true)
+public void tearDown() {
+    DriverManager.quitDriver();
+}</code></pre>
+      <h3>Why Static Shared WebDriver Is Dangerous</h3>
+      <p>A single static WebDriver used by all tests creates race conditions. One test may navigate away while another test is reading an element. Screenshots may capture the wrong browser. Reports may attach evidence to the wrong test.</p>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Draw where DriverFactory ends and DriverManager begins.</li>
+        <li><span class="box">[ ]</span>Explain why <code>DRIVER.remove()</code> matters after quit.</li>
+        <li><span class="box">[ ]</span>Write a rule: page objects receive a driver; they do not create one.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why each parallel test needs its own WebDriver session.</li>
+        <li>You can create, retrieve, quit, and remove a driver through <code>DriverManager</code>.</li>
+        <li>You can describe why a static shared driver causes mixed evidence, wrong pages, and race conditions.</li>
+      </ul>
+      <h3>Self-Review Questions</h3>
+      <ol>
+        <li>Who owns driver creation: the test, the page object, or the driver factory?</li>
+        <li>What could happen if <code>ThreadLocal</code> is not removed after a test?</li>
+        <li>Where should local vs Grid driver decisions live?</li>
+      </ol>
+    </article>
+
+    <article id="selenium-manager-webdrivermanager">
+      <h2>27. Selenium Manager vs WebDriverManager</h2>
+      <p><strong>School-kid explanation:</strong> Browsers need matching drivers. A driver is like a translator between Selenium and the browser. If the translator speaks the wrong version, session creation can fail.</p>
+      <div class="diagram">
+        <h3>Diagram: Selenium Manager vs WebDriverManager Flow</h3>
+        <div class="flow">
+          <div class="node">Need Browser Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Selenium Manager</div><div class="arrow">|</div>
+          <div class="node">WebDriverManager</div><div class="arrow">-&gt;</div>
+          <div class="node">Resolve Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Start Browser</div>
+        </div>
+      </div>
+      <h3>Selenium Manager</h3>
+      <p>Selenium Manager is built into modern Selenium 4. It helps find or download browser drivers automatically. This reduces the old Selenium 3 habit of manually setting driver executable paths.</p>
+      <h3>WebDriverManager</h3>
+      <p>WebDriverManager is a popular external library used heavily before Selenium Manager matured. Many existing frameworks still use it. You may see code like this:</p>
+      <pre><code>WebDriverManager.chromedriver().setup();
+WebDriver driver = new ChromeDriver();</code></pre>
+      <h3>Manual Driver Setup</h3>
+      <p>Manual setup may still appear in locked-down enterprise machines, offline environments, or old frameworks.</p>
+      <pre><code>System.setProperty("webdriver.chrome.driver", "drivers/chromedriver.exe");</code></pre>
+      <h3>Troubleshooting Driver/Browser Mismatch</h3>
+      <ul>
+        <li>Check browser version.</li>
+        <li>Check driver version.</li>
+        <li>Check whether Selenium Manager can access the required driver.</li>
+        <li>Check corporate proxy or offline restrictions.</li>
+        <li>Check CI machine browser installation.</li>
+      </ul>
+      <h3>Architect Guidance</h3>
+      <p>Prefer Selenium Manager for modern Selenium 4 unless your organization has a reason to use WebDriverManager or manual binaries. Document the choice in an ADR.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Hard-coding driver executable paths in every test class.</li>
+        <li>Updating Chrome in CI but forgetting that old driver binaries are still pinned.</li>
+        <li>Mixing Selenium Manager, WebDriverManager, and manual setup without a clear framework standard.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write an ADR choosing Selenium Manager, WebDriverManager, or manual binaries for a sample company.</li>
+        <li><span class="box">[ ]</span>Create a troubleshooting checklist for <code>session not created</code>.</li>
+        <li><span class="box">[ ]</span>Explain how an offline CI machine changes the decision.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain the Selenium 3 habit of manual driver setup and the Selenium 4 direction.</li>
+        <li>You can identify driver/browser mismatch symptoms and first checks.</li>
+        <li>You can defend one driver management strategy for an enterprise framework.</li>
+      </ul>
+    </article>
+
+    <article id="advanced-browser-interactions">
+      <h2>28. Advanced Browser Interactions</h2>
+      <p><strong>School-kid explanation:</strong> Basic Selenium clicks and typing are like normal writing. Advanced interactions are like using special tools: mouse movement, keyboard shortcuts, uploads, downloads, cookies, and browser storage.</p>
+      <div class="diagram">
+        <h3>Diagram: Advanced Interaction Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Can normal click/type work?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use WebElement</div><div class="arrow">|</div>
+          <div class="node">Need mouse/keyboard?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use Actions</div><div class="arrow">|</div>
+          <div class="node">Need browser state?</div><div class="arrow">-&gt;</div>
+          <div class="node">Use JS/CDP Carefully</div>
+        </div>
+      </div>
+      <h3>Actions Hover and Click</h3>
+      <pre><code>Actions actions = new Actions(driver);
+WebElement menu = driver.findElement(By.id("products"));
+WebElement option = driver.findElement(By.id("selenium-book"));
+
+actions.moveToElement(menu)
+       .click(option)
+       .perform();</code></pre>
+      <h3>Keyboard and Drag-and-Drop</h3>
+      <pre><code>actions.keyDown(Keys.CONTROL)
+       .sendKeys("a")
+       .keyUp(Keys.CONTROL)
+       .perform();
+
+actions.dragAndDrop(sourceElement, targetElement).perform();</code></pre>
+      <h3>File Upload</h3>
+      <p>For standard file inputs, send the file path to the input element. Do not use the OS file picker in automation if a file input is available.</p>
+      <pre><code>driver.findElement(By.id("resumeUpload"))
+      .sendKeys("C:\\\\test-data\\\\resume.pdf");</code></pre>
+      <h3>File Download</h3>
+      <p>Downloads need browser preferences and a known download folder. After clicking download, verify the file exists and has expected content or size.</p>
+      <h3>Cookies</h3>
+      <pre><code>Cookie session = new Cookie("sessionId", "abc123");
+driver.manage().addCookie(session);
+Set&lt;Cookie&gt; cookies = driver.manage().getCookies();</code></pre>
+      <h3>localStorage and sessionStorage</h3>
+      <pre><code>JavascriptExecutor js = (JavascriptExecutor) driver;
+js.executeScript("window.localStorage.setItem('theme', 'dark');");
+String theme = (String) js.executeScript("return window.localStorage.getItem('theme');");
+js.executeScript("window.sessionStorage.clear();");</code></pre>
+      <h3>JavaScriptExecutor Best Practices</h3>
+      <ul>
+        <li>Prefer real user actions first.</li>
+        <li>Use JavaScript for reading browser state, scrolling, or special cases.</li>
+        <li>Do not use JavaScript clicks to hide broken waits or bad locators.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using JavaScript clicks because the test is too impatient, instead of fixing the wait.</li>
+        <li>Testing file downloads without controlling the download folder.</li>
+        <li>Leaving cookies or storage behind so the next test starts in a polluted browser state.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Write one helper method for hover-and-click using <code>Actions</code>.</li>
+        <li><span class="box">[ ]</span>Design a download verification method that checks file name, size, and timeout.</li>
+        <li><span class="box">[ ]</span>Write a cleanup step that clears cookies, localStorage, and sessionStorage when needed.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can choose between WebElement methods, <code>Actions</code>, JavaScriptExecutor, and CDP.</li>
+        <li>You can automate upload/download cases without relying on manual OS dialogs.</li>
+        <li>You can explain when JavaScriptExecutor is useful and when it hides a bad test design.</li>
+      </ul>
+    </article>
+
+    <article id="shadow-dom-devtools">
+      <h2>29. Shadow DOM and DevTools/CDP Basics</h2>
+      <p><strong>School-kid explanation:</strong> Shadow DOM is like a small private room inside a web component. Selenium cannot always use normal locators to see inside unless you first open the shadow root.</p>
+      <div class="diagram">
+        <h3>Diagram: Shadow DOM Access Flow</h3>
+        <div class="flow">
+          <div class="node">Find Host Element</div><div class="arrow">-&gt;</div>
+          <div class="node">Get Shadow Root</div><div class="arrow">-&gt;</div>
+          <div class="node">Find Inner Element</div><div class="arrow">-&gt;</div>
+          <div class="node">Act or Assert</div>
+        </div>
+      </div>
+      <h3>Shadow DOM Example</h3>
+      <pre><code>WebElement host = driver.findElement(By.cssSelector("custom-login"));
+SearchContext shadowRoot = host.getShadowRoot();
+WebElement username = shadowRoot.findElement(By.cssSelector("#username"));
+username.sendKeys("admin");</code></pre>
+      <h3>DevTools and CDP</h3>
+      <p>Chrome DevTools Protocol, often called CDP, lets automation inspect browser-level information such as console logs, network traffic, and performance signals. Use it when normal WebDriver does not expose the evidence you need.</p>
+      <div class="diagram">
+        <h3>Diagram: DevTools/CDP Evidence Flow</h3>
+        <div class="flow">
+          <div class="node">Browser Event</div><div class="arrow">-&gt;</div>
+          <div class="node">DevTools/CDP</div><div class="arrow">-&gt;</div>
+          <div class="node">Console/Network Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Attach to Report</div>
+        </div>
+      </div>
+      <h3>CDP Console/Network Example</h3>
+      <pre><code>DevTools devTools = ((HasDevTools) driver).getDevTools();
+devTools.createSession();
+
+devTools.send(Log.enable());
+devTools.addListener(Log.entryAdded(), entry -&gt; {
+    System.out.println("Browser log: " + entry.getText());
+});</code></pre>
+      <h3>When CDP Helps</h3>
+      <ul>
+        <li>Collecting browser console errors.</li>
+        <li>Understanding failed network requests.</li>
+        <li>Blocking nonessential requests during special tests.</li>
+        <li>Collecting basic performance signals.</li>
+      </ul>
+      <h3>When CDP Is Overkill</h3>
+      <p>Do not use CDP when a simple Selenium assertion solves the problem. CDP can make tests browser-specific and harder to maintain.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Trying to locate inside Shadow DOM with normal CSS without first accessing the shadow root.</li>
+        <li>Making every test depend on Chrome-specific CDP features.</li>
+        <li>Collecting network logs but never attaching them to the report where a developer can use them.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Draw a web component with a host, shadow root, and inner input.</li>
+        <li><span class="box">[ ]</span>Write pseudocode for capturing browser console errors on failure.</li>
+        <li><span class="box">[ ]</span>List three cases where CDP evidence is worth the extra complexity.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain Shadow DOM without confusing it with an iframe.</li>
+        <li>You can access a shadow root and then find elements inside it.</li>
+        <li>You can describe CDP as evidence collection, not as a replacement for normal Selenium design.</li>
+      </ul>
+    </article>
+
+    <article id="api-assisted-ui-tests">
+      <h2>30. API-Assisted UI Testing</h2>
+      <p><strong>School-kid explanation:</strong> UI tests should not spend ten minutes clicking through setup if an API can prepare the data in one second. Use the browser to test user experience, and use APIs to prepare and clean data.</p>
+      <div class="diagram">
+        <h3>Diagram: API-Assisted UI Test Flow</h3>
+        <div class="flow">
+          <div class="node">REST Assured Setup</div><div class="arrow">-&gt;</div>
+          <div class="node">Open UI</div><div class="arrow">-&gt;</div>
+          <div class="node">Perform User Action</div><div class="arrow">-&gt;</div>
+          <div class="node">API Validate/Cleanup</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Evidence</div>
+        </div>
+      </div>
+      <h3>REST Assured Setup Example</h3>
+      <pre><code>Response response = given()
+    .baseUri(apiBaseUrl)
+    .contentType(ContentType.JSON)
+    .body("{ \"title\": \"Review report\", \"priority\": \"High\" }")
+when()
+    .post("/tasks")
+then()
+    .statusCode(201)
+    .extract().response();
+
+String taskId = response.jsonPath().getString("id");</code></pre>
+      <h3>Cleanup Example</h3>
+      <pre><code>given()
+    .baseUri(apiBaseUrl)
+when()
+    .delete("/tasks/" + taskId)
+then()
+    .statusCode(anyOf(is(200), is(204), is(404)));</code></pre>
+      <h3>Why Not Everything Should Be UI</h3>
+      <ul>
+        <li>UI setup is slower than API setup.</li>
+        <li>UI setup can fail for reasons unrelated to the test goal.</li>
+        <li>API validation can confirm backend state after UI action.</li>
+      </ul>
+      <h3>Mocking Awareness</h3>
+      <p>Tools like WireMock can simulate APIs. Use mocks for controlled edge cases, but do not replace all integration coverage with mocks.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Clicking through ten screens to create data when one API call can prepare the same state.</li>
+        <li>Cleaning up data only when tests pass, leaving failed-run data behind.</li>
+        <li>Using API shortcuts that create a state a real user could never reach.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design one UI test that creates a record by API, edits it in UI, and validates by API.</li>
+        <li><span class="box">[ ]</span>Write cleanup pseudocode that runs even when the UI test fails.</li>
+        <li><span class="box">[ ]</span>Mark which evidence belongs in the report: request, response, UI screenshot, or all three.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why API-assisted UI tests are faster and less brittle.</li>
+        <li>You can decide what should be tested through the browser and what should be setup or verified by API.</li>
+        <li>You can design cleanup so parallel runs do not poison each other.</li>
+      </ul>
+    </article>
+
+    <article id="test-data-architecture">
+      <h2>31. Test Data Architecture</h2>
+      <p><strong>School-kid explanation:</strong> Test data is the food your tests eat. Bad food makes tests sick. Good data is clear, unique, and cleaned up after use.</p>
+      <div class="diagram">
+        <h3>Diagram: Test Data Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Build Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Create in System</div><div class="arrow">-&gt;</div>
+          <div class="node">Use in Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Validate</div><div class="arrow">-&gt;</div>
+          <div class="node">Cleanup</div>
+        </div>
+      </div>
+      <h3>Test Data Builder and Factory</h3>
+      <pre><code>public class TaskDataBuilder {
+    private String title = "Task-" + System.currentTimeMillis();
+    private String priority = "Medium";
+
+    public static TaskDataBuilder aTask() {
+        return new TaskDataBuilder();
+    }
+
+    public TaskDataBuilder withPriority(String priority) {
+        this.priority = priority;
+        return this;
+    }
+
+    public TaskData build() {
+        return new TaskData(title, priority);
+    }
+}</code></pre>
+      <h3>Unique Test Data Generation</h3>
+      <pre><code>String uniqueEmail = "user_" + UUID.randomUUID() + "@example.com";</code></pre>
+      <h3>JSON and CSV Data</h3>
+      <p>JSON is useful for structured data. CSV is useful for simple rows. Validate files before tests use them. A bad data file should fail clearly with a TestDataException.</p>
+      <h3>Seeded vs Dynamic Data</h3>
+      <table>
+        <tr><th>Type</th><th>Meaning</th><th>Risk</th></tr>
+        <tr><td>Seeded</td><td>Pre-existing shared data.</td><td>Parallel tests can collide.</td></tr>
+        <tr><td>Dynamic</td><td>Created for each run/test.</td><td>Needs cleanup and API support.</td></tr>
+      </table>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Using the same username, order number, or customer record in every parallel test.</li>
+        <li>Putting test data creation logic inside page objects.</li>
+        <li>Reading a broken CSV or JSON file and failing later with a confusing UI error.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a builder for a user, task, or order object.</li>
+        <li><span class="box">[ ]</span>Decide which fields should be defaulted and which should be explicit.</li>
+        <li><span class="box">[ ]</span>Write a cleanup plan for dynamic records created during a failed test run.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain seeded data, dynamic data, builders, factories, and cleanup.</li>
+        <li>You can generate unique data that is safe for parallel execution.</li>
+        <li>You can separate test data architecture from UI page-object behavior.</li>
+      </ul>
+    </article>
+
+    <article id="logging-architecture">
+      <h2>32. Logging Architecture</h2>
+      <p><strong>School-kid explanation:</strong> Logs are a diary. The framework writes what it is doing so someone can understand the story later.</p>
+      <div class="diagram">
+        <h3>Diagram: Logging and Report Attachment Flow</h3>
+        <div class="flow">
+          <div class="node">Framework Action</div><div class="arrow">-&gt;</div>
+          <div class="node">SLF4J Logger</div><div class="arrow">-&gt;</div>
+          <div class="node">Log4j2 File</div><div class="arrow">-&gt;</div>
+          <div class="node">Attach on Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Report</div>
+        </div>
+      </div>
+      <h3>SLF4J / Log4j2 Example</h3>
+      <pre><code>private static final Logger log = LoggerFactory.getLogger(LoginPage.class);
+
+public HomePage loginAs(TestUser user) {
+    log.info("Logging in as role={}", user.role());
+    // never log passwords
+    return new HomePage(driver);
+}</code></pre>
+      <h3>Log Levels</h3>
+      <table>
+        <tr><th>Level</th><th>Use</th></tr>
+        <tr><td>INFO</td><td>Important framework actions.</td></tr>
+        <tr><td>WARN</td><td>Recoverable but suspicious behavior.</td></tr>
+        <tr><td>ERROR</td><td>Failure information.</td></tr>
+        <tr><td>DEBUG</td><td>Detailed troubleshooting, usually disabled in CI unless needed.</td></tr>
+      </table>
+      <h3>Secrets and Masking</h3>
+      <p>Never log passwords, tokens, cookies, or private user data. Mask sensitive values before writing logs or reports.</p>
+      <pre><code>String maskedToken = token.substring(0, 4) + "****";</code></pre>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Logging only "test failed" without page name, action, browser, or data context.</li>
+        <li>Logging secrets into CI artifacts where many people can download them.</li>
+        <li>Creating huge debug logs for every successful run, making useful evidence hard to find.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Design log folder names using suite, environment, browser, and timestamp.</li>
+        <li><span class="box">[ ]</span>Write three log messages: one INFO, one WARN, and one ERROR.</li>
+        <li><span class="box">[ ]</span>Define which logs should be attached to reports on failure.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain why SLF4J is an API and Log4j2 is an implementation choice.</li>
+        <li>You can choose useful log levels without making noisy reports.</li>
+        <li>You can mask sensitive values before they reach logs, reports, or CI artifacts.</li>
+      </ul>
+    </article>
+
+    <article id="cloud-browser-platforms">
+      <h2>33. Cloud Browser Platforms</h2>
+      <p><strong>School-kid explanation:</strong> Cloud browser platforms are rented browser labs. Instead of owning the machines, you ask a service such as BrowserStack, Sauce Labs, or LambdaTest to run browsers for you.</p>
+      <div class="diagram">
+        <h3>Diagram: Local vs Grid vs Cloud Execution Decision</h3>
+        <div class="flow">
+          <div class="node">Need Quick Debug?</div><div class="arrow">-&gt;</div>
+          <div class="node">Local</div><div class="arrow">|</div>
+          <div class="node">Need Internal Scale?</div><div class="arrow">-&gt;</div>
+          <div class="node">Grid</div><div class="arrow">|</div>
+          <div class="node">Need Many Platforms?</div><div class="arrow">-&gt;</div>
+          <div class="node">Cloud</div>
+        </div>
+      </div>
+      <h3>BrowserStack/Sauce-Style Capability Example</h3>
+      <pre><code>MutableCapabilities options = new MutableCapabilities();
+options.setCapability("browserName", "Chrome");
+options.setCapability("browserVersion", "latest");
+options.setCapability("platformName", "Windows 11");
+options.setCapability("buildName", "ui-smoke-qa");
+options.setCapability("sessionName", "validUserCanLogin");
+
+WebDriver driver = new RemoteWebDriver(new URL(cloudUrl), options);</code></pre>
+      <h3>Cloud Evidence</h3>
+      <p>Cloud platforms often provide video, screenshots, console logs, network logs, and session links. Store the session link in your report so failures are easy to inspect.</p>
+      <h3>Tradeoffs</h3>
+      <table>
+        <tr><th>Choice</th><th>Best For</th><th>Cost</th></tr>
+        <tr><td>Local</td><td>Fast debugging.</td><td>Limited coverage.</td></tr>
+        <tr><td>Selenium Grid</td><td>Internal scale and control.</td><td>Infrastructure maintenance.</td></tr>
+        <tr><td>Cloud</td><td>Many browsers/devices/platforms.</td><td>Subscription and network dependency.</td></tr>
+      </table>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Putting cloud credentials directly in code instead of environment variables or secret stores.</li>
+        <li>Running every tiny local debug test in the cloud and wasting paid minutes.</li>
+        <li>Ignoring cloud session videos and links in the framework report.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a decision table for local, Grid, and cloud execution.</li>
+        <li><span class="box">[ ]</span>Add <code>executionMode=cloud</code> to the earlier driver configuration design.</li>
+        <li><span class="box">[ ]</span>Define the cloud evidence that should appear in Extent or CI artifacts.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain when cloud platforms are better than an internal Selenium Grid.</li>
+        <li>You can design capabilities/options without hard-coding vendor details in tests.</li>
+        <li>You can include video/session links in the failure evidence strategy.</li>
+      </ul>
+    </article>
+
+    <article id="qe-governance">
+      <h2>34. QE Governance and Enterprise Execution</h2>
+      <p><strong>School-kid explanation:</strong> Governance means team rules that keep quality work healthy. Without rules, tests become messy, flaky, and ignored.</p>
+      <div class="diagram">
+        <h3>Diagram: Flaky Test Quarantine Flow</h3>
+        <div class="flow">
+          <div class="node">Flaky Failure Found</div><div class="arrow">-&gt;</div>
+          <div class="node">Tag as Quarantine</div><div class="arrow">-&gt;</div>
+          <div class="node">Create Owner Task</div><div class="arrow">-&gt;</div>
+          <div class="node">Fix or Delete</div><div class="arrow">-&gt;</div>
+          <div class="node">Return to Suite</div>
+        </div>
+      </div>
+      <h3>Tagging Strategy</h3>
+      <p>Tags/groups should help execution and reporting: smoke, regression, critical, api-assisted, quarantine, flaky-candidate.</p>
+      <h3>Ownership</h3>
+      <p>Every test should have an owner or owning team. Owner metadata can come from custom annotations such as <code>@Owner</code>.</p>
+      <h3>Code Review Checklist</h3>
+      <pre><code>Git/PR checklist:
+[ ] Test has clear name and owner.
+[ ] No raw locators in test methods.
+[ ] No Thread.sleep in committed code.
+[ ] Test data is isolated or cleaned up.
+[ ] Failure evidence is useful.
+[ ] Tags/groups are correct.
+[ ] No secrets in code, logs, or reports.</code></pre>
+      <div class="diagram">
+        <h3>Diagram: Pull Request Quality Gate Flow</h3>
+        <div class="flow">
+          <div class="node">Pull Request</div><div class="arrow">-&gt;</div>
+          <div class="node">Code Review</div><div class="arrow">-&gt;</div>
+          <div class="node">Static Checks</div><div class="arrow">-&gt;</div>
+          <div class="node">Smoke Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Merge Decision</div>
+        </div>
+      </div>
+      <h3>Maintenance Lifecycle</h3>
+      <ul>
+        <li>Review flaky tests weekly.</li>
+        <li>Delete tests that no longer protect value.</li>
+        <li>Refactor duplicated workflows.</li>
+        <li>Keep README and architecture diagrams current.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Allowing quarantine to become a permanent hiding place for broken tests.</li>
+        <li>Creating many tags that no one understands or uses consistently.</li>
+        <li>Merging automation code without reviewing data cleanup, waits, evidence, or maintainability.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create a tagging policy for smoke, regression, critical, quarantine, and api-assisted tests.</li>
+        <li><span class="box">[ ]</span>Write a pull request template for automation changes.</li>
+        <li><span class="box">[ ]</span>Define when a flaky test must be fixed, quarantined, or deleted.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain how governance prevents automation from becoming ignored noise.</li>
+        <li>You can define owner, tag, review, and quality gate standards for a team.</li>
+        <li>You can make a quarantine policy that forces repair instead of hiding risk.</li>
+      </ul>
+    </article>
+
+    <article id="non-functional-awareness">
+      <h2>35. Non-Functional Testing Awareness</h2>
+      <p><strong>School-kid explanation:</strong> Functional tests ask, "Does it work?" Non-functional tests ask, "Is it usable, fast, secure, accessible, and visually correct enough?" Selenium can help observe some of this, but specialized tools are often better.</p>
+      <div class="diagram">
+        <h3>Diagram: Non-Functional Testing Map</h3>
+        <div class="flow">
+          <div class="node">Accessibility</div><div class="arrow">|</div>
+          <div class="node">Visual Testing</div><div class="arrow">|</div>
+          <div class="node">Performance Smoke</div><div class="arrow">|</div>
+          <div class="node">Security Testing</div><div class="arrow">|</div>
+          <div class="node">Selenium Awareness</div>
+        </div>
+      </div>
+      <h3>Accessibility Testing Basics</h3>
+      <p>Accessibility checks whether people with disabilities can use the application. Selenium can navigate pages, but tools such as axe-style scanners are better for rules like missing labels and contrast issues.</p>
+      <h3>Visual Testing Basics</h3>
+      <p>Visual testing compares screenshots to detect layout changes. Selenium can take screenshots, but visual comparison tools are better for managing baselines and tolerances.</p>
+      <h3>Performance Smoke Checks</h3>
+      <p>A performance smoke check is not a full load test. It can detect obvious slowness, large page load delays, or broken performance budgets after deployment.</p>
+      <h3>Security Testing Awareness</h3>
+      <p>Selenium can check that sensitive UI data is not visible to unauthorized users, but security testing needs specialized tools and expert review for deeper risks.</p>
+      <h3>Architect Rule</h3>
+      <p>Do not force Selenium to solve every quality problem. Use Selenium for user journeys, and connect specialized tools for accessibility, visual testing, performance, and security when needed.</p>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Calling Selenium a complete quality strategy when it mainly checks browser user journeys.</li>
+        <li>Trying to build a full load-testing system with browser UI tests.</li>
+        <li>Ignoring accessibility or security until production users report pain.</li>
+      </ul>
+      <h3>Mini-Lab</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Pick one page and list one functional, accessibility, visual, performance, and security risk.</li>
+        <li><span class="box">[ ]</span>Decide which risks Selenium can reasonably check and which need another tool.</li>
+        <li><span class="box">[ ]</span>Write an architect note explaining the test pyramid plus non-functional coverage.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>You can explain accessibility, visual testing, performance smoke checks, and security awareness at a basic level.</li>
+        <li>You can identify where Selenium helps and where specialized tools are better.</li>
+        <li>You can propose a balanced quality strategy instead of overloading UI automation.</li>
+      </ul>
+    </article>
+
+    <article id="java">
+      <h2>Appendix A. Quick Core Java Reference</h2>
+      <p>Java is the language that holds the automation framework together. Selenium clicks the browser, but Java organizes the test data, browser factory, page objects, reports, and reusable decisions.</p>
+      <h3>Beginner Explanation</h3>
+      <p>Think of Java classes like labeled boxes. A <strong>TestUser</strong> box stores user information. A <strong>BrowserFactory</strong> box knows how to open a browser. A <strong>LoginPage</strong> box knows how to interact with the login screen. Good automation is made from small boxes with clear jobs.</p>
+      <div class="diagram">
+        <h3>Diagram: Core Java Package and Layer Structure</h3>
+        <div class="stack">
+          <div class="layer">tests: TestNG test classes</div>
+          <div class="layer">workflows: business flows such as login and create task</div>
+          <div class="layer">pages: page objects and page components</div>
+          <div class="layer">core: driver factory, config, waits, reporting hooks</div>
+          <div class="layer">model: TestUser, TaskData, Environment, TestResult</div>
+          <div class="layer">utils: file readers, JSON/CSV helpers, date helpers</div>
+        </div>
+      </div>
+      <h3>Essential Java Topics</h3>
+      <table>
+        <tr><th>Topic</th><th>QE Use</th><th>Architect Standard</th></tr>
+        <tr><td>Class</td><td>Represent pages, data, services, helpers.</td><td>One clear responsibility per class.</td></tr>
+        <tr><td>Interface</td><td>Hide implementation behind a contract.</td><td>Use for replaceable behavior, not everywhere.</td></tr>
+        <tr><td>Collections</td><td>Store test data, test results, locators, configs.</td><td>Choose List for order, Set for uniqueness, Map for lookup.</td></tr>
+        <tr><td>Exception</td><td>Explain automation failures.</td><td>Throw meaningful failures with context.</td></tr>
+        <tr><td>Generics</td><td>Create reusable typed helpers.</td><td>Use when it improves safety and readability.</td></tr>
+        <tr><td>Streams</td><td>Filter and transform data.</td><td>Use for simple transformations; avoid clever unreadable chains.</td></tr>
+      </table>
+      <h3>Example: Test Data Model</h3>
+      <pre><code>public class TestUser {
+    private final String username;
+    private final String password;
+    private final String role;
+
+    public TestUser(String username, String password, String role) {
+        this.username = username;
+        this.password = password;
+        this.role = role;
+    }
+
+    public String username() { return username; }
+    public String password() { return password; }
+    public String role() { return role; }
+}</code></pre>
+      <p><strong>Why this matters:</strong> immutable test data is safer for parallel execution. If one test changes shared data, another test can fail for no clear reason.</p>
+      <h3>Exercise: Java Test Data Toolkit</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create models for TestUser, TaskData, EnvironmentConfig, and TestResult.</li>
+        <li><span class="box">[ ]</span>Create a factory that produces valid and invalid users.</li>
+        <li><span class="box">[ ]</span>Add validation that rejects empty username, weak password, and missing role.</li>
+        <li><span class="box">[ ]</span>Add unit tests for the validation rules.</li>
+      </ul>
+      <h3>Common Mistakes</h3>
+      <ul>
+        <li>Putting everything into one giant BaseTest class.</li>
+        <li>Using public mutable fields for test data.</li>
+        <li>Hiding errors with generic messages like "failed".</li>
+        <li>Creating abstractions before there are two real use cases.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>Each Java class has one clear reason to change.</li>
+        <li>Utility code has unit tests without opening a browser.</li>
+        <li>Package names reveal purpose: model, core, pages, workflows, tests, reporting.</li>
+      </ul>
+      <h3>Self Review</h3>
+      <p>Can you explain why a TestUser model belongs outside a page object? Can you explain why static global state is dangerous in parallel tests?</p>
+    </article>
+
+    <article id="selenium">
+      <h2>Appendix B. Quick Selenium WebDriver Reference</h2>
+      <p>Selenium WebDriver controls a browser through a driver. Your test asks Selenium to click, type, navigate, and read the page. The browser does the real work, so timing and synchronization matter.</p>
+      <div class="diagram">
+        <h3>Diagram: Selenium WebDriver Architecture</h3>
+        <div class="flow">
+          <div class="node">Test Code</div><div class="arrow">-&gt;</div>
+          <div class="node">Selenium API</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Browser</div><div class="arrow">-&gt;</div>
+          <div class="node">Web App</div>
+        </div>
+      </div>
+      <h3>Selenium 3 to Selenium 4</h3>
+      <div class="diagram">
+        <h3>Diagram: Selenium 3 vs Selenium 4 Comparison</h3>
+        <table>
+          <tr><th>Area</th><th>Selenium 3 Habit</th><th>Selenium 4 Direction</th></tr>
+          <tr><td>Driver setup</td><td>Manual driver binaries common.</td><td>Selenium Manager can help resolve drivers.</td></tr>
+          <tr><td>Grid</td><td>Older hub/node setup.</td><td>Improved Grid architecture and observability.</td></tr>
+          <tr><td>Locators</td><td>Many teams overused brittle XPath.</td><td>Prefer stable attributes and readable locator strategy.</td></tr>
+          <tr><td>Browser features</td><td>Limited modern browser integration.</td><td>Better browser-level capabilities and relative locators.</td></tr>
+        </table>
+      </div>
+      <h3>Locator Strategy</h3>
+      <p>A locator is an address for an element. A good locator stays stable when layout changes. A bad locator breaks when someone moves a button by one row.</p>
+      <table>
+        <tr><th>Prefer</th><th>Use Carefully</th><th>Avoid When Possible</th></tr>
+        <tr><td>data-testid, id, name, stable CSS</td><td>Text, role-like structure, short XPath</td><td>Long absolute XPath, index-based selectors</td></tr>
+      </table>
+      <h3>Driver Factory Lifecycle</h3>
+      <div class="diagram">
+        <h3>Diagram: Driver Factory Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Read Config</div><div class="arrow">-&gt;</div>
+          <div class="node">Choose Browser</div><div class="arrow">-&gt;</div>
+          <div class="node">Create Driver</div><div class="arrow">-&gt;</div>
+          <div class="node">Set Timeouts</div><div class="arrow">-&gt;</div>
+          <div class="node">Run Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Quit Driver</div>
+        </div>
+      </div>
+      <h3>Exercise: First Reliable Selenium Flow</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Open a public practice site. Internet required.</li>
+        <li><span class="box">[ ]</span>Automate login or form submission.</li>
+        <li><span class="box">[ ]</span>Use stable locators and one explicit wait.</li>
+        <li><span class="box">[ ]</span>Take a screenshot when the test fails.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>Browser closes even when a test fails.</li>
+        <li>No hard-coded Thread.sleep is used.</li>
+        <li>Failure message tells what page, action, and condition failed.</li>
+      </ul>
+    </article>
+
+    <article id="poms">
+      <h2>Appendix C. Quick Page Objects and Waits Reference</h2>
+      <p>A page object hides page details from tests. Tests should read like user goals, not like HTML instructions. The test says "login as admin"; the page object knows which fields and buttons are involved.</p>
+      <div class="diagram">
+        <h3>Diagram: Page Object Model Flow</h3>
+        <div class="flow">
+          <div class="node">Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflow</div><div class="arrow">-&gt;</div>
+          <div class="node">Page Object</div><div class="arrow">-&gt;</div>
+          <div class="node">Web Elements</div><div class="arrow">-&gt;</div>
+          <div class="node">Assertions</div>
+        </div>
+      </div>
+      <h3>Good Page Object Rules</h3>
+      <ul>
+        <li>Expose actions and observations, not raw WebElement fields.</li>
+        <li>Keep locators private inside the page object or component.</li>
+        <li>Return the next page object after navigation.</li>
+        <li>Do not put test assertions everywhere; keep business assertions readable.</li>
+      </ul>
+      <h3>Explicit Wait Decision Flow</h3>
+      <div class="diagram">
+        <h3>Diagram: Explicit Wait Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Need Element?</div><div class="arrow">-&gt;</div>
+          <div class="node">Choose Condition</div><div class="arrow">-&gt;</div>
+          <div class="node">Wait Until True</div><div class="arrow">-&gt;</div>
+          <div class="node">Act or Assert</div><div class="arrow">-&gt;</div>
+          <div class="node">Fail With Context</div>
+        </div>
+      </div>
+      <h3>Example: Page Method</h3>
+      <pre><code>public HomePage loginAs(TestUser user) {
+    wait.until(visibilityOf(usernameInput)).sendKeys(user.username());
+    passwordInput.sendKeys(user.password());
+    loginButton.click();
+    wait.until(urlContains("/home"));
+    return new HomePage(driver);
+}</code></pre>
+      <h3>Exercise: Refactor a Script</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Start with one long Selenium script.</li>
+        <li><span class="box">[ ]</span>Move locators and actions into page objects.</li>
+        <li><span class="box">[ ]</span>Create a workflow for login and task creation.</li>
+        <li><span class="box">[ ]</span>Replace every hard sleep with explicit waits.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>Tests read like business scenarios.</li>
+        <li>Changing a locator requires editing one page object, not many tests.</li>
+        <li>Wait failures include the condition and page/action context.</li>
+      </ul>
+    </article>
+
+    <article id="testng">
+      <h2>Appendix D. Quick TestNG and Selenium Reporting Recap</h2>
+      <p>TestNG is the execution engine. Reporting is the evidence system. Together they answer: what ran, where it ran, why it failed, and what proof we have.</p>
+      <h3>TestNG Execution Lifecycle</h3>
+      <div class="diagram">
+        <h3>Diagram: TestNG Execution Lifecycle</h3>
+        <div class="flow">
+          <div class="node">Suite XML</div><div class="arrow">-&gt;</div>
+          <div class="node">@BeforeSuite</div><div class="arrow">-&gt;</div>
+          <div class="node">@BeforeClass</div><div class="arrow">-&gt;</div>
+          <div class="node">@BeforeMethod</div><div class="arrow">-&gt;</div>
+          <div class="node">@Test</div><div class="arrow">-&gt;</div>
+          <div class="node">@AfterMethod</div><div class="arrow">-&gt;</div>
+          <div class="node">Report</div>
+        </div>
+      </div>
+      <h3>Core TestNG Topics</h3>
+      <table>
+        <tr><th>Feature</th><th>Use</th><th>Rule</th></tr>
+        <tr><td>Annotations</td><td>Control setup, test, and teardown.</td><td>Keep setup small and deterministic.</td></tr>
+        <tr><td>XML suites</td><td>Define groups, browsers, environments.</td><td>Make suite purpose obvious by name.</td></tr>
+        <tr><td>Groups</td><td>Smoke, regression, critical, flaky-quarantine.</td><td>Do not overuse groups until they lose meaning.</td></tr>
+        <tr><td>Parameters</td><td>Browser, environment, base URL.</td><td>Validate missing parameters early.</td></tr>
+        <tr><td>Data providers</td><td>Run same test with many data sets.</td><td>Report which data row failed.</td></tr>
+        <tr><td>Listeners</td><td>Attach evidence and react to results.</td><td>Do not hide failures in listener code.</td></tr>
+        <tr><td>Retry analyzers</td><td>Rerun limited transient failures.</td><td>Retries must be visible and limited.</td></tr>
+      </table>
+      <h3>TestNG Listener and Reporting Pipeline</h3>
+      <div class="diagram">
+        <h3>Diagram: TestNG Listener and Reporting Pipeline</h3>
+        <div class="flow">
+          <div class="node">Test Result</div><div class="arrow">-&gt;</div>
+          <div class="node">Listener</div><div class="arrow">-&gt;</div>
+          <div class="node">Collect Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Attach to Report</div><div class="arrow">-&gt;</div>
+          <div class="node">Publish</div>
+        </div>
+      </div>
+      <h3>Screenshot, Log, and Evidence Capture Flow</h3>
+      <div class="diagram">
+        <h3>Diagram: Screenshot/Log/Evidence Capture Flow</h3>
+        <div class="flow">
+          <div class="node">Failure</div><div class="arrow">-&gt;</div>
+          <div class="node">Screenshot</div><div class="arrow">+</div>
+          <div class="node">URL</div><div class="arrow">+</div>
+          <div class="node">Browser Logs</div><div class="arrow">+</div>
+          <div class="node">Test Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Entry</div>
+        </div>
+      </div>
+      <h3>Parallel Execution and Thread-Safe Driver Handling</h3>
+      <div class="diagram">
+        <h3>Diagram: Parallel Execution</h3>
+        <div class="split">
+          <div class="card">Thread 1<br>Driver A<br>Test Data A</div>
+          <div class="card">Thread 2<br>Driver B<br>Test Data B</div>
+        </div>
+        <p class="small">Rule: never share one WebDriver instance across parallel tests. Each test thread needs its own browser state and data.</p>
+      </div>
+      <h3>Exercise: Reporting Standard</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Create TestNG XML files for smoke and regression.</li>
+        <li><span class="box">[ ]</span>Add groups for smoke, regression, and critical.</li>
+        <li><span class="box">[ ]</span>Add a listener that captures screenshot, URL, browser, and test data on failure.</li>
+        <li><span class="box">[ ]</span>Add a retry analyzer with maximum one retry and visible retry status.</li>
+      </ul>
+      <h3>Acceptance Criteria</h3>
+      <ul>
+        <li>A failed test gives enough evidence to start debugging without rerunning immediately.</li>
+        <li>Report names, suite names, browser names, and environments are clear.</li>
+        <li>Parallel execution does not mix screenshots or driver sessions.</li>
+      </ul>
+    </article>
+
+    <article id="deep-java">
+      <h2>Appendix E. Earlier Concept Notes</h2>
+      <p>This chapter slows everything down. Imagine you are explaining automation to a smart school student who has written simple programs but has not yet built a real framework. The goal is not to memorize words. The goal is to understand what each piece is for.</p>
+
+      <h3>Lesson 1: What Is a Program?</h3>
+      <p>A program is a set of instructions for a computer. If you say, "open the browser, type username, type password, click login, check dashboard," that is already a program idea. Java lets us write those instructions in a strict language the computer understands.</p>
+      <p>In test automation, our program is not the product. Our program checks another product. That makes automation special. It must be careful, because a failed test can mean many things:</p>
+      <ul>
+        <li>The application has a real bug.</li>
+        <li>The test data is wrong.</li>
+        <li>The test environment is down.</li>
+        <li>The automation clicked too early.</li>
+        <li>The locator is broken because the page changed.</li>
+      </ul>
+      <p>A beginner writes a script that clicks buttons. An architect builds a system that helps the team understand which of the above happened.</p>
+
+      <h3>Lesson 2: Variables Are Named Boxes</h3>
+      <p>A variable is a named box that stores a value. If you write <code>String username = "admin";</code>, Java creates a box named <code>username</code> and stores the text <code>admin</code> inside it.</p>
+      <pre><code>String username = "admin";
+String password = "Secret123!";
+int retryCount = 1;
+boolean isSmokeTest = true;</code></pre>
+      <p>In QE automation, good variable names are important. A name like <code>x</code> tells almost nothing. A name like <code>adminUser</code>, <code>baseUrl</code>, or <code>loginButton</code> explains the intent.</p>
+      <h4>Architect Thinking</h4>
+      <p>Names are part of architecture. When hundreds of tests fail, clear names help people debug quickly. Bad names make the framework feel like a locked room with no lights.</p>
+
+      <h3>Lesson 3: Methods Are Reusable Instructions</h3>
+      <p>A method is a named group of instructions. If you make a sandwich every day, you do not want to explain every tiny action each time. You say "make sandwich." A method is the same idea.</p>
+      <pre><code>public void login(String username, String password) {
+    usernameInput.sendKeys(username);
+    passwordInput.sendKeys(password);
+    loginButton.click();
+}</code></pre>
+      <p>This method hides the steps for login. A test can now say <code>login("admin", "Secret123!")</code>. That is easier to read than repeating every click in every test.</p>
+      <h4>Common Mistake</h4>
+      <p>Do not create a method that does too many unrelated things. A method named <code>loginAndCreateTaskAndLogout</code> may be useful as a workflow, but it should not live inside a page object if it touches many pages.</p>
+
+      <h3>Lesson 4: Classes Are Blueprints</h3>
+      <p>A class is a blueprint for creating objects. A house blueprint is not a house. It describes how to build a house. A Java class describes what data and behavior an object has.</p>
+      <pre><code>public class TestUser {
+    private final String username;
+    private final String password;
+
+    public TestUser(String username, String password) {
+        this.username = username;
+        this.password = password;
+    }
+}</code></pre>
+      <p>In automation, classes help us separate responsibilities:</p>
+      <ul>
+        <li><strong>TestUser</strong> stores user data.</li>
+        <li><strong>LoginPage</strong> knows the login page.</li>
+        <li><strong>DriverFactory</strong> creates browsers.</li>
+        <li><strong>ReportListener</strong> collects failure evidence.</li>
+      </ul>
+      <h4>School-Kid Rule</h4>
+      <p>If you cannot explain the class in one simple sentence, the class is probably doing too much.</p>
+
+      <h3>Lesson 5: Objects Are Real Things Created from Classes</h3>
+      <p>If <code>TestUser</code> is a blueprint, then <code>new TestUser("admin", "Secret123!")</code> is one real user object. You can create many users from the same class.</p>
+      <pre><code>TestUser admin = new TestUser("admin", "Secret123!");
+TestUser viewer = new TestUser("viewer", "Secret123!");</code></pre>
+      <p>Automation uses objects to avoid messy loose data. Instead of passing username, password, role, email, and status separately, you pass one <code>TestUser</code>.</p>
+
+      <h3>Lesson 6: Encapsulation Means Protecting the Inside</h3>
+      <p>Encapsulation means an object controls its own data. Think of a TV remote. You press buttons, but you do not touch wires inside the remote. A class should also expose useful buttons and hide messy internals.</p>
+      <p>In Selenium, a page object should hide locators. The test should not know whether the login button is found by id, CSS, or XPath.</p>
+      <pre><code>public class LoginPage {
+    private final WebDriver driver;
+    private final By username = By.id("username");
+    private final By password = By.id("password");
+    private final By submit = By.cssSelector("button[type='submit']");
+
+    public HomePage loginAs(TestUser user) {
+        driver.findElement(username).sendKeys(user.username());
+        driver.findElement(password).sendKeys(user.password());
+        driver.findElement(submit).click();
+        return new HomePage(driver);
+    }
+}</code></pre>
+      <h4>Why This Matters</h4>
+      <p>If the button locator changes, you edit <code>LoginPage</code>. You do not edit 50 tests. That is maintainability.</p>
+
+      <h3>Lesson 7: Interfaces Are Promises</h3>
+      <p>An interface is a promise. It says, "Any class that implements me must provide these actions." For example, a report attachment can be a screenshot, log file, or API response. They are different, but all can be attached to a report.</p>
+      <pre><code>public interface ReportAttachment {
+    String name();
+    byte[] content();
+}</code></pre>
+      <p>Interfaces are powerful, but beginners often overuse them. Do not create an interface for every class. Use one when you expect multiple implementations or when you want to separate a high-level rule from a low-level detail.</p>
+
+      <h3>Lesson 8: Collections Store Many Things</h3>
+      <p>A collection is like a school bag. It can hold many items. Java has different bags for different jobs.</p>
+      <table>
+        <tr><th>Collection</th><th>Simple Meaning</th><th>QE Example</th></tr>
+        <tr><td>List</td><td>Ordered items.</td><td>Steps in a workflow.</td></tr>
+        <tr><td>Set</td><td>Unique items.</td><td>Unique failed test names.</td></tr>
+        <tr><td>Map</td><td>Key-value lookup.</td><td>Environment name to base URL.</td></tr>
+      </table>
+      <pre><code>Map&lt;String, String&gt; environments = new HashMap&lt;&gt;();
+environments.put("qa", "https://qa.example.com");
+environments.put("staging", "https://staging.example.com");</code></pre>
+      <h4>Architect Rule</h4>
+      <p>Choose the collection that explains the intent. If order matters, use a List. If uniqueness matters, use a Set. If lookup matters, use a Map.</p>
+
+      <h3>Lesson 9: Exceptions Are Alarm Bells</h3>
+      <p>An exception is Java saying, "Something unexpected happened." In automation, exceptions are common: element not found, timeout, invalid config, missing test data.</p>
+      <p>A poor framework hides exceptions. A good framework adds context.</p>
+      <pre><code>throw new RuntimeException(
+    "Login failed for role=" + user.role() + " on environment=" + environmentName
+);</code></pre>
+      <p>Good failure messages save hours. A message like "element not found" is weak. A message like "Login button was not clickable on LoginPage after 10 seconds" is useful.</p>
+
+      <h3>Lesson 10: What Selenium Actually Does</h3>
+      <p>Selenium does not magically understand your application. It only follows browser instructions. Your code says, "find this element." Selenium asks the browser driver. The driver asks the browser. The browser checks the page.</p>
+      <p>This chain takes time. That is why waits exist. If your test clicks before the page is ready, the test may fail even when the app is fine.</p>
+      <div class="diagram">
+        <h3>Detailed Diagram: Why Timing Fails</h3>
+        <div class="flow">
+          <div class="node">Test says click</div><div class="arrow">-&gt;</div>
+          <div class="node">Page still loading</div><div class="arrow">-&gt;</div>
+          <div class="node">Element not ready</div><div class="arrow">-&gt;</div>
+          <div class="node">Test fails</div>
+        </div>
+      </div>
+      <p>The solution is not sleeping blindly. The solution is waiting for a meaningful condition: visible, clickable, URL changed, text appeared, or loading spinner disappeared.</p>
+
+      <h3>Lesson 11: Locators Are Addresses</h3>
+      <p>If you want to visit a friend, you need an address. If Selenium wants to find a button, it needs a locator. A locator should be stable, readable, and owned by the right page object.</p>
+      <table>
+        <tr><th>Locator Type</th><th>Example</th><th>When to Use</th></tr>
+        <tr><td>id</td><td>By.id("username")</td><td>Best when stable and unique.</td></tr>
+        <tr><td>cssSelector</td><td>By.cssSelector("[data-testid='login']")</td><td>Great for stable attributes.</td></tr>
+        <tr><td>name</td><td>By.name("password")</td><td>Good for form fields.</td></tr>
+        <tr><td>XPath</td><td>By.xpath("//button[text()='Login']")</td><td>Useful, but keep it short and readable.</td></tr>
+      </table>
+      <h4>Bad Locator Smell</h4>
+      <pre><code>//html/body/div[2]/div[3]/div[1]/form/div[4]/button[1]</code></pre>
+      <p>This is fragile because it depends on exact page structure. If one extra div is added, the locator can break.</p>
+
+      <h3>Lesson 12: Waits Are Traffic Signals</h3>
+      <p>A traffic signal tells cars when it is safe to move. A wait tells Selenium when it is safe to act. Without waits, tests rush into traffic.</p>
+      <table>
+        <tr><th>Wait Type</th><th>Meaning</th><th>Advice</th></tr>
+        <tr><td>Hard sleep</td><td>Wait fixed time.</td><td>Avoid. It is slow and unreliable.</td></tr>
+        <tr><td>Implicit wait</td><td>Global element search wait.</td><td>Use carefully; can hide timing problems.</td></tr>
+        <tr><td>Explicit wait</td><td>Wait for a specific condition.</td><td>Preferred for important actions.</td></tr>
+      </table>
+      <pre><code>WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+WebElement login = wait.until(ExpectedConditions.elementToBeClickable(loginButton));
+login.click();</code></pre>
+
+      <h3>Lesson 13: Page Object vs Workflow</h3>
+      <p>A page object knows one page. A workflow knows a business journey that may cross pages. Do not make one page object responsible for the whole application.</p>
+      <table>
+        <tr><th>Code Area</th><th>Should Know</th><th>Should Not Know</th></tr>
+        <tr><td>LoginPage</td><td>Username field, password field, login button.</td><td>How to create a task after login.</td></tr>
+        <tr><td>TaskPage</td><td>Task form and task list.</td><td>How browser drivers are created.</td></tr>
+        <tr><td>LoginWorkflow</td><td>How to complete login journey.</td><td>How reports attach screenshots.</td></tr>
+      </table>
+
+      <h3>Lesson 14: TestNG Is the School Timetable</h3>
+      <p>Think of TestNG like a school timetable. It decides what class happens first, what group it belongs to, and what happens before and after. Annotations are labels that tell TestNG when to run methods.</p>
+      <table>
+        <tr><th>Annotation</th><th>Simple Meaning</th><th>QE Use</th></tr>
+        <tr><td>@BeforeSuite</td><td>Before all tests.</td><td>Load suite-level config.</td></tr>
+        <tr><td>@BeforeMethod</td><td>Before each test.</td><td>Create driver and test data.</td></tr>
+        <tr><td>@Test</td><td>This is a test.</td><td>Run scenario and assertions.</td></tr>
+        <tr><td>@AfterMethod</td><td>After each test.</td><td>Capture evidence and quit driver.</td></tr>
+      </table>
+      <p>Do not put too much logic in setup. If setup becomes mysterious, failures become hard to understand.</p>
+
+      <h3>Lesson 15: Reporting Is Storytelling With Evidence</h3>
+      <p>A report should tell a useful story: what was tested, where it was tested, what data was used, what failed, and what evidence proves it.</p>
+      <p>A weak report says: <strong>LoginTest failed.</strong></p>
+      <p>A strong report says: <strong>LoginTest failed in QA on Chrome. User role=admin. Login button was not clickable after 10 seconds. Screenshot attached. Current URL attached. Browser console had two JavaScript errors.</strong></p>
+      <h4>Minimum Evidence Standard</h4>
+      <ul>
+        <li>Test name and suite name.</li>
+        <li>Environment and browser.</li>
+        <li>Failure reason and stack trace.</li>
+        <li>Screenshot on UI failure.</li>
+        <li>Current URL.</li>
+        <li>Test data summary without secrets.</li>
+        <li>Retry information if retry was used.</li>
+      </ul>
+
+      <h3>Lesson 16: Parallel Execution Is Many Students Taking the Exam</h3>
+      <p>If many students share one pencil, chaos happens. If many tests share one browser driver, chaos also happens. Parallel tests need isolated drivers and isolated data.</p>
+      <p>Architect rule: each test thread owns its browser. Never store a single shared WebDriver in a global static variable for parallel tests.</p>
+
+      <h3>Chapter Accomplishment Tracker</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>I can explain variables, methods, classes, objects, and interfaces using simple examples.</li>
+        <li><span class="box">[ ]</span>I can explain why locators belong inside page objects.</li>
+        <li><span class="box">[ ]</span>I can explain why explicit waits are better than hard sleeps.</li>
+        <li><span class="box">[ ]</span>I can explain TestNG annotations and XML suites.</li>
+        <li><span class="box">[ ]</span>I can design a failure report that helps debugging.</li>
+      </ul>
+      <div class="score">
+        <div><strong>Beginner</strong><br>I understand the words and can run tiny examples.</div>
+        <div><strong>Practitioner</strong><br>I can build page objects, waits, TestNG suites, and useful reports.</div>
+        <div><strong>Architect Ready</strong><br>I can explain why each framework layer exists and review another team's design.</div>
+      </div>
+    </article>
+
+    <article id="architecture">
+      <h2>36. Framework Architecture Blueprints</h2>
+      <p>Architecture is the shape of decisions. A good automation architecture separates what changes often from what should stay stable.</p>
+      <div class="diagram">
+        <h3>Diagram: Java Selenium Framework Architecture</h3>
+        <div class="stack">
+          <div class="layer">TestNG tests: scenario intent and assertions</div>
+          <div class="layer">Workflows: login, create task, approve request</div>
+          <div class="layer">Pages/components: screen behavior and locators</div>
+          <div class="layer">Core Selenium: driver factory, waits, browser actions</div>
+          <div class="layer">Reporting: listeners, evidence, screenshots, logs</div>
+          <div class="layer">Data/config: test data, environment, credentials source</div>
+        </div>
+      </div>
+      <h3>Test Data Flow</h3>
+      <div class="diagram">
+        <h3>Diagram: Test Data Flow</h3>
+        <div class="flow">
+          <div class="node">Data Source</div><div class="arrow">-&gt;</div>
+          <div class="node">Data Builder</div><div class="arrow">-&gt;</div>
+          <div class="node">Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Application</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Evidence</div>
+        </div>
+      </div>
+      <h3>CI Execution Pipeline</h3>
+      <div class="diagram">
+        <h3>Diagram: CI Execution Pipeline</h3>
+        <div class="flow">
+          <div class="node">Commit</div><div class="arrow">-&gt;</div>
+          <div class="node">Build</div><div class="arrow">-&gt;</div>
+          <div class="node">Unit Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Smoke UI</div><div class="arrow">-&gt;</div>
+          <div class="node">Publish Report</div><div class="arrow">-&gt;</div>
+          <div class="node">Quality Gate</div>
+        </div>
+      </div>
+      <h3>Architecture Checklist</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>Driver creation is isolated in one layer.</li>
+        <li><span class="box">[ ]</span>Page objects do not create test data or drivers.</li>
+        <li><span class="box">[ ]</span>Tests do not contain raw locator strings.</li>
+        <li><span class="box">[ ]</span>Reports are generated through listeners or reporting utilities.</li>
+        <li><span class="box">[ ]</span>Framework has clear package boundaries and a README diagram.</li>
+      </ul>
+    </article>
+
+    <article id="principles">
+      <h2>37. QE Architect Thinking</h2>
+      <h3>SOLID in Automation</h3>
+      <table>
+        <tr><th>Principle</th><th>Simple Meaning</th><th>Automation Example</th></tr>
+        <tr><td>Single Responsibility</td><td>One reason to change.</td><td>DriverFactory creates drivers; it does not assert login.</td></tr>
+        <tr><td>Open/Closed</td><td>Add behavior without breaking old code.</td><td>Add Chrome/Firefox support through config, not duplicated tests.</td></tr>
+        <tr><td>Liskov</td><td>Subtypes must behave safely.</td><td>Any BrowserDriverProvider must return a usable driver.</td></tr>
+        <tr><td>Interface Segregation</td><td>Small focused contracts.</td><td>ReportingAttachment is separate from TestDataProvider.</td></tr>
+        <tr><td>Dependency Inversion</td><td>High-level code depends on contracts.</td><td>Tests depend on workflows, not Selenium internals.</td></tr>
+      </table>
+      <div class="diagram">
+        <h3>Diagram: Test Pyramid</h3>
+        <div class="stack">
+          <div class="layer">Few: End-to-end UI tests</div>
+          <div class="layer">Some: API and integration tests</div>
+          <div class="layer">Many: Unit tests for utilities and rules</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Clean/Hexagonal Architecture for Test Frameworks</h3>
+        <div class="flow">
+          <div class="node">Tests</div><div class="arrow">-&gt;</div>
+          <div class="node">Use Cases</div><div class="arrow">-&gt;</div>
+          <div class="node">Core Rules</div><div class="arrow">&lt;-</div>
+          <div class="node">Adapters</div><div class="arrow">&lt;-</div>
+          <div class="node">Selenium/Files/Reports</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Reporting and Evidence Strategy</h3>
+        <div class="flow">
+          <div class="node">Result</div><div class="arrow">-&gt;</div>
+          <div class="node">Evidence</div><div class="arrow">-&gt;</div>
+          <div class="node">Diagnosis</div><div class="arrow">-&gt;</div>
+          <div class="node">Decision</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: Test Data Strategy</h3>
+        <div class="flow">
+          <div class="node">Data Builder</div><div class="arrow">-&gt;</div>
+          <div class="node">Unique Test Data</div><div class="arrow">-&gt;</div>
+          <div class="node">Selenium Test</div><div class="arrow">-&gt;</div>
+          <div class="node">Cleanup</div><div class="arrow">-&gt;</div>
+          <div class="node">Report Snapshot</div>
+        </div>
+      </div>
+      <div class="diagram">
+        <h3>Diagram: ADR Decision Flow</h3>
+        <div class="flow">
+          <div class="node">Problem</div><div class="arrow">-&gt;</div>
+          <div class="node">Options</div><div class="arrow">-&gt;</div>
+          <div class="node">Decision</div><div class="arrow">-&gt;</div>
+          <div class="node">Consequences</div><div class="arrow">-&gt;</div>
+          <div class="node">Review Date</div>
+        </div>
+      </div>
+      <h3>Architect Rules</h3>
+      <ul>
+        <li>KISS: choose the simplest design that makes tests reliable and understandable.</li>
+        <li>YAGNI: do not build a plugin system before you have a second plugin.</li>
+        <li>DRY: remove duplicated knowledge, not every repeated line.</li>
+        <li>High cohesion: keep related behavior together.</li>
+        <li>Low coupling: pages should not know reporting internals.</li>
+      </ul>
+    </article>
+
+    <article id="capstone">
+      <h2>38. Capstone Portfolio Project</h2>
+      <p>Build a Java Selenium framework that tests a public practice application when internet is available. The architecture, code examples, reports, checklists, and documentation remain useful offline.</p>
+      <div class="diagram">
+        <h3>Diagram: End-to-End Capstone Architecture</h3>
+        <div class="flow">
+          <div class="node">TestNG Suite</div><div class="arrow">-&gt;</div>
+          <div class="node">Workflows</div><div class="arrow">-&gt;</div>
+          <div class="node">Selenium Pages</div><div class="arrow">-&gt;</div>
+          <div class="node">Public Web App</div><div class="arrow">-&gt;</div>
+          <div class="node">Reports</div><div class="arrow">-&gt;</div>
+          <div class="node">CI</div>
+        </div>
+      </div>
+      <h3>Required Deliverables</h3>
+      <ul class="checklist">
+        <li><span class="box">[ ]</span>README with setup, run commands, suite names, and architecture diagram.</li>
+        <li><span class="box">[ ]</span>Maven project with clear packages.</li>
+        <li><span class="box">[ ]</span>Driver factory with local browser support.</li>
+        <li><span class="box">[ ]</span>Page objects and workflows for at least five user journeys.</li>
+        <li><span class="box">[ ]</span>TestNG XML suites for smoke and regression.</li>
+        <li><span class="box">[ ]</span>Data-driven test using a data provider.</li>
+        <li><span class="box">[ ]</span>Listener-based screenshot and log capture.</li>
+        <li><span class="box">[ ]</span>Parallel execution design note.</li>
+        <li><span class="box">[ ]</span>Three ADRs: waits, reporting, and driver management.</li>
+      </ul>
+      <h3>Final Mastery Rubric</h3>
+      <div class="score">
+        <div><strong>Beginner</strong><br>Runs tests locally and explains page objects.</div>
+        <div><strong>Practitioner</strong><br>Builds stable suites with reports and data handling.</div>
+        <div><strong>Architect Ready</strong><br>Explains framework tradeoffs, CI behavior, evidence quality, and maintainability risks.</div>
+      </div>
+    </article>
+
+    <article id="glossary">
+      <h2>Glossary</h2>
+      <table>
+        <tr><th>Term</th><th>Meaning</th></tr>
+        <tr><td>WebDriver</td><td>The Selenium API that controls a browser.</td></tr>
+        <tr><td>Locator</td><td>A rule used to find an element on a web page.</td></tr>
+        <tr><td>Page Object</td><td>A class that represents page actions and observations.</td></tr>
+        <tr><td>Explicit Wait</td><td>A wait for a specific condition before acting.</td></tr>
+        <tr><td>TestNG Listener</td><td>Code that reacts to test events such as pass, fail, and skip.</td></tr>
+        <tr><td>Retry Analyzer</td><td>TestNG logic that reruns a failed test under controlled rules.</td></tr>
+        <tr><td>Evidence</td><td>Screenshots, logs, URLs, data, and traces that explain a result.</td></tr>
+        <tr><td>CI</td><td>Continuous integration: automated build and test execution after code changes.</td></tr>
+        <tr><td>ADR</td><td>Architecture Decision Record: a short document explaining a decision and its consequences.</td></tr>
+      </table>
+    </article>
+  </main>
+</body>
+</html>
