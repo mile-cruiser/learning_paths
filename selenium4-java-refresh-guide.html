@@ -1,0 +1,1720 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Selenium 4 and Modern Java Refresh Guide</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --panel: #ffffff;
+      --panel-2: #f0f4f8;
+      --ink: #18212f;
+      --muted: #5d6b7d;
+      --line: #d8e0ea;
+      --accent: #146c94;
+      --accent-2: #5b6c35;
+      --accent-3: #9a4d2e;
+      --code: #101827;
+      --code-ink: #e8edf7;
+      --shadow: 0 18px 55px rgba(28, 42, 61, 0.10);
+      --radius: 8px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #12161d;
+      --panel: #1b222c;
+      --panel-2: #222c37;
+      --ink: #edf2f8;
+      --muted: #a9b5c4;
+      --line: #334151;
+      --accent: #69b7d8;
+      --accent-2: #b8ca72;
+      --accent-3: #e0a17a;
+      --code: #090d14;
+      --code-ink: #f1f5fb;
+      --shadow: 0 18px 55px rgba(0, 0, 0, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--accent);
+    }
+
+    code,
+    pre,
+    kbd {
+      font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    }
+
+    pre {
+      overflow-x: auto;
+      padding: 16px;
+      margin: 12px 0;
+      background: var(--code);
+      color: var(--code-ink);
+      border-radius: var(--radius);
+      font-size: 0.92rem;
+      line-height: 1.55;
+    }
+
+    code {
+      background: color-mix(in srgb, var(--accent) 11%, transparent);
+      border: 1px solid color-mix(in srgb, var(--accent) 20%, transparent);
+      border-radius: 5px;
+      padding: 0.1rem 0.28rem;
+    }
+
+    pre code {
+      background: none;
+      border: 0;
+      padding: 0;
+    }
+
+    .shell {
+      color: #d9f3ff;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 300px minmax(0, 1fr);
+      min-height: 100vh;
+    }
+
+    aside {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      padding: 22px 18px;
+      overflow-y: auto;
+      border-right: 1px solid var(--line);
+      background: var(--panel);
+    }
+
+    main {
+      padding: 30px;
+      max-width: 1280px;
+    }
+
+    .brand {
+      margin-bottom: 20px;
+    }
+
+    .brand h1 {
+      margin: 0 0 8px;
+      font-size: 1.35rem;
+      line-height: 1.25;
+    }
+
+    .brand p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .toolbar {
+      display: grid;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    input[type="search"] {
+      width: 100%;
+      min-height: 42px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      background: var(--bg);
+      color: var(--ink);
+      font: inherit;
+    }
+
+    button {
+      min-height: 40px;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 0 12px;
+      background: var(--panel-2);
+      color: var(--ink);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+    }
+
+    nav {
+      display: grid;
+      gap: 4px;
+    }
+
+    nav a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background: var(--panel-2);
+      color: var(--ink);
+    }
+
+    .hero {
+      padding: 32px;
+      background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 14%, var(--panel)), var(--panel));
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+    }
+
+    .hero h2 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 4vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 900px;
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 12px;
+      margin: 18px 0 0;
+    }
+
+    .fact,
+    .card,
+    details,
+    .callout,
+    .topic {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 1px 0 rgba(0, 0, 0, 0.02);
+    }
+
+    .fact {
+      padding: 14px;
+    }
+
+    .fact strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 0.92rem;
+    }
+
+    .fact span {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    section {
+      margin-top: 28px;
+      scroll-margin-top: 20px;
+    }
+
+    section > h2 {
+      margin: 0 0 10px;
+      font-size: 1.8rem;
+      letter-spacing: 0;
+    }
+
+    section > p {
+      margin: 0 0 14px;
+      color: var(--muted);
+      max-width: 980px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .two {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .card,
+    .topic {
+      padding: 16px;
+    }
+
+    .card h3,
+    .topic h3 {
+      margin: 0 0 8px;
+      font-size: 1.08rem;
+    }
+
+    .card p,
+    .topic p {
+      margin: 0 0 10px;
+      color: var(--muted);
+    }
+
+    .tagrow {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 24px;
+      padding: 0 8px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--panel-2);
+      color: var(--muted);
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+
+    .callout {
+      padding: 16px;
+      border-left: 5px solid var(--accent);
+      margin: 14px 0;
+    }
+
+    .callout.warning {
+      border-left-color: var(--accent-3);
+    }
+
+    .callout.success {
+      border-left-color: var(--accent-2);
+    }
+
+    .callout strong {
+      display: block;
+      margin-bottom: 4px;
+    }
+
+    details {
+      margin: 12px 0;
+      overflow: hidden;
+    }
+
+    summary {
+      cursor: pointer;
+      padding: 14px 16px;
+      font-weight: 700;
+      list-style-position: inside;
+    }
+
+    details > div {
+      border-top: 1px solid var(--line);
+      padding: 0 16px 16px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0;
+      overflow: hidden;
+      border-radius: var(--radius);
+      font-size: 0.94rem;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--line);
+      padding: 10px 11px;
+      text-align: left;
+      vertical-align: top;
+    }
+
+    th {
+      background: var(--panel-2);
+    }
+
+    ul,
+    ol {
+      padding-left: 1.25rem;
+    }
+
+    li + li {
+      margin-top: 0.35rem;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 10px;
+    }
+
+    .step {
+      display: grid;
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 14px;
+      align-items: start;
+      padding: 14px;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+    }
+
+    .step .num {
+      display: grid;
+      place-items: center;
+      min-height: 44px;
+      border-radius: var(--radius);
+      background: color-mix(in srgb, var(--accent) 16%, var(--panel-2));
+      font-weight: 800;
+      color: var(--accent);
+    }
+
+    .step h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+
+    .step p {
+      margin: 0;
+      color: var(--muted);
+    }
+
+    .split {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 16px;
+      align-items: start;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer {
+      padding: 22px 0 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 1040px) {
+      .layout {
+        grid-template-columns: 1fr;
+      }
+
+      aside {
+        position: relative;
+        height: auto;
+      }
+
+      main {
+        padding: 20px;
+      }
+
+      .quick-grid,
+      .cards,
+      .cards.two,
+      .split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media print {
+      body {
+        background: white;
+        color: #111;
+      }
+
+      aside,
+      .toolbar {
+        display: none;
+      }
+
+      .layout {
+        display: block;
+      }
+
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      section,
+      details {
+        break-inside: avoid;
+      }
+
+      details > div {
+        display: block;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="layout">
+    <aside>
+      <div class="brand">
+        <h1>Selenium 4 + Java Refresh</h1>
+        <p>For a Selenium 3 Java engineer returning after a 7 year gap.</p>
+      </div>
+      <div class="toolbar">
+        <input id="search" type="search" placeholder="Search topics, examples, warnings">
+        <button id="themeToggle" type="button">Toggle theme</button>
+        <button type="button" onclick="window.print()">Print / Save PDF</button>
+      </div>
+      <nav aria-label="Guide sections">
+        <a href="#start">Start Here</a>
+        <a href="#restart-plan">Restart Plan</a>
+        <a href="#java-core">Java Core</a>
+        <a href="#java-oop">OOP and Modern Java</a>
+        <a href="#collections">Collections</a>
+        <a href="#streams">Streams</a>
+        <a href="#factory">Factory Classes and Patterns</a>
+        <a href="#selenium-core">Selenium Core</a>
+        <a href="#selenium-migration">Selenium 3 to 4</a>
+        <a href="#locators-waits">Locators and Waits</a>
+        <a href="#framework">Framework Design</a>
+        <a href="#grid-bidi">Grid, CDP, BiDi</a>
+        <a href="#troubleshooting">Troubleshooting</a>
+        <a href="#interview">Interview Revision</a>
+        <a href="#sources">Sources</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section id="start" class="hero searchable" data-keywords="start versions selenium 4 java 26 java 25 lts java 11">
+        <h2>Selenium 4 and Modern Java, from warm-up to advanced automation</h2>
+        <p>
+          This is a practical refresher: Java first, then Selenium 4, then framework design.
+          It assumes you once knew Selenium 3 with Java, but have not touched either for years.
+          Verified against official docs on 2026-06-08.
+        </p>
+        <div class="quick-grid">
+          <div class="fact">
+            <strong>Selenium status</strong>
+            <span>Latest stable shown by Selenium downloads: 4.44.0, released 2026-05-12.</span>
+          </div>
+          <div class="fact">
+            <strong>Java status</strong>
+            <span>Java 26 is the latest feature release. Java 25 and 21 are common LTS choices.</span>
+          </div>
+          <div class="fact">
+            <strong>Selenium Java baseline</strong>
+            <span>Modern Selenium 4 Java releases require Java 11 or newer.</span>
+          </div>
+          <div class="fact">
+            <strong>Recommended restart stack</strong>
+            <span>JDK 21 or 25, Maven, JUnit 5, Selenium Java 4.x, Chrome/Edge/Firefox.</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="restart-plan" class="searchable" data-keywords="plan roadmap weekly learning practice">
+        <h2>Restart Plan</h2>
+        <p>Use this as the shortest path back into professional Selenium 4 Java work.</p>
+        <div class="timeline">
+          <div class="step">
+            <div class="num">Week 1</div>
+            <div>
+              <h3>Rebuild Java muscle memory</h3>
+              <p>Syntax, classes, OOP, exceptions, generics, collections, lambdas, streams, Maven, JUnit 5.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">Week 2</div>
+            <div>
+              <h3>Relearn WebDriver with Selenium 4 style</h3>
+              <p>Driver sessions, Options classes, locators, waits, actions, windows, frames, alerts, screenshots, file upload and download.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">Week 3</div>
+            <div>
+              <h3>Build a maintainable test framework</h3>
+              <p>Page Objects, driver lifecycle, configuration, test data, reporting, parallel execution, CI execution, retry strategy, logging.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">Week 4</div>
+            <div>
+              <h3>Move into advanced Selenium 4</h3>
+              <p>Grid 4, RemoteWebDriver, Docker, CDP, WebDriver BiDi, network/console diagnostics, flaky-test analysis, test architecture tradeoffs.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="java-core" class="searchable" data-keywords="java basics syntax jdk jvm variables control flow arrays methods exceptions generics maven junit">
+        <h2>Java Core</h2>
+        <p>Java has changed a lot since Java 8, but the daily work still rests on these fundamentals.</p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>JDK, JRE, JVM</h3>
+            <p>The JDK contains compiler, tools, runtime and libraries. The JVM executes bytecode. The old standalone JRE install model is less central now: install a JDK for development and CI.</p>
+            <div class="tagrow"><span class="tag">javac</span><span class="tag">java</span><span class="tag">jar</span></div>
+          </div>
+          <div class="card">
+            <h3>Project Structure</h3>
+            <p>Modern Java automation is usually Maven or Gradle based. Keep source under <code>src/main/java</code> and tests under <code>src/test/java</code>.</p>
+            <div class="tagrow"><span class="tag">Maven</span><span class="tag">Gradle</span><span class="tag">JUnit 5</span></div>
+          </div>
+          <div class="card">
+            <h3>Packages and Imports</h3>
+            <p>Packages organize code and prevent name collisions. Imports make external classes readable, but avoid wildcard imports in shared code.</p>
+            <div class="tagrow"><span class="tag">package</span><span class="tag">import</span><span class="tag">classpath</span></div>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Language basics you should be fluent in</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Topic</th>
+                  <th>What to know</th>
+                  <th>Automation example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Primitive types</td>
+                  <td><code>int</code>, <code>long</code>, <code>double</code>, <code>boolean</code>, <code>char</code>. They store values, not object references.</td>
+                  <td>Timeout seconds, retry counts, booleans for headless mode.</td>
+                </tr>
+                <tr>
+                  <td>Reference types</td>
+                  <td>Objects, arrays, strings, collections. Variables hold references and can be <code>null</code>.</td>
+                  <td><code>WebDriver driver</code>, <code>WebElement loginButton</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>String</code></td>
+                  <td>Immutable text. Use <code>equals</code> for value comparison and <code>StringBuilder</code> for repeated mutation.</td>
+                  <td>URLs, CSS selectors, test data, messages.</td>
+                </tr>
+                <tr>
+                  <td>Operators</td>
+                  <td>Arithmetic, comparison, logical, assignment, ternary. Know <code>==</code> versus <code>equals</code>.</td>
+                  <td>Conditional waits, assertions, building small expressions.</td>
+                </tr>
+                <tr>
+                  <td>Control flow</td>
+                  <td><code>if</code>, <code>switch</code>, loops, <code>break</code>, <code>continue</code>, enhanced for-loop.</td>
+                  <td>Iterating tables, deciding browser config, validating lists.</td>
+                </tr>
+                <tr>
+                  <td>Methods</td>
+                  <td>Parameters, return values, access modifiers, overloads, varargs.</td>
+                  <td><code>loginAs(User user)</code>, <code>waitForVisible(By locator)</code>.</td>
+                </tr>
+                <tr>
+                  <td>Arrays</td>
+                  <td>Fixed-size indexed container. Prefer collections when size changes.</td>
+                  <td>Small static data sets, command arguments.</td>
+                </tr>
+                <tr>
+                  <td>Exceptions</td>
+                  <td>Checked versus unchecked, <code>try/catch/finally</code>, custom exceptions, try-with-resources.</td>
+                  <td>Better framework errors, closing files, wrapping Selenium failures with business context.</td>
+                </tr>
+                <tr>
+                  <td>Generics</td>
+                  <td>Type-safe reusable classes and methods: <code>List&lt;String&gt;</code>, <code>Map&lt;String, User&gt;</code>.</td>
+                  <td>Page methods returning typed data, utility methods, reusable waits.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Modern setup example: Maven + JUnit 5 + Selenium Java</summary>
+          <div>
+            <pre><code class="language-xml">&lt;project&gt;
+  &lt;modelVersion&gt;4.0.0&lt;/modelVersion&gt;
+  &lt;groupId&gt;com.example&lt;/groupId&gt;
+  &lt;artifactId&gt;selenium-refresh&lt;/artifactId&gt;
+  &lt;version&gt;1.0-SNAPSHOT&lt;/version&gt;
+
+  &lt;properties&gt;
+    &lt;maven.compiler.release&gt;21&lt;/maven.compiler.release&gt;
+    &lt;selenium.version&gt;4.44.0&lt;/selenium.version&gt;
+    &lt;junit.version&gt;5.11.4&lt;/junit.version&gt;
+  &lt;/properties&gt;
+
+  &lt;dependencies&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.seleniumhq.selenium&lt;/groupId&gt;
+      &lt;artifactId&gt;selenium-java&lt;/artifactId&gt;
+      &lt;version&gt;${selenium.version}&lt;/version&gt;
+    &lt;/dependency&gt;
+    &lt;dependency&gt;
+      &lt;groupId&gt;org.junit.jupiter&lt;/groupId&gt;
+      &lt;artifactId&gt;junit-jupiter&lt;/artifactId&gt;
+      &lt;version&gt;${junit.version}&lt;/version&gt;
+      &lt;scope&gt;test&lt;/scope&gt;
+    &lt;/dependency&gt;
+  &lt;/dependencies&gt;
+
+  &lt;build&gt;
+    &lt;plugins&gt;
+      &lt;plugin&gt;
+        &lt;groupId&gt;org.apache.maven.plugins&lt;/groupId&gt;
+        &lt;artifactId&gt;maven-surefire-plugin&lt;/artifactId&gt;
+        &lt;version&gt;3.5.2&lt;/version&gt;
+      &lt;/plugin&gt;
+    &lt;/plugins&gt;
+  &lt;/build&gt;
+&lt;/project&gt;</code></pre>
+            <p>Use <code>mvn test</code> locally and in CI. Prefer an LTS JDK unless your organization has standardized on the latest feature release.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="java-oop" class="searchable" data-keywords="oop object oriented classes encapsulation inheritance polymorphism abstraction interface enum records sealed classes">
+        <h2>OOP and Modern Java</h2>
+        <p>Automation frameworks become painful when OOP boundaries are weak. Keep Page Objects, test data, utilities and test orchestration separate.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Core OOP</h3>
+            <ul>
+              <li><strong>Class:</strong> blueprint containing state and behavior.</li>
+              <li><strong>Object:</strong> runtime instance of a class.</li>
+              <li><strong>Encapsulation:</strong> hide fields, expose behavior through methods.</li>
+              <li><strong>Inheritance:</strong> reuse and specialize behavior with <code>extends</code>.</li>
+              <li><strong>Polymorphism:</strong> call a common type while runtime chooses implementation.</li>
+              <li><strong>Abstraction:</strong> expose what matters, hide how it is done.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Modern Java Additions</h3>
+            <ul>
+              <li><code>var</code> for local variable type inference where the type remains obvious.</li>
+              <li>Text blocks for readable multiline strings.</li>
+              <li>Records for compact immutable data carriers.</li>
+              <li>Switch expressions and pattern matching for clearer branching.</li>
+              <li>Sealed classes for controlled inheritance.</li>
+              <li>Virtual threads for high-concurrency task style code.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Class, constructor, encapsulation and method example</summary>
+          <div>
+            <pre><code class="language-java">public class User {
+    private final String username;
+    private final String password;
+
+    public User(String username, String password) {
+        if (username == null || username.isBlank()) {
+            throw new IllegalArgumentException("Username is required");
+        }
+        this.username = username;
+        this.password = password;
+    }
+
+    public String username() {
+        return username;
+    }
+
+    public String password() {
+        return password;
+    }
+}</code></pre>
+            <p>For simple immutable data, use a record:</p>
+            <pre><code class="language-java">public record LoginUser(String username, String password) { }</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Interface versus abstract class</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Use</th>
+                  <th>When it fits</th>
+                  <th>Automation example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Interface</td>
+                  <td>You need a capability contract, often with multiple implementations.</td>
+                  <td><code>BrowserFactory</code>, <code>ReportWriter</code>, <code>CredentialProvider</code>.</td>
+                </tr>
+                <tr>
+                  <td>Abstract class</td>
+                  <td>You need shared state or partial implementation.</td>
+                  <td><code>BasePage</code> holding <code>WebDriver</code> and wait helpers.</td>
+                </tr>
+                <tr>
+                  <td>Record</td>
+                  <td>You need immutable data with value-based equality.</td>
+                  <td><code>BrowserConfig</code>, <code>TestUser</code>, API response snapshots.</td>
+                </tr>
+                <tr>
+                  <td>Enum</td>
+                  <td>You need a closed set of constants with optional behavior.</td>
+                  <td><code>Browser.CHROME</code>, <code>Environment.QA</code>.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Modern Java syntax worth practicing</summary>
+          <div>
+            <pre><code class="language-java">// Text block
+String script = """
+    return document.readyState === "complete";
+    """;
+
+// Switch expression
+Browser browser = switch (System.getProperty("browser", "chrome")) {
+    case "firefox" -&gt; Browser.FIREFOX;
+    case "edge" -&gt; Browser.EDGE;
+    default -&gt; Browser.CHROME;
+};
+
+// Pattern matching for instanceof
+Object value = "Selenium";
+if (value instanceof String text) {
+    System.out.println(text.toUpperCase());
+}
+
+// Sealed type
+sealed interface LocatorStrategy permits CssStrategy, XPathStrategy { }
+final class CssStrategy implements LocatorStrategy { }
+final class XPathStrategy implements LocatorStrategy { }</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="collections" class="searchable" data-keywords="collections list set map queue deque arraylist linkedlist hashset hashmap tree map sequenced collection immutable factory methods">
+        <h2>Collections Framework</h2>
+        <p>Collections are central to test data, table validation, expected values, UI lists, and framework configuration.</p>
+
+        <details open>
+          <summary>Collection interfaces and when to use them</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Interface</th>
+                  <th>Purpose</th>
+                  <th>Common implementations</th>
+                  <th>Selenium use</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>List&lt;E&gt;</code></td>
+                  <td>Ordered, indexed, allows duplicates.</td>
+                  <td><code>ArrayList</code>, <code>LinkedList</code>.</td>
+                  <td>Table rows, menu items, all matching elements from <code>findElements</code>.</td>
+                </tr>
+                <tr>
+                  <td><code>Set&lt;E&gt;</code></td>
+                  <td>Unique values.</td>
+                  <td><code>HashSet</code>, <code>LinkedHashSet</code>, <code>TreeSet</code>.</td>
+                  <td>Window handles, unique labels, de-duplicating expected values.</td>
+                </tr>
+                <tr>
+                  <td><code>Map&lt;K,V&gt;</code></td>
+                  <td>Key-value lookup.</td>
+                  <td><code>HashMap</code>, <code>LinkedHashMap</code>, <code>TreeMap</code>, <code>ConcurrentHashMap</code>.</td>
+                  <td>Capabilities, environment config, test data by key.</td>
+                </tr>
+                <tr>
+                  <td><code>Queue&lt;E&gt;</code></td>
+                  <td>FIFO task processing.</td>
+                  <td><code>ArrayDeque</code>, <code>PriorityQueue</code>.</td>
+                  <td>Custom schedulers, retry queues.</td>
+                </tr>
+                <tr>
+                  <td><code>Deque&lt;E&gt;</code></td>
+                  <td>Double-ended queue.</td>
+                  <td><code>ArrayDeque</code>, <code>LinkedList</code>.</td>
+                  <td>Navigation history models, stack-like workflows.</td>
+                </tr>
+                <tr>
+                  <td><code>SequencedCollection</code></td>
+                  <td>Java 21+ interface for collections with defined encounter order and first/last/reversed access.</td>
+                  <td>Retrofitted into ordered collection types.</td>
+                  <td>Useful when order is business-significant and should be modeled explicitly.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Factory methods and immutable collections</summary>
+          <div>
+            <p>Since Java 9, the platform has convenient static factory methods for small immutable collections.</p>
+            <pre><code class="language-java">List&lt;String&gt; roles = List.of("admin", "editor", "viewer");
+Set&lt;String&gt; browsers = Set.of("chrome", "firefox", "edge");
+Map&lt;String, String&gt; env = Map.of(
+    "baseUrl", "https://qa.example.com",
+    "browser", "chrome"
+);
+
+List&lt;String&gt; copy = List.copyOf(roles);</code></pre>
+            <div class="callout warning">
+              <strong>Watch the mutability contract</strong>
+              <p><code>List.of</code>, <code>Set.of</code>, <code>Map.of</code>, <code>copyOf</code> return unmodifiable collections. Calling <code>add</code>, <code>remove</code>, or <code>put</code> throws <code>UnsupportedOperationException</code>.</p>
+            </div>
+          </div>
+        </details>
+
+        <details>
+          <summary>Comparable, Comparator and sorting</summary>
+          <div>
+            <pre><code class="language-java">record Product(String name, int price) { }
+
+List&lt;Product&gt; products = List.of(
+    new Product("Laptop", 900),
+    new Product("Mouse", 20),
+    new Product("Monitor", 250)
+);
+
+List&lt;Product&gt; sorted = products.stream()
+    .sorted(Comparator.comparingInt(Product::price))
+    .toList();</code></pre>
+            <p>Use <code>Comparable</code> for a natural order. Use <code>Comparator</code> when a test needs one of many possible orders.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="streams" class="searchable" data-keywords="streams lambda functional interface map filter flatmap collect reduce grouping by parallel stream optional collectors">
+        <h2>Streams and Functional Java</h2>
+        <p>Streams help transform UI data, filter collections, and express assertions cleanly. They are not a replacement for every loop.</p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Pipeline Model</h3>
+            <p>A stream starts from a source, passes through lazy intermediate operations, and runs only when a terminal operation is called.</p>
+            <div class="tagrow"><span class="tag">source</span><span class="tag">intermediate</span><span class="tag">terminal</span></div>
+          </div>
+          <div class="card">
+            <h3>Lambdas</h3>
+            <p>A lambda is an inline function for a functional interface. Keep lambdas short and side-effect free when possible.</p>
+            <div class="tagrow"><span class="tag">Predicate</span><span class="tag">Function</span><span class="tag">Consumer</span></div>
+          </div>
+          <div class="card">
+            <h3>Optional</h3>
+            <p><code>Optional</code> models a possibly missing value. Do not use it as a field everywhere; use it for return values where absence is expected.</p>
+            <div class="tagrow"><span class="tag">map</span><span class="tag">orElse</span><span class="tag">orElseThrow</span></div>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Common stream operations</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Operation</th>
+                  <th>Type</th>
+                  <th>Purpose</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td><code>filter</code></td><td>Intermediate</td><td>Keep matching items.</td></tr>
+                <tr><td><code>map</code></td><td>Intermediate</td><td>Convert each item to another value.</td></tr>
+                <tr><td><code>flatMap</code></td><td>Intermediate</td><td>Flatten nested streams or lists.</td></tr>
+                <tr><td><code>distinct</code></td><td>Intermediate</td><td>Remove duplicates using equality.</td></tr>
+                <tr><td><code>sorted</code></td><td>Intermediate</td><td>Sort naturally or with a comparator.</td></tr>
+                <tr><td><code>limit</code>, <code>skip</code></td><td>Intermediate</td><td>Slice a stream.</td></tr>
+                <tr><td><code>toList</code></td><td>Terminal</td><td>Collect to an unmodifiable list in modern Java.</td></tr>
+                <tr><td><code>collect</code></td><td>Terminal</td><td>Collect with <code>Collectors</code>.</td></tr>
+                <tr><td><code>reduce</code></td><td>Terminal</td><td>Combine values into one result.</td></tr>
+                <tr><td><code>anyMatch</code>, <code>allMatch</code>, <code>noneMatch</code></td><td>Terminal</td><td>Boolean checks.</td></tr>
+                <tr><td><code>findFirst</code>, <code>findAny</code></td><td>Terminal</td><td>Return an <code>Optional</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Selenium example: assert table values with streams</summary>
+          <div>
+            <pre><code class="language-java">List&lt;String&gt; productNames = driver.findElements(By.cssSelector("[data-test='product-name']"))
+    .stream()
+    .map(WebElement::getText)
+    .map(String::trim)
+    .filter(text -&gt; !text.isBlank())
+    .toList();
+
+assertTrue(productNames.contains("Sauce Labs Backpack"));
+assertTrue(productNames.stream().allMatch(name -&gt; name.length() &gt; 3));</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Collectors: grouping and partitioning</summary>
+          <div>
+            <pre><code class="language-java">record Order(String status, int total) { }
+
+Map&lt;String, List&lt;Order&gt;&gt; byStatus = orders.stream()
+    .collect(Collectors.groupingBy(Order::status));
+
+Map&lt;Boolean, List&lt;Order&gt;&gt; highValue = orders.stream()
+    .collect(Collectors.partitioningBy(order -&gt; order.total() &gt; 1000));</code></pre>
+          </div>
+        </details>
+
+        <div class="callout warning">
+          <strong>Parallel streams are not a Selenium parallelization tool</strong>
+          <p>Do not drive the same <code>WebDriver</code> from parallel stream threads. For test parallelism, isolate one driver per test thread through JUnit/TestNG and your driver factory.</p>
+        </div>
+      </section>
+
+      <section id="factory" class="searchable" data-keywords="factory class factory method abstract factory builder supplier pagefactory webdriver factory selenium">
+        <h2>Factory Classes and Patterns</h2>
+        <p>The word factory appears in two different places: Java design patterns and Selenium's <code>PageFactory</code>. Know both, but use them with restraint.</p>
+
+        <div class="split">
+          <div class="topic">
+            <h3>Static Factory Method</h3>
+            <p>A named method creates objects and can hide construction details. It can return interfaces, cached instances, or subtypes.</p>
+            <pre><code class="language-java">public final class BrowserOptionsFactory {
+    private BrowserOptionsFactory() { }
+
+    public static ChromeOptions chrome(boolean headless) {
+        ChromeOptions options = new ChromeOptions();
+        if (headless) {
+            options.addArguments("--headless=new");
+        }
+        options.addArguments("--window-size=1440,1000");
+        return options;
+    }
+}</code></pre>
+          </div>
+          <div class="topic">
+            <h3>WebDriver Factory</h3>
+            <p>Centralize browser creation so tests do not know driver details. Keep lifecycle clear: create before test, quit after test.</p>
+            <pre><code class="language-java">public final class DriverFactory {
+    public WebDriver create(Browser browser, boolean headless) {
+        return switch (browser) {
+            case CHROME -&gt; new ChromeDriver(BrowserOptionsFactory.chrome(headless));
+            case FIREFOX -&gt; new FirefoxDriver();
+            case EDGE -&gt; new EdgeDriver();
+        };
+    }
+}</code></pre>
+          </div>
+        </div>
+
+        <details>
+          <summary>Factory Method, Abstract Factory and Builder</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Pattern</th>
+                  <th>Use it when</th>
+                  <th>Automation example</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Factory Method</td>
+                  <td>A superclass or interface lets subclasses decide the concrete type.</td>
+                  <td>Different test suites create different <code>WebDriver</code> types.</td>
+                </tr>
+                <tr>
+                  <td>Abstract Factory</td>
+                  <td>You create families of related objects.</td>
+                  <td>Browser-specific page components or cloud-provider capabilities.</td>
+                </tr>
+                <tr>
+                  <td>Builder</td>
+                  <td>An object has many optional settings.</td>
+                  <td>Browser configuration, test user, API payload, report metadata.</td>
+                </tr>
+                <tr>
+                  <td>Supplier</td>
+                  <td>You need to pass creation behavior as a value.</td>
+                  <td><code>Supplier&lt;WebDriver&gt;</code> for lazy driver creation.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Selenium PageFactory: useful but no longer automatic best practice</summary>
+          <div>
+            <p><code>PageFactory</code> initializes fields annotated with <code>@FindBy</code>. It can reduce boilerplate, but it can also hide waiting and stale element problems. Many modern teams prefer explicit <code>By</code> locators plus methods that locate elements at the moment of use.</p>
+            <pre><code class="language-java">public class LoginPage {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+    private final By username = By.id("username");
+    private final By password = By.id("password");
+    private final By submit = By.cssSelector("button[type='submit']");
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    public HomePage loginAs(LoginUser user) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(username)).sendKeys(user.username());
+        driver.findElement(password).sendKeys(user.password());
+        driver.findElement(submit).click();
+        return new HomePage(driver);
+    }
+}</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="selenium-core" class="searchable" data-keywords="selenium webdriver basics components ide grid manager webdriver protocol browser driver session options service remote webdriver">
+        <h2>Selenium Core</h2>
+        <p>WebDriver is the main API you will use. It sends commands through a browser-specific driver to a real browser, locally or remotely.</p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>WebDriver</h3>
+            <p>Object-oriented browser automation API. It controls browser sessions, navigation, elements, windows, frames, alerts, cookies and user interactions.</p>
+          </div>
+          <div class="card">
+            <h3>Selenium Manager</h3>
+            <p>Built-in driver and browser management tool shipped with Selenium. It reduces manual driver downloads and PATH issues.</p>
+          </div>
+          <div class="card">
+            <h3>Selenium Grid</h3>
+            <p>Remote and parallel browser execution across machines, containers, platforms and browser versions.</p>
+          </div>
+        </div>
+
+        <details open>
+          <summary>First Selenium 4 Java test</summary>
+          <div>
+            <pre><code class="language-java">import static org.junit.jupiter.api.Assertions.assertEquals;
+
+import java.time.Duration;
+
+import org.junit.jupiter.api.Test;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+class FirstSeleniumTest {
+    @Test
+    void canOpenPageAndSearch() {
+        WebDriver driver = new ChromeDriver();
+        try {
+            driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
+            driver.get("https://www.selenium.dev/");
+
+            WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+            wait.until(ExpectedConditions.titleContains("Selenium"));
+
+            assertEquals("Selenium", driver.findElement(By.cssSelector("h1")).getText());
+        } finally {
+            driver.quit();
+        }
+    }
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Core WebDriver operations</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Area</th>
+                  <th>API examples</th>
+                  <th>Notes</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Session lifecycle</td>
+                  <td><code>new ChromeDriver()</code>, <code>new RemoteWebDriver(...)</code>, <code>quit()</code></td>
+                  <td>Always quit in teardown. <code>close()</code> closes one window; <code>quit()</code> ends the session.</td>
+                </tr>
+                <tr>
+                  <td>Navigation</td>
+                  <td><code>get</code>, <code>navigate().back()</code>, <code>refresh()</code></td>
+                  <td>Navigation waits for page load strategy, not necessarily all app JavaScript state.</td>
+                </tr>
+                <tr>
+                  <td>Find elements</td>
+                  <td><code>findElement(By.cssSelector(...))</code>, <code>findElements(...)</code></td>
+                  <td><code>findElement</code> throws if missing. <code>findElements</code> returns an empty list.</td>
+                </tr>
+                <tr>
+                  <td>Element actions</td>
+                  <td><code>click</code>, <code>sendKeys</code>, <code>clear</code>, <code>getText</code></td>
+                  <td>Element must be suitable for the command, for example visible and enabled for click.</td>
+                </tr>
+                <tr>
+                  <td>Windows and tabs</td>
+                  <td><code>getWindowHandles</code>, <code>switchTo().window(...)</code>, <code>newWindow(WindowType.TAB)</code></td>
+                  <td>Store current handle before opening a new one.</td>
+                </tr>
+                <tr>
+                  <td>Frames</td>
+                  <td><code>switchTo().frame(...)</code>, <code>defaultContent()</code></td>
+                  <td>Find elements inside frames only after switching into them.</td>
+                </tr>
+                <tr>
+                  <td>Alerts</td>
+                  <td><code>switchTo().alert()</code>, <code>accept()</code>, <code>dismiss()</code></td>
+                  <td>Use explicit waits for alert presence.</td>
+                </tr>
+                <tr>
+                  <td>Cookies</td>
+                  <td><code>manage().getCookies()</code>, <code>addCookie</code>, <code>deleteAllCookies</code></td>
+                  <td>Cookies are scoped to domains. Navigate to a domain before adding its cookie.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Options and service classes</summary>
+          <div>
+            <pre><code class="language-java">ChromeOptions options = new ChromeOptions();
+options.addArguments("--headless=new");
+options.addArguments("--window-size=1440,1000");
+options.setAcceptInsecureCerts(true);
+
+ChromeDriverService service = new ChromeDriverService.Builder()
+    .withLogOutput(System.out)
+    .build();
+
+WebDriver driver = new ChromeDriver(service, options);</code></pre>
+            <p>Use browser-specific Options classes instead of old <code>DesiredCapabilities</code> style setup.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="selenium-migration" class="searchable" data-keywords="selenium 3 to 4 migration w3c desired capabilities options duration findelementby removed java 8 java 11 grid 4">
+        <h2>Selenium 3 to 4 Migration</h2>
+        <p>The big conceptual change is not just new APIs: Selenium 4 aligns with the W3C WebDriver standard and cleans up older protocol-era habits.</p>
+
+        <details open>
+          <summary>What changed from Selenium 3</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Old habit</th>
+                  <th>Selenium 4 direction</th>
+                  <th>Why it matters</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>JSON Wire Protocol assumptions</td>
+                  <td>W3C WebDriver protocol by default.</td>
+                  <td>More consistent behavior across browsers and cloud vendors.</td>
+                </tr>
+                <tr>
+                  <td><code>DesiredCapabilities</code> everywhere</td>
+                  <td>Use browser Options classes and set capabilities on them.</td>
+                  <td>Cleaner, browser-specific, less ambiguous setup.</td>
+                </tr>
+                <tr>
+                  <td><code>findElementById</code>, <code>findElementByCssSelector</code></td>
+                  <td>Use <code>findElement(By.id(...))</code> and friends.</td>
+                  <td>Consistent locator API.</td>
+                </tr>
+                <tr>
+                  <td>Integer timeout APIs</td>
+                  <td>Use <code>java.time.Duration</code>.</td>
+                  <td>More readable and less unit confusion.</td>
+                </tr>
+                <tr>
+                  <td>Manual driver downloads as default</td>
+                  <td>Selenium Manager can manage drivers automatically.</td>
+                  <td>Fewer setup failures and browser-driver mismatch issues.</td>
+                </tr>
+                <tr>
+                  <td>Grid 3 hub/node mental model only</td>
+                  <td>Grid 4 has Router, Distributor, Session Map, Event Bus, Nodes and Session Queue.</td>
+                  <td>Better scaling, observability and distributed deployment options.</td>
+                </tr>
+                <tr>
+                  <td>Java 8 as safe default</td>
+                  <td>Use Java 11+ for current Selenium. Prefer Java 21 or 25 LTS where possible.</td>
+                  <td>Modern Selenium Java releases moved beyond Java 8.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Before and after snippets</summary>
+          <div>
+            <pre><code class="language-java">// Selenium 3 style
+DesiredCapabilities caps = DesiredCapabilities.chrome();
+caps.setCapability("acceptInsecureCerts", true);
+WebDriver driver = new RemoteWebDriver(new URL(gridUrl), caps);
+
+// Selenium 4 style
+ChromeOptions options = new ChromeOptions();
+options.setAcceptInsecureCerts(true);
+WebDriver driver = new RemoteWebDriver(new URL(gridUrl), options);</code></pre>
+            <pre><code class="language-java">// Old style
+driver.findElementById("login").click();
+driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+
+// Selenium 4 style
+driver.findElement(By.id("login")).click();
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="locators-waits" class="searchable" data-keywords="locators css xpath id waits explicit implicit fluent stale element expected conditions relative locators shadow dom actions">
+        <h2>Locators and Waits</h2>
+        <p>Most flaky UI tests come from weak locators, bad synchronization, or Page Objects that cache elements too aggressively.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Locator Priority</h3>
+            <ol>
+              <li>Stable test attribute: <code>[data-test='login']</code>.</li>
+              <li>Unique ID if it is stable.</li>
+              <li>Accessible role/name when your framework supports it through app code or helper layer.</li>
+              <li>CSS selectors for normal DOM structure.</li>
+              <li>XPath only when text, axes, or complex relationships are truly needed.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Wait Strategy</h3>
+            <ol>
+              <li>Default implicit wait to zero or a very small value.</li>
+              <li>Use explicit waits for the state your next action needs.</li>
+              <li>Use FluentWait for custom polling and ignored exceptions.</li>
+              <li>Avoid mixing implicit and explicit waits.</li>
+              <li>Never use <code>Thread.sleep</code> as normal synchronization.</li>
+            </ol>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Locator examples</summary>
+          <div>
+            <pre><code class="language-java">By loginButton = By.cssSelector("[data-test='login-button']");
+By errorMessage = By.id("login-error");
+By productByName = By.xpath("//div[@data-test='product' and .//text()[contains(., 'Backpack')]]");
+
+WebElement element = driver.findElement(loginButton);
+List&lt;WebElement&gt; rows = driver.findElements(By.cssSelector("table tbody tr"));</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Relative locators in Selenium 4</summary>
+          <div>
+            <p>Relative locators can locate an element spatially near another element. Use them when the page structure makes a stable CSS/XPath less readable, not as a default replacement.</p>
+            <pre><code class="language-java">import static org.openqa.selenium.support.locators.RelativeLocator.with;
+
+WebElement passwordLabel = driver.findElement(By.id("password-label"));
+WebElement passwordInput = driver.findElement(
+    with(By.tagName("input")).below(passwordLabel)
+);</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Explicit waits</summary>
+          <div>
+            <pre><code class="language-java">WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+WebElement login = wait.until(
+    ExpectedConditions.elementToBeClickable(By.cssSelector("[data-test='login-button']"))
+);
+login.click();
+
+wait.until(ExpectedConditions.urlContains("/dashboard"));</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>FluentWait for custom conditions</summary>
+          <div>
+            <pre><code class="language-java">Wait&lt;WebDriver&gt; wait = new FluentWait&lt;&gt;(driver)
+    .withTimeout(Duration.ofSeconds(15))
+    .pollingEvery(Duration.ofMillis(250))
+    .ignoring(NoSuchElementException.class)
+    .ignoring(StaleElementReferenceException.class);
+
+WebElement total = wait.until(d -&gt; {
+    WebElement element = d.findElement(By.id("cart-total"));
+    return element.getText().startsWith("$") ? element : null;
+});</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Shadow DOM, JavaScript and screenshots</summary>
+          <div>
+            <pre><code class="language-java">// Shadow DOM
+WebElement host = driver.findElement(By.cssSelector("custom-login"));
+SearchContext shadow = host.getShadowRoot();
+shadow.findElement(By.cssSelector("input[name='username']")).sendKeys("demo");
+
+// JavaScript executor
+JavascriptExecutor js = (JavascriptExecutor) driver;
+String readyState = (String) js.executeScript("return document.readyState");
+
+// Screenshot
+File screenshot = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="framework" class="searchable" data-keywords="framework page object model junit testng reporting parallel config driver manager ci cd headless docker pagefactory">
+        <h2>Framework Design</h2>
+        <p>A good Selenium framework makes tests read like business behavior while keeping browser mechanics isolated.</p>
+
+        <details open>
+          <summary>Recommended package layout</summary>
+          <div>
+            <pre><code class="language-text">src/test/java
+  com.company.tests
+    LoginTest.java
+    CheckoutTest.java
+  com.company.pages
+    LoginPage.java
+    HomePage.java
+    CartPage.java
+  com.company.core
+    DriverFactory.java
+    TestBase.java
+    Waits.java
+    Config.java
+  com.company.data
+    LoginUser.java
+    TestData.java</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Page Object Model rules</summary>
+          <div>
+            <ul>
+              <li>Page Objects expose actions and observations, not raw Selenium calls to tests.</li>
+              <li>Keep assertions mostly in test classes, except low-level component guard checks.</li>
+              <li>Store <code>By</code> locators, not long-lived <code>WebElement</code> fields, when pages are dynamic.</li>
+              <li>Wait inside page actions for the exact state required by that action.</li>
+              <li>Return the next Page Object after navigation or workflow transitions.</li>
+              <li>Avoid one giant BasePage. Shared helpers are useful; inherited clutter is not.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>JUnit 5 lifecycle sketch</summary>
+          <div>
+            <pre><code class="language-java">class TestBase {
+    protected WebDriver driver;
+
+    @BeforeEach
+    void setUp() {
+        Browser browser = Browser.from(System.getProperty("browser", "chrome"));
+        boolean headless = Boolean.parseBoolean(System.getProperty("headless", "false"));
+        driver = new DriverFactory().create(browser, headless);
+        driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(0));
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (driver != null) {
+            driver.quit();
+        }
+    }
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Parallel execution checklist</summary>
+          <div>
+            <ul>
+              <li>One <code>WebDriver</code> instance per test thread.</li>
+              <li>No shared mutable page objects across tests.</li>
+              <li>Use unique test data where tests modify server state.</li>
+              <li>Collect screenshots, browser logs and HTML source on failure.</li>
+              <li>Keep retries outside the test logic and investigate every repeated retry.</li>
+              <li>Run a smaller smoke suite per pull request and broader suites on schedule.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="grid-bidi" class="searchable" data-keywords="grid selenium grid 4 remotewebdriver docker bidi cdp devtools network logs console downloads emulation">
+        <h2>Grid, CDP and BiDi</h2>
+        <p>Selenium 4 moved deeper into browser diagnostics and remote execution. Use these features when they make tests more observable, not as a substitute for stable application test hooks.</p>
+
+        <details open>
+          <summary>Selenium Grid 4 concepts</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Role</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>Router</td><td>Front door for Grid commands.</td></tr>
+                <tr><td>Distributor</td><td>Assigns new sessions to available slots.</td></tr>
+                <tr><td>Node</td><td>Runs browser sessions.</td></tr>
+                <tr><td>Session Map</td><td>Maps session IDs to nodes.</td></tr>
+                <tr><td>New Session Queue</td><td>Holds requests waiting for capacity.</td></tr>
+                <tr><td>Event Bus</td><td>Allows internal components to communicate asynchronously.</td></tr>
+              </tbody>
+            </table>
+            <pre><code class="language-powershell shell">java -jar selenium-server-4.44.0.jar standalone</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>RemoteWebDriver example</summary>
+          <div>
+            <pre><code class="language-java">ChromeOptions options = new ChromeOptions();
+options.setPlatformName("Windows 11");
+options.setBrowserVersion("stable");
+
+WebDriver driver = new RemoteWebDriver(
+    URI.create("http://localhost:4444").toURL(),
+    options
+);</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>CDP and WebDriver BiDi</summary>
+          <div>
+            <p>Chrome DevTools Protocol support is useful for Chrome/Chromium-specific diagnostics. WebDriver BiDi is the standards-track bidirectional protocol designed for cross-browser browser-event automation.</p>
+            <ul>
+              <li>Useful cases: console logs, network events, authentication, permissions, downloads, emulation.</li>
+              <li>Keep these utilities isolated from business test logic.</li>
+              <li>Prefer WebDriver BiDi where Selenium exposes stable support for your use case.</li>
+              <li>Expect browser/version-sensitive behavior when using CDP.</li>
+            </ul>
+          </div>
+        </details>
+
+        <details>
+          <summary>CI and container execution</summary>
+          <div>
+            <ul>
+              <li>Run headless with explicit viewport sizes.</li>
+              <li>Capture screenshots, video if available, page source and logs on failure.</li>
+              <li>Pin browser images in CI when stability is more important than newest-browser coverage.</li>
+              <li>Run a separate compatibility job for latest stable browsers.</li>
+              <li>Do not assume local timing equals CI timing. Make waits state-based.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="troubleshooting" class="searchable" data-keywords="troubleshooting exceptions stale no such element timeout click intercepted session not created invalid selector flakiness">
+        <h2>Troubleshooting</h2>
+        <p>Good debugging means mapping the exception to the missing state or bad assumption.</p>
+
+        <details open>
+          <summary>Common Selenium failures</summary>
+          <div>
+            <table>
+              <thead>
+                <tr>
+                  <th>Failure</th>
+                  <th>Likely cause</th>
+                  <th>Fix direction</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><code>NoSuchElementException</code></td>
+                  <td>Wrong locator, wrong frame/window, element not created yet.</td>
+                  <td>Validate DOM, switch context, explicit wait for presence or visibility.</td>
+                </tr>
+                <tr>
+                  <td><code>TimeoutException</code></td>
+                  <td>Expected state never happened in time.</td>
+                  <td>Check app behavior, locator, environment speed, wait condition.</td>
+                </tr>
+                <tr>
+                  <td><code>StaleElementReferenceException</code></td>
+                  <td>DOM refreshed after element was found.</td>
+                  <td>Store locators and re-find element after update.</td>
+                </tr>
+                <tr>
+                  <td><code>ElementClickInterceptedException</code></td>
+                  <td>Overlay, animation, sticky header or disabled state.</td>
+                  <td>Wait for overlay to disappear, scroll deliberately, fix app test hook.</td>
+                </tr>
+                <tr>
+                  <td><code>SessionNotCreatedException</code></td>
+                  <td>Browser/driver mismatch, bad capabilities, grid capacity issue.</td>
+                  <td>Use Selenium Manager, check browser version, review Grid logs.</td>
+                </tr>
+                <tr>
+                  <td><code>InvalidSelectorException</code></td>
+                  <td>Malformed CSS or XPath.</td>
+                  <td>Test selector in browser dev tools and simplify.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+
+        <details>
+          <summary>Flaky-test checklist</summary>
+          <div>
+            <ul>
+              <li>Does the test wait for the specific state it uses next?</li>
+              <li>Is the locator stable and unique?</li>
+              <li>Is the test depending on order when the app does not guarantee order?</li>
+              <li>Does the test share data with another parallel test?</li>
+              <li>Does the Page Object store a <code>WebElement</code> across a DOM refresh?</li>
+              <li>Is there an animation, toast, spinner, modal, lazy load or network request not accounted for?</li>
+              <li>Can the assertion be moved closer to a business-observable state?</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="interview" class="searchable" data-keywords="interview revision questions checklist selenium java">
+        <h2>Interview Revision</h2>
+        <p>Quick prompts to make sure you can explain the topics, not just recognize them.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Java Questions</h3>
+            <ul>
+              <li>Explain <code>==</code> versus <code>equals</code>.</li>
+              <li>Why must <code>equals</code> and <code>hashCode</code> agree?</li>
+              <li>When would you choose <code>ArrayList</code>, <code>LinkedHashSet</code>, or <code>HashMap</code>?</li>
+              <li>What is a stream pipeline and when is it executed?</li>
+              <li>What are records and sealed classes useful for?</li>
+              <li>Why are virtual threads not the same as Selenium parallel test execution?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Selenium Questions</h3>
+            <ul>
+              <li>What changed from Selenium 3 to Selenium 4?</li>
+              <li>Why should implicit and explicit waits not be mixed?</li>
+              <li>How do you design a Page Object?</li>
+              <li>How do you handle stale elements?</li>
+              <li>What is Selenium Manager?</li>
+              <li>When would you use Grid, CDP or WebDriver BiDi?</li>
+            </ul>
+          </div>
+        </div>
+
+        <details>
+          <summary>Hands-on exercises</summary>
+          <div>
+            <ol>
+              <li>Create a Maven Selenium project with JUnit 5 and one passing browser test.</li>
+              <li>Convert one Selenium 3 style snippet to Selenium 4 Options and Duration APIs.</li>
+              <li>Write a Page Object for login with explicit waits and no cached elements.</li>
+              <li>Read a product table into <code>List&lt;Product&gt;</code> using streams.</li>
+              <li>Run the same test against Chrome and Firefox through a driver factory.</li>
+              <li>Start Selenium Grid standalone and run the test with <code>RemoteWebDriver</code>.</li>
+              <li>Add failure screenshots and page-source capture in teardown.</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section id="sources" class="searchable" data-keywords="sources official selenium oracle openjdk docs">
+        <h2>Official Sources Used</h2>
+        <p>The guide summarizes and organizes these primary sources. Check them for exact API details before production upgrades.</p>
+        <ul>
+          <li><a href="https://www.selenium.dev/downloads/">Selenium downloads</a> for latest Selenium release information.</li>
+          <li><a href="https://www.selenium.dev/documentation/webdriver/troubleshooting/upgrade_to_selenium_4/">Selenium upgrade to Selenium 4</a> for migration guidance.</li>
+          <li><a href="https://www.selenium.dev/documentation/selenium_manager/">Selenium Manager documentation</a> for automated driver/browser management.</li>
+          <li><a href="https://www.selenium.dev/documentation/webdriver/">Selenium WebDriver documentation</a> for WebDriver fundamentals.</li>
+          <li><a href="https://www.selenium.dev/documentation/webdriver/waits/">Selenium waiting strategies</a> for implicit and explicit waits.</li>
+          <li><a href="https://www.selenium.dev/documentation/grid/architecture/">Selenium Grid architecture</a> for Grid 4 components.</li>
+          <li><a href="https://www.selenium.dev/blog/2023/selenium-4-14-released/">Selenium 4.14 release notes</a> for Java 11 requirement note.</li>
+          <li><a href="https://www.oracle.com/news/announcement/oracle-releases-java-26-2026-03-17/">Oracle Java 26 announcement</a> and <a href="https://www.oracle.com/java/technologies/javase/26all-relnotes.html">JDK 26 release notes</a>.</li>
+          <li><a href="https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/doc-files/coll-overview.html">Java Collections Framework overview</a>.</li>
+          <li><a href="https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/stream/Stream.html">Java Stream API</a> and <a href="https://docs.oracle.com/en/java/javase/26/docs/api/java.base/java/util/stream/package-summary.html">stream package summary</a>.</li>
+          <li><a href="https://docs.oracle.com/en/java/javase/26/language/java-language-changes-summary.html">Java language changes summary</a>.</li>
+          <li><a href="https://openjdk.org/jeps/444">JEP 444: Virtual Threads</a> and <a href="https://openjdk.org/jeps/431">JEP 431: Sequenced Collections</a>.</li>
+        </ul>
+        <div class="footer">
+          Built as a local HTML reference. Last verified: 2026-06-08.
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const search = document.getElementById("search");
+    const toggle = document.getElementById("themeToggle");
+    const savedTheme = localStorage.getItem("guide-theme");
+    if (savedTheme) {
+      root.dataset.theme = savedTheme;
+    }
+
+    toggle.addEventListener("click", () => {
+      const next = root.dataset.theme === "dark" ? "" : "dark";
+      if (next) {
+        root.dataset.theme = next;
+        localStorage.setItem("guide-theme", next);
+      } else {
+        delete root.dataset.theme;
+        localStorage.removeItem("guide-theme");
+      }
+    });
+
+    search.addEventListener("input", () => {
+      const query = search.value.trim().toLowerCase();
+      document.querySelectorAll(".searchable").forEach((section) => {
+        const haystack = [
+          section.textContent,
+          section.dataset.keywords || ""
+        ].join(" ").toLowerCase();
+        section.classList.toggle("hidden", query && !haystack.includes(query));
+      });
+    });
+  </script>
+</body>
+</html>
