@@ -497,6 +497,23 @@
         <a href="#grid-bidi">Grid, CDP, BiDi</a>
         <a href="#troubleshooting">Troubleshooting</a>
         <a href="#interview">Interview Revision</a>
+        <a href="#interview-addons">Interview Traps</a>
+        <a href="#junit5">JUnit 5</a>
+        <a href="#testng">TestNG</a>
+        <a href="#rest-assured">REST Assured</a>
+        <a href="#docker-ci">Docker and CI/CD</a>
+        <a href="#design-patterns">Design Patterns</a>
+        <a href="#automation-architecture">Automation Architecture</a>
+        <a href="#since-2018">What Changed Since 2018?</a>
+        <a href="#modern-vs-old">Old vs Modern Java</a>
+        <a href="#mini-framework">Mini Framework</a>
+        <a href="#ui-project">End-to-End Project</a>
+        <a href="#dynamic-apps">Dynamic Web Apps</a>
+        <a href="#waits-deep-dive">Waits Deep Dive</a>
+        <a href="#locators-playbook">Locators Playbook</a>
+        <a href="#utils">Utilities and Reporting</a>
+        <a href="#git-db">Git and Database</a>
+        <a href="#build-from-scratch">Build From Scratch</a>
         <a href="#sources">Sources</a>
       </nav>
     </aside>
@@ -1659,6 +1676,742 @@ WebDriver driver = new RemoteWebDriver(
             </ol>
           </div>
         </details>
+
+        <details>
+          <summary>Senior-level interview prompts</summary>
+          <div>
+            <ul>
+              <li>How do you reduce flaky tests in a dynamic React or Angular app?</li>
+              <li>How do you keep tests parallel-safe across multiple browsers?</li>
+              <li>When would you choose explicit waits, FluentWait, or a custom retry helper?</li>
+              <li>How do you structure API and UI automation in the same framework?</li>
+              <li>When would you use Grid, Docker, CDP, or WebDriver BiDi?</li>
+              <li>How do you separate test intent from Selenium implementation details?</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="junit5" class="searchable" data-keywords="junit 5 parameterized tests lifecycle extensions assertions">
+        <h2>JUnit 5 Deep Dive</h2>
+        <p>Many Selenium 3 projects used JUnit 4 or TestNG. If you are restarting today, JUnit 5 is worth learning well because it fits modern Java projects and cleaner test lifecycle control.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Core lifecycle</h3>
+            <ul>
+              <li><code>@BeforeAll</code> and <code>@AfterAll</code> for suite-wide setup and cleanup.</li>
+              <li><code>@BeforeEach</code> and <code>@AfterEach</code> for per-test driver lifecycle.</li>
+              <li><code>@Nested</code> for grouped scenarios.</li>
+              <li><code>@DisplayName</code> for readable test names.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why it helps Selenium</h3>
+            <ul>
+              <li>Clean lifecycle management for WebDriver.</li>
+              <li>Works naturally with Maven and modern Java.</li>
+              <li>Strong support for parameterized browser runs.</li>
+              <li>Good fit for parallel execution and extension-based utilities.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Parameterized browser test example</summary>
+          <div>
+            <pre><code class="language-java">@ParameterizedTest
+@ValueSource(strings = {"chrome", "firefox"})
+void canOpenHomePage(String browser) {
+    WebDriver driver = new DriverFactory().create(Browser.from(browser), false);
+    try {
+        driver.get("https://www.selenium.dev/");
+        assertTrue(driver.getTitle().contains("Selenium"));
+    } finally {
+        driver.quit();
+    }
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Assertions and extensions</summary>
+          <div>
+            <pre><code class="language-java">assertAll(
+    () -&gt; assertEquals("Selenium", driver.findElement(By.cssSelector("h1")).getText()),
+    () -&gt; assertFalse(driver.getCurrentUrl().isBlank())
+);</code></pre>
+            <p>Extensions are useful for screenshots, retry logic, logging, and test metadata hooks without duplicating code in every test class.</p>
+          </div>
+        </details>
+      </section>
+
+      <section id="testng" class="searchable" data-keywords="testng dataprovider groups xml parallel execution enterprise">
+        <h2>TestNG for Enterprise Projects</h2>
+        <p>TestNG is still common in legacy and enterprise automation stacks. Knowing it helps when you join an existing framework rather than starting a new one.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>What to know</h3>
+            <ul>
+              <li><code>@DataProvider</code> for data-driven tests.</li>
+              <li><code>groups</code> for smoke, regression, and release subsets.</li>
+              <li><code>testng.xml</code> for suite orchestration.</li>
+              <li>Parallel execution options at method, class, and suite levels.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>When it is useful</h3>
+            <ul>
+              <li>Large legacy suites already standardized on TestNG.</li>
+              <li>Projects that rely heavily on groups and XML suite files.</li>
+              <li>Teams with mature parallel execution conventions.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details>
+          <summary>Example DataProvider shape</summary>
+          <div>
+            <pre><code class="language-java">@DataProvider(name = "browsers")
+public Object[][] browsers() {
+    return new Object[][] {{"chrome"}, {"firefox"}};
+}</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="rest-assured" class="searchable" data-keywords="rest assured api automation request specification response validation json path authentication">
+        <h2>REST Assured API Automation</h2>
+        <p>Most modern automation engineers are expected to validate APIs as well as browsers. REST Assured is the standard Java choice in many codebases.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Core ideas</h3>
+            <ul>
+              <li>Build readable request specifications.</li>
+              <li>Validate status codes, headers, and JSON fields.</li>
+              <li>Use JSON Path for targeted assertions.</li>
+              <li>Add authentication and reusable request setup.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Why Selenium teams care</h3>
+            <ul>
+              <li>API checks are faster than UI checks.</li>
+              <li>They reduce UI-only dependence in regression suites.</li>
+              <li>They are useful for test setup and teardown flows.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Basic request example</summary>
+          <div>
+            <pre><code class="language-java">given()
+.when()
+    .get("/users")
+.then()
+    .statusCode(200);
+</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="docker-ci" class="searchable" data-keywords="docker ci cd selenium grid jenkins github actions pipelines containers">
+        <h2>Docker and CI/CD</h2>
+        <p>Modern Selenium work often runs in containers and pipelines. This section helps connect local test writing to real execution environments.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Docker basics</h3>
+            <ul>
+              <li>Images package browser and test dependencies.</li>
+              <li>Containers give repeatable runtime environments.</li>
+              <li>Docker Compose helps wire up Selenium Grid and apps together.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Pipeline basics</h3>
+            <ul>
+              <li>Run smoke suites on every pull request.</li>
+              <li>Run wider regressions on a schedule.</li>
+              <li>Publish screenshots, logs, and test reports as artifacts.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Example container and pipeline snippets</summary>
+          <div>
+            <pre><code class="language-bash shell">docker run selenium/standalone-chrome</code></pre>
+            <pre><code class="language-yaml">jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: mvn test
+</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="design-patterns" class="searchable" data-keywords="design patterns singleton factory builder strategy decorator automation framework">
+        <h2>Design Patterns Used in Automation</h2>
+        <p>Senior automation work is often judged by framework structure as much as by test coverage. These patterns show up frequently.</p>
+
+        <div class="cards">
+          <div class="card">
+            <h3>Singleton</h3>
+            <p>Useful for shared, controlled access to one instance, such as configuration or logging. Be careful with test isolation.</p>
+          </div>
+          <div class="card">
+            <h3>Factory</h3>
+            <p>Good for driver creation, browser options, and page object construction.</p>
+          </div>
+          <div class="card">
+            <h3>Builder</h3>
+            <p>Ideal for creating complex browser settings, users, or test payloads with optional fields.</p>
+          </div>
+        </div>
+
+        <details>
+          <summary>Strategy and decorator in practice</summary>
+          <div>
+            <ul>
+              <li><strong>Strategy:</strong> swap login flows, wait policies, or browser selection logic without changing callers.</li>
+              <li><strong>Decorator:</strong> wrap WebDriver or helpers to add logging, screenshots, or retry behavior.</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="automation-architecture" class="searchable" data-keywords="automation architecture layered framework page object service utility test data reporting">
+        <h2>Automation Architecture in Practice</h2>
+        <p>A modern stack usually layers tests, page objects, services, utilities, and WebDriver setup so business intent stays readable.</p>
+
+        <div class="timeline">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Tests</h3>
+              <p>Describe business behavior and assertions.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Page Objects</h3>
+              <p>Hold locators and workflows, not test intent.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Services and utilities</h3>
+              <p>Provide API helpers, config, waits, reporting, and browser setup.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <h3>Execution layer</h3>
+              <p>Handles local runs, Grid, Docker, parallelism, and CI integration.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+
+      <section id="since-2018" class="searchable" data-keywords="since 2018 2026 java selenium changes comparison">
+        <h2>What Changed Since 2018?</h2>
+        <p>This section gives returning engineers a fast mental reset. It shows what used to be common when Selenium 3 and Java 8 dominated, versus what is typical in modern automation stacks.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Area</th>
+              <th>2018 Typical</th>
+              <th>2026 Typical</th>
+              <th>Why it matters</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>Java</td><td>Java 8</td><td>Java 21+</td><td>Records, streams, text blocks, better concurrency, cleaner language features.</td></tr>
+            <tr><td>Selenium</td><td>Selenium 3</td><td>Selenium 4</td><td>W3C protocol, Selenium Manager, Grid 4, modern APIs.</td></tr>
+            <tr><td>Driver setup</td><td>Manual chromedriver/geckodriver</td><td>Selenium Manager or managed images</td><td>Less setup work and fewer version mismatches.</td></tr>
+            <tr><td>Test runner</td><td>JUnit 4 / TestNG</td><td>JUnit 5 / TestNG</td><td>Better lifecycle control and cleaner structure.</td></tr>
+            <tr><td>Waits</td><td>TimeUnit-based APIs</td><td><code>Duration</code>-based APIs</td><td>Clearer, less error-prone timeout code.</td></tr>
+            <tr><td>UI patterns</td><td>Static pages, fewer client-side re-renders</td><td>React/Angular/Vue, Shadow DOM, lazy loading</td><td>More stale elements and timing issues.</td></tr>
+            <tr><td>Execution</td><td>Local browser runs</td><td>Grid, Docker, cloud browsers, CI pipelines</td><td>Parallel, repeatable, environment-aware execution.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="callout">
+          <strong>Practical takeaway</strong>
+          <p>Spend your first day re-learning Java language and collections, then move quickly into Selenium 4 APIs, waits, and framework structure. The biggest productivity jump usually comes from modernizing test architecture, not from memorizing every new Selenium feature.</p>
+        </div>
+      </section>
+
+      <section id="modern-vs-old" class="searchable" data-keywords="old vs modern java selenium snippets migration examples">
+        <h2>Old Way vs Modern Way</h2>
+        <p>These examples are deliberately side-by-side so you can see what changed in everyday test code.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Collections</h3>
+            <pre><code class="language-java">// Old
+List&lt;String&gt; names = new ArrayList&lt;&gt;();
+names.add("John");
+names.add("Mary");
+
+// Modern
+List&lt;String&gt; names = List.of("John", "Mary");</code></pre>
+          </div>
+          <div class="card">
+            <h3>Streams</h3>
+            <pre><code class="language-java">// Old
+List&lt;String&gt; texts = new ArrayList&lt;&gt;();
+for (WebElement e : elements) {
+    texts.add(e.getText());
+}
+
+// Modern
+List&lt;String&gt; texts = elements.stream()
+    .map(WebElement::getText)
+    .map(String::trim)
+    .filter(text -&gt; !text.isBlank())
+    .toList();</code></pre>
+          </div>
+        </div>
+
+        <details>
+          <summary>Selenium 3 to Selenium 4 locator and timeout style</summary>
+          <div>
+            <pre><code class="language-java">// Old
+driver.findElementById("login").click();
+driver.manage().timeouts().implicitlyWait(10, TimeUnit.SECONDS);
+
+// Modern
+driver.findElement(By.id("login")).click();
+driver.manage().timeouts().implicitlyWait(Duration.ofSeconds(10));</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Capabilities and browser setup</summary>
+          <div>
+            <pre><code class="language-java">// Old
+DesiredCapabilities caps = DesiredCapabilities.chrome();
+caps.setCapability("acceptInsecureCerts", true);
+WebDriver driver = new RemoteWebDriver(new URL(gridUrl), caps);
+
+// Modern
+ChromeOptions options = new ChromeOptions();
+options.setAcceptInsecureCerts(true);
+WebDriver driver = new RemoteWebDriver(URI.create(gridUrl).toURL(), options);</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="mini-framework" class="searchable" data-keywords="mini framework page object driver factory base test page object model example">
+        <h2>Mini Framework Walkthrough</h2>
+        <p>This is the smallest useful framework shape for a returning engineer. It shows how tests, pages, driver creation, and data objects fit together.</p>
+
+        <div class="cards two">
+          <div class="topic">
+            <h3>Suggested structure</h3>
+            <pre><code class="language-text">src/test/java
+  com.company.tests
+    LoginTest.java
+    CheckoutTest.java
+  com.company.pages
+    LoginPage.java
+    HomePage.java
+  com.company.core
+    DriverFactory.java
+    TestBase.java
+    Waits.java
+  com.company.data
+    LoginUser.java
+  com.company.utils
+    ScreenshotUtil.java
+    ConfigReader.java</code></pre>
+          </div>
+          <div class="topic">
+            <h3>How the pieces work</h3>
+            <ul>
+              <li><strong>DriverFactory</strong> creates a browser session.</li>
+              <li><strong>TestBase</strong> owns setup and teardown.</li>
+              <li><strong>Page Objects</strong> expose business actions.</li>
+              <li><strong>Utils</strong> provide reusable support code such as screenshots and config.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Driver factory and base test example</summary>
+          <div>
+            <pre><code class="language-java">public final class DriverFactory {
+    public WebDriver create(Browser browser, boolean headless) {
+        return switch (browser) {
+            case CHROME -&gt; {
+                ChromeOptions options = new ChromeOptions();
+                if (headless) options.addArguments("--headless=new");
+                yield new ChromeDriver(options);
+            }
+            case FIREFOX -&gt; new FirefoxDriver();
+            case EDGE -&gt; new EdgeDriver();
+        };
+    }
+}
+
+class TestBase {
+    protected WebDriver driver;
+
+    @BeforeEach
+    void setUp() {
+        driver = new DriverFactory().create(Browser.CHROME, false);
+    }
+
+    @AfterEach
+    void tearDown() {
+        if (driver != null) driver.quit();
+    }
+}</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Page Object with explicit waits</summary>
+          <div>
+            <pre><code class="language-java">public class LoginPage {
+    private final WebDriver driver;
+    private final WebDriverWait wait;
+    private final By username = By.id("username");
+    private final By password = By.id("password");
+    private final By submit = By.cssSelector("button[type='submit']");
+
+    public LoginPage(WebDriver driver) {
+        this.driver = driver;
+        this.wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+    }
+
+    public HomePage loginAs(LoginUser user) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(username)).sendKeys(user.username());
+        driver.findElement(password).sendKeys(user.password());
+        driver.findElement(submit).click();
+        return new HomePage(driver);
+    }
+}</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="ui-project" class="searchable" data-keywords="end to end project sauce demo login cart checkout page objects screenshot failure">
+        <h2>End-to-End Project Example</h2>
+        <p>A tiny but realistic project is the best way to prove the concepts. This example uses a common ecommerce workflow.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>SauceDemo-style flow</h3>
+            <ol>
+              <li>Log in as a test user.</li>
+              <li>Read the product list with streams.</li>
+              <li>Add one or more products to the cart.</li>
+              <li>Verify cart contents and checkout summary.</li>
+              <li>Capture a screenshot if the test fails.</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>What this teaches</h3>
+            <ul>
+              <li>Page Object composition</li>
+              <li>State-based waiting</li>
+              <li>Assertions against UI behavior</li>
+              <li>Framework helpers and failure diagnostics</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Example test shape</summary>
+          <div>
+            <pre><code class="language-java">@Test
+void userCanAddItemToCart() {
+    LoginPage login = new LoginPage(driver);
+    HomePage home = login.loginAs(new LoginUser("standard_user", "secret_sauce"));
+
+    List&lt;String&gt; productNames = home.productNames();
+    assertTrue(productNames.contains("Sauce Labs Backpack"));
+
+    home.addProduct("Sauce Labs Backpack");
+    assertTrue(home.cartCount() == 1);
+}</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="dynamic-apps" class="searchable" data-keywords="dynamic web applications react angular vue stale element lazy loading infinite scroll shadow dom">
+        <h2>Dynamic Web Applications</h2>
+        <p>Modern applications re-render their DOM frequently. That changes how locators behave and explains many Selenium failures that were less common years ago.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Common issues</h3>
+            <ul>
+              <li><code>StaleElementReferenceException</code> after re-render.</li>
+              <li>Elements present in the DOM but not visible or clickable.</li>
+              <li>Lazy-loaded content that appears only after scrolling.</li>
+              <li>Overlays, spinners, and animations blocking clicks.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Good habits</h3>
+            <ul>
+              <li>Store locators, not long-lived <code>WebElement</code> fields.</li>
+              <li>Wait for the exact next state you need.</li>
+              <li>Use stable test attributes like <code>data-test</code>.</li>
+              <li>Re-find elements after page updates.</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Handling stale elements and spinners</summary>
+          <div>
+            <pre><code class="language-java">By saveButton = By.cssSelector("[data-test='save']");
+wait.until(ExpectedConditions.invisibilityOfElementLocated(By.cssSelector(".spinner")));
+wait.until(ExpectedConditions.elementToBeClickable(saveButton)).click();</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="waits-deep-dive" class="searchable" data-keywords="waits deep dive presence visibility clickable fluentwait explicit implicit">
+        <h2>Waits Deep Dive</h2>
+        <p>Many flaky tests are really synchronization bugs. Understanding wait types helps you choose the right one instead of adding sleep calls.</p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Wait / Condition</th>
+              <th>What it checks</th>
+              <th>Good for</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><code>presenceOfElementLocated</code></td><td>Element exists in DOM.</td><td>Waiting for markup to appear before reading it.</td></tr>
+            <tr><td><code>visibilityOfElementLocated</code></td><td>Element is in DOM and visible.</td><td>Reading text or preparing to interact with something visible.</td></tr>
+            <tr><td><code>elementToBeClickable</code></td><td>Visible and enabled.</td><td>Clicking a button or link.</td></tr>
+            <tr><td>FluentWait</td><td>Custom polling and ignored exceptions.</td><td>Special states and unstable dynamic UI behavior.</td></tr>
+          </tbody>
+        </table>
+
+        <details>
+          <summary>Recommended waiting policy</summary>
+          <div>
+            <ol>
+              <li>Keep implicit wait at zero or near zero.</li>
+              <li>Use explicit waits for every state transition.</li>
+              <li>Use FluentWait only for known custom conditions.</li>
+              <li>Never use <code>Thread.sleep</code> as your default synchronization tool.</li>
+            </ol>
+          </div>
+        </details>
+      </section>
+
+      <section id="locators-playbook" class="searchable" data-keywords="locators playbook css xpath anti patterns stable selectors advanced xpath">
+        <h2>Locators Playbook</h2>
+        <p>Good locators are one of the biggest differentiators between flaky automation and maintainable automation.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Preferred order</h3>
+            <ol>
+              <li><code>data-test</code> or similar test-specific attribute</li>
+              <li>Stable unique ID</li>
+              <li>Readable CSS selector</li>
+              <li>XPath only when necessary</li>
+            </ol>
+          </div>
+          <div class="card">
+            <h3>Anti-patterns</h3>
+            <ul>
+              <li>Absolute XPath from the root DOM</li>
+              <li>Locators tied to auto-generated IDs</li>
+              <li>Text-only locators for frequently changing copy</li>
+              <li>Long chains that depend on layout rather than intent</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Bad versus good examples</summary>
+          <div>
+            <pre><code class="language-xpath">// Bad
+//*[@id='root']/div[2]/div[4]/button
+
+// Better
+button[data-test='checkout']</code></pre>
+          </div>
+        </details>
+
+        <details>
+          <summary>Advanced XPath snippets</summary>
+          <div>
+            <pre><code class="language-xpath">//button[contains(., 'Save')]
+//div[starts-with(@id, 'user-')]
+//input[ancestor::form[@id='login-form']]
+//li[following-sibling::li]
+//tr[preceding-sibling::tr]</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="utils" class="searchable" data-keywords="utilities reporting allure extentreports screenshot retry config logging">
+        <h2>Utilities and Reporting</h2>
+        <p>Real frameworks live or die by their support utilities. These helpers reduce duplication and make failures easier to diagnose.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Useful utilities</h3>
+            <ul>
+              <li>Screenshot capture on failure</li>
+              <li>Config reader for environment-based settings</li>
+              <li>Retry helper for known transient issues</li>
+              <li>Logging wrapper for execution traces</li>
+              <li>Test data builder for clean inputs</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Reporting tools</h3>
+            <ul>
+              <li>Allure</li>
+              <li>Extent Reports</li>
+              <li>JUnit/XML reports for CI</li>
+              <li>Artifacts for screenshots, logs, and HTML dumps</li>
+            </ul>
+          </div>
+        </div>
+
+        <details open>
+          <summary>Reporting example shape</summary>
+          <div>
+            <pre><code class="language-java">Allure.step("Open the login page");
+Allure.addAttachment("Screenshot", new ByteArrayInputStream(bytes));</code></pre>
+          </div>
+        </details>
+      </section>
+
+      <section id="git-db" class="searchable" data-keywords="git database validation jdbc preparedstatement resultset branch merge rebase">
+        <h2>Git and Database Validation</h2>
+        <p>Most automation engineers are expected to work in a Git-based workflow and know at least basic database checks for enterprise systems.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Git essentials</h3>
+            <pre><code class="language-bash shell">git clone
+git checkout -b feature/login-tests
+git status
+git add .
+git commit -m "Add login tests"
+git pull
+git push</code></pre>
+          </div>
+          <div class="card">
+            <h3>Database validation basics</h3>
+            <pre><code class="language-java">Connection conn = DriverManager.getConnection(url, user, password);
+PreparedStatement ps = conn.prepareStatement("select status from orders where id = ?");
+ResultSet rs = ps.executeQuery();</code></pre>
+          </div>
+        </div>
+
+        <details>
+          <summary>When DB checks are useful</summary>
+          <div>
+            <ul>
+              <li>Verifying backend state after a UI action</li>
+              <li>Checking jobs, orders, or audit records</li>
+              <li>Building faster validation than UI-only assertions</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <section id="build-from-scratch" class="searchable" data-keywords="build framework from scratch steps maven junit selenium grid ci">
+        <h2>Build a Framework From Scratch</h2>
+        <p>This section can become a study plan by itself. Follow the order below if you are rebuilding your automation skillset.</p>
+
+        <div class="timeline">
+          <div class="step">
+            <div class="num">1</div>
+            <div>
+              <h3>Create a Maven project</h3>
+              <p>Add Selenium, JUnit 5, and a browser driver strategy.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">2</div>
+            <div>
+              <h3>Create DriverFactory and TestBase</h3>
+              <p>Keep browser setup and teardown isolated from test intent.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">3</div>
+            <div>
+              <h3>Add Page Objects and test data</h3>
+              <p>Use locators and small typed data objects such as records.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">4</div>
+            <div>
+              <h3>Add utilities and reporting</h3>
+              <p>Include screenshots, logging, config, and report generation.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">5</div>
+            <div>
+              <h3>Run in Grid or Docker</h3>
+              <p>Move from local execution to repeatable shared environments.</p>
+            </div>
+          </div>
+          <div class="step">
+            <div class="num">6</div>
+            <div>
+              <h3>Wire into CI/CD</h3>
+              <p>Publish reports and artifacts, then run the suite automatically.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="interview-addons" class="searchable" data-keywords="interview traps debugging close quit findelement pagefactory sleep">
+        <h2>Interview Traps and Debugging Questions</h2>
+        <p>These are the kinds of practical questions that often separate surface-level knowledge from working knowledge.</p>
+
+        <div class="cards two">
+          <div class="card">
+            <h3>Common traps</h3>
+            <ul>
+              <li>Why is <code>Thread.sleep</code> a weak synchronization strategy?</li>
+              <li>Why is mixing implicit and explicit waits risky?</li>
+              <li>Why is <code>PageFactory</code> less popular in dynamic apps?</li>
+              <li>Why store <code>By</code> locators instead of long-lived elements?</li>
+            </ul>
+          </div>
+          <div class="card">
+            <h3>Basic API distinctions</h3>
+            <ul>
+              <li><code>close()</code> closes one window/tab.</li>
+              <li><code>quit()</code> ends the full session.</li>
+              <li><code>findElement()</code> throws if missing.</li>
+              <li><code>findElements()</code> returns an empty list.</li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section id="sources" class="searchable" data-keywords="sources official selenium oracle openjdk docs">
@@ -1679,7 +2432,7 @@ WebDriver driver = new RemoteWebDriver(
           <li><a href="https://openjdk.org/jeps/444">JEP 444: Virtual Threads</a> and <a href="https://openjdk.org/jeps/431">JEP 431: Sequenced Collections</a>.</li>
         </ul>
         <div class="footer">
-          Built as a local HTML reference. Last verified: 2026-06-08.
+          Built as a local HTML reference. Updated with recommended inclusions and practical examples.
         </div>
       </section>
     </main>
